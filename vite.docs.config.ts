@@ -9,6 +9,6 @@ export default defineConfig({
   build: {
     outDir: '../docs-dist',
     emptyOutDir: true,
-    rollupOptions: { output: { manualChunks: { editor: ['react-live'] } } },
+    rollupOptions: { output: { manualChunks: (id) => (/node_modules\/(react-live|prism-react-renderer|sucrase)\//.test(id) ? 'editor' : undefined) } },
   },
 });

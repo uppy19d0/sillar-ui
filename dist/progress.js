@@ -1,15 +1,35 @@
-import { jsx as l } from "react/jsx-runtime";
-import * as n from "react";
-import { cn as i } from "./utils.js";
-const c = n.forwardRef(({ value: e = null, max: a = 100, className: s, ...d }, m) => {
-  const t = Number.isFinite(a) && a > 0 ? a : 100, r = e === null ? null : Math.max(0, Math.min(e, t)), o = r === null ? null : r / t * 100;
-  return /* @__PURE__ */ l("div", { ...d, ref: m, role: "progressbar", "aria-valuemin": 0, "aria-valuemax": t, "aria-valuenow": r ?? void 0, "data-slot": "progress", "data-state": r === null ? "indeterminate" : "complete", className: i("slr-progress", s), children: /* @__PURE__ */ l("div", { "data-slot": "progress-indicator", className: "slr-progress__indicator", style: { transform: o === null ? void 0 : `translateX(-${100 - o}%)` } }) });
+import * as e from "react";
+import { cn as t } from "./utils.js";
+import { jsx as n } from "react/jsx-runtime";
+// src/progress.tsx
+var r = e.forwardRef(({ value: e = null, max: r = 100, className: i, ...a }, o) => {
+	let s = Number.isFinite(r) && r > 0 ? r : 100, c = e === null ? null : Math.max(0, Math.min(e, s)), l = c === null ? null : c / s * 100;
+	return /* @__PURE__ */ n("div", {
+		...a,
+		ref: o,
+		role: "progressbar",
+		"aria-valuemin": 0,
+		"aria-valuemax": s,
+		"aria-valuenow": c ?? void 0,
+		"data-slot": "progress",
+		"data-state": c === null ? "indeterminate" : "complete",
+		className: t("slr-progress", i),
+		children: /* @__PURE__ */ n("div", {
+			"data-slot": "progress-indicator",
+			className: "slr-progress__indicator",
+			style: { transform: l === null ? void 0 : `translateX(-${100 - l}%)` }
+		})
+	});
 });
-c.displayName = "Progress";
-const p = n.forwardRef(({ className: e, ...a }, s) => /* @__PURE__ */ l("div", { ...a, ref: s, "aria-hidden": "true", "data-slot": "skeleton", className: i("slr-skeleton", e) }));
-p.displayName = "Skeleton";
-export {
-  c as Progress,
-  p as Skeleton
-};
+r.displayName = "Progress";
+var i = e.forwardRef(({ className: e, ...r }, i) => /* @__PURE__ */ n("div", {
+	...r,
+	ref: i,
+	"aria-hidden": "true",
+	"data-slot": "skeleton",
+	className: t("slr-skeleton", e)
+}));
+i.displayName = "Skeleton";
+export { r as Progress, i as Skeleton };
+
 //# sourceMappingURL=progress.js.map

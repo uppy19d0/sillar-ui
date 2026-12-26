@@ -1,14 +1,21 @@
-import { jsxs as o, jsx as e } from "react/jsx-runtime";
-import * as m from "react";
-import { cn as s } from "./utils.js";
-const i = m.forwardRef(
-  ({ className: a, wrapperClassName: l, children: r, ...t }, c) => /* @__PURE__ */ o("span", { className: s("slr-select-wrap", l), children: [
-    /* @__PURE__ */ e("select", { ref: c, "data-slot": "select", className: s("slr-field slr-select", a), ...t, children: r }),
-    /* @__PURE__ */ e("span", { className: "slr-select-chevron", "aria-hidden": "true" })
-  ] })
-);
+import * as e from "react";
+import { cn as t } from "./utils.js";
+import { jsx as n, jsxs as r } from "react/jsx-runtime";
+// src/select.tsx
+var i = e.forwardRef(({ className: e, wrapperClassName: i, children: a, ...o }, s) => /* @__PURE__ */ r("span", {
+	className: t("slr-select-wrap", i),
+	children: [/* @__PURE__ */ n("select", {
+		ref: s,
+		"data-slot": "select",
+		className: t("slr-field slr-select", e),
+		...o,
+		children: a
+	}), /* @__PURE__ */ n("span", {
+		className: "slr-select-chevron",
+		"aria-hidden": "true"
+	})]
+}));
 i.displayName = "Select";
-export {
-  i as Select
-};
+export { i as Select };
+
 //# sourceMappingURL=select.js.map

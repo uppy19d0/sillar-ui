@@ -1,149 +1,135 @@
-import { jsx as f } from "react/jsx-runtime";
-import * as l from "react";
-import { u as N } from "./internal-DqU2Y-Nf.js";
-import { u as S, m as V } from "./roving-focus-DyQLs8l5.js";
-import { composeRefs as _ } from "./slot.js";
-import { cn as p } from "./utils.js";
-const w = l.createContext(null);
-function y(t) {
-  const r = l.useContext(w);
-  if (!r) throw new Error(`${t} must be rendered inside Tabs.`);
-  return r;
+import * as e from "react";
+import { n as t } from "./internal-DZrwZgYf.js";
+import { n, t as r } from "./roving-focus-BXWQiTw_.js";
+import { composeRefs as i } from "./slot.js";
+import { cn as a } from "./utils.js";
+import { jsx as o } from "react/jsx-runtime";
+// src/tabs.tsx
+var s = e.createContext(null);
+function c(t) {
+	let n = e.useContext(s);
+	if (!n) throw Error(`${t} must be rendered inside Tabs.`);
+	return n;
 }
-function I(t, r) {
-  return `${t}-tab-${encodeURIComponent(r)}`;
+function l(e, t) {
+	return `${e}-tab-${encodeURIComponent(t)}`;
 }
-function h(t, r) {
-  return `${t}-panel-${encodeURIComponent(r)}`;
+function u(e, t) {
+	return `${e}-panel-${encodeURIComponent(t)}`;
 }
-const L = l.forwardRef(
-  ({
-    value: t,
-    defaultValue: r,
-    onValueChange: n,
-    orientation: o = "horizontal",
-    activationMode: s = "automatic",
-    loop: i = !0,
-    className: T,
-    children: g,
-    ...x
-  }, a) => {
-    const [d, e] = N({
-      value: t,
-      defaultValue: r ?? "",
-      onChange: n
-    }), c = l.useId(), u = l.useRef(null), m = S(u, '[role="tab"]:not(:disabled)', d), b = l.useMemo(() => ({
-      value: d,
-      setValue: e,
-      orientation: o,
-      activationMode: s,
-      loop: i,
-      tabStop: m,
-      baseId: c
-    }), [s, c, i, o, d, e, m]);
-    return /* @__PURE__ */ f(w.Provider, { value: b, children: /* @__PURE__ */ f(
-      "div",
-      {
-        ...x,
-        ref: _(u, a),
-        "data-slot": "tabs",
-        "data-orientation": o,
-        className: p("slr-tabs", T),
-        children: g
-      }
-    ) });
-  }
-);
-L.displayName = "Tabs";
-const P = l.forwardRef(
-  ({ className: t, ...r }, n) => {
-    const { orientation: o } = y("TabsList");
-    return /* @__PURE__ */ f(
-      "div",
-      {
-        ...r,
-        ref: n,
-        role: "tablist",
-        "aria-orientation": o,
-        "data-slot": "tabs-list",
-        "data-orientation": o,
-        className: p("slr-tabs__list", t)
-      }
-    );
-  }
-);
-P.displayName = "TabsList";
-const $ = l.forwardRef(
-  ({ value: t, className: r, disabled: n, onClick: o, onFocus: s, onKeyDown: i, type: T, ...g }, x) => {
-    const a = y("TabsTrigger"), d = a.value === t;
-    return /* @__PURE__ */ f(
-      "button",
-      {
-        ...g,
-        ref: x,
-        id: I(a.baseId, t),
-        type: T ?? "button",
-        role: "tab",
-        "aria-selected": d,
-        "aria-controls": h(a.baseId, t),
-        tabIndex: (a.tabStop === null ? d || !a.value : a.tabStop === t) ? 0 : -1,
-        "data-value": t,
-        disabled: n,
-        "data-slot": "tabs-trigger",
-        "data-state": d ? "active" : "inactive",
-        "data-orientation": a.orientation,
-        className: p("slr-tabs__trigger", r),
-        onClick: (e) => {
-          o == null || o(e), !e.defaultPrevented && !n && a.setValue(t);
-        },
-        onFocus: (e) => {
-          s == null || s(e), !e.defaultPrevented && !n && a.activationMode === "automatic" && a.setValue(t);
-        },
-        onKeyDown: (e) => {
-          var R;
-          if (i == null || i(e), e.defaultPrevented) return;
-          if (a.activationMode === "manual" && ["Enter", " "].includes(e.key)) {
-            e.preventDefault(), a.setValue(t);
-            return;
-          }
-          const c = a.orientation === "horizontal" && window.getComputedStyle(e.currentTarget).direction === "rtl", u = a.orientation === "horizontal" ? c ? "ArrowRight" : "ArrowLeft" : "ArrowUp", m = a.orientation === "horizontal" ? c ? "ArrowLeft" : "ArrowRight" : "ArrowDown";
-          if (![u, m, "Home", "End"].includes(e.key)) return;
-          const b = e.currentTarget.closest('[role="tablist"]'), A = Array.from((b == null ? void 0 : b.querySelectorAll('[role="tab"]:not([disabled])')) ?? []);
-          e.preventDefault();
-          const C = e.key === "Home" ? "first" : e.key === "End" ? "last" : e.key === u ? "previous" : "next";
-          (R = V(A, e.currentTarget, { direction: C, loop: a.loop })) == null || R.focus();
-        }
-      }
-    );
-  }
-);
-$.displayName = "TabsTrigger";
-const z = l.forwardRef(
-  ({ value: t, className: r, ...n }, o) => {
-    const s = y("TabsContent"), i = s.value === t;
-    return /* @__PURE__ */ f(
-      "div",
-      {
-        ...n,
-        ref: o,
-        id: h(s.baseId, t),
-        role: "tabpanel",
-        "aria-labelledby": I(s.baseId, t),
-        tabIndex: 0,
-        hidden: !i,
-        "data-slot": "tabs-content",
-        "data-state": i ? "active" : "inactive",
-        "data-orientation": s.orientation,
-        className: p("slr-tabs__content", r)
-      }
-    );
-  }
-);
-z.displayName = "TabsContent";
-export {
-  L as Tabs,
-  z as TabsContent,
-  P as TabsList,
-  $ as TabsTrigger
-};
+var d = e.forwardRef(({ value: r, defaultValue: c, onValueChange: l, orientation: u = "horizontal", activationMode: d = "automatic", loop: f = !0, className: p, children: m, ...h }, g) => {
+	let [_, v] = t({
+		value: r,
+		defaultValue: c ?? "",
+		onChange: l
+	}), y = e.useId(), b = e.useRef(null), x = n(b, "[role=\"tab\"]:not(:disabled)", _), S = e.useMemo(() => ({
+		value: _,
+		setValue: v,
+		orientation: u,
+		activationMode: d,
+		loop: f,
+		tabStop: x,
+		baseId: y
+	}), [
+		d,
+		y,
+		f,
+		u,
+		_,
+		v,
+		x
+	]);
+	return /* @__PURE__ */ o(s.Provider, {
+		value: S,
+		children: /* @__PURE__ */ o("div", {
+			...h,
+			ref: i(b, g),
+			"data-slot": "tabs",
+			"data-orientation": u,
+			className: a("slr-tabs", p),
+			children: m
+		})
+	});
+});
+d.displayName = "Tabs";
+var f = e.forwardRef(({ className: e, ...t }, n) => {
+	let { orientation: r } = c("TabsList");
+	return /* @__PURE__ */ o("div", {
+		...t,
+		ref: n,
+		role: "tablist",
+		"aria-orientation": r,
+		"data-slot": "tabs-list",
+		"data-orientation": r,
+		className: a("slr-tabs__list", e)
+	});
+});
+f.displayName = "TabsList";
+var p = e.forwardRef(({ value: e, className: t, disabled: n, onClick: i, onFocus: s, onKeyDown: d, type: f, ...p }, m) => {
+	let h = c("TabsTrigger"), g = h.value === e;
+	return /* @__PURE__ */ o("button", {
+		...p,
+		ref: m,
+		id: l(h.baseId, e),
+		type: f ?? "button",
+		role: "tab",
+		"aria-selected": g,
+		"aria-controls": u(h.baseId, e),
+		tabIndex: (h.tabStop === null ? g || !h.value : h.tabStop === e) ? 0 : -1,
+		"data-value": e,
+		disabled: n,
+		"data-slot": "tabs-trigger",
+		"data-state": g ? "active" : "inactive",
+		"data-orientation": h.orientation,
+		className: a("slr-tabs__trigger", t),
+		onClick: (t) => {
+			i == null || i(t), !t.defaultPrevented && !n && h.setValue(e);
+		},
+		onFocus: (t) => {
+			s == null || s(t), !t.defaultPrevented && !n && h.activationMode === "automatic" && h.setValue(e);
+		},
+		onKeyDown: (t) => {
+			var n;
+			if (d == null || d(t), t.defaultPrevented) return;
+			if (h.activationMode === "manual" && ["Enter", " "].includes(t.key)) {
+				t.preventDefault(), h.setValue(e);
+				return;
+			}
+			let i = h.orientation === "horizontal" && window.getComputedStyle(t.currentTarget).direction === "rtl", a = h.orientation === "horizontal" ? i ? "ArrowRight" : "ArrowLeft" : "ArrowUp";
+			if (![
+				a,
+				h.orientation === "horizontal" ? i ? "ArrowLeft" : "ArrowRight" : "ArrowDown",
+				"Home",
+				"End"
+			].includes(t.key)) return;
+			let o = t.currentTarget.closest("[role=\"tablist\"]"), s = Array.from((o == null ? void 0 : o.querySelectorAll("[role=\"tab\"]:not([disabled])")) ?? []);
+			t.preventDefault();
+			let c = t.key === "Home" ? "first" : t.key === "End" ? "last" : t.key === a ? "previous" : "next";
+			(n = r(s, t.currentTarget, {
+				direction: c,
+				loop: h.loop
+			})) == null || n.focus();
+		}
+	});
+});
+p.displayName = "TabsTrigger";
+var m = e.forwardRef(({ value: e, className: t, ...n }, r) => {
+	let i = c("TabsContent"), s = i.value === e;
+	return /* @__PURE__ */ o("div", {
+		...n,
+		ref: r,
+		id: u(i.baseId, e),
+		role: "tabpanel",
+		"aria-labelledby": l(i.baseId, e),
+		tabIndex: 0,
+		hidden: !s,
+		"data-slot": "tabs-content",
+		"data-state": s ? "active" : "inactive",
+		"data-orientation": i.orientation,
+		className: a("slr-tabs__content", t)
+	});
+});
+m.displayName = "TabsContent";
+export { d as Tabs, m as TabsContent, f as TabsList, p as TabsTrigger };
+
 //# sourceMappingURL=tabs.js.map

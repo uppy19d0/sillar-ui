@@ -1,24 +1,17 @@
-import { jsx as e } from "react/jsx-runtime";
-import { cn as n } from "./utils.js";
-function p({
-  className: o,
-  orientation: r = "horizontal",
-  decorative: a = !0,
-  ...t
-}) {
-  return /* @__PURE__ */ e(
-    "div",
-    {
-      "data-slot": "separator",
-      "data-orientation": r,
-      role: a ? "none" : "separator",
-      "aria-orientation": a ? void 0 : r,
-      className: n("slr-separator", o),
-      ...t
-    }
-  );
+import "react";
+import { cn as e } from "./utils.js";
+import { jsx as t } from "react/jsx-runtime";
+// src/separator.tsx
+function n({ className: n, orientation: r = "horizontal", decorative: i = !0, ...a }) {
+	return /* @__PURE__ */ t("div", {
+		"data-slot": "separator",
+		"data-orientation": r,
+		role: i ? "none" : "separator",
+		"aria-orientation": i ? void 0 : r,
+		className: e("slr-separator", n),
+		...a
+	});
 }
-export {
-  p as Separator
-};
+export { n as Separator };
+
 //# sourceMappingURL=separator.js.map

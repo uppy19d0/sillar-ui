@@ -249,15 +249,16 @@
     "tailwind-merge": "^3.0.0"
   },
   "devDependencies": {
-    "@playwright/test": "^1.63.0",
-    "@types/react": "^19.2.6",
-    "@types/react-dom": "^19.2.3",
+    "@playwright/test": "^1.66.1",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react-swc": "^4.3.3",
-    "axe-core": "^4.13.0",
+    "axe-core": "^4.14.1",
+    "esbuild": "^0.28.2",
     "jsdom": "^31.3.0",
-    "react-live": "^4.1.8",
-    "typescript": "^7.0.2",
-    "vite": "6.4.6"
+    "react-live": "^5.0.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
   },
   "publishConfig": {
     "access": "public",

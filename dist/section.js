@@ -1,25 +1,41 @@
-import { jsx as r } from "react/jsx-runtime";
-import { cn as t } from "./utils.js";
-function a({ className: e, containerClassName: n, children: s, ...c }) {
-  return /* @__PURE__ */ r("section", { className: t("slr-section", e), ...c, children: /* @__PURE__ */ r("div", { className: t("slr-container", n), children: s }) });
+import "react";
+import { cn as e } from "./utils.js";
+import { jsx as t } from "react/jsx-runtime";
+// src/section.tsx
+function n({ className: n, containerClassName: r, children: i, ...a }) {
+	return /* @__PURE__ */ t("section", {
+		className: e("slr-section", n),
+		...a,
+		children: /* @__PURE__ */ t("div", {
+			className: e("slr-container", r),
+			children: i
+		})
+	});
 }
-function l({ className: e, ...n }) {
-  return /* @__PURE__ */ r("header", { className: t("slr-section-header", e), ...n });
+function r({ className: n, ...r }) {
+	return /* @__PURE__ */ t("header", {
+		className: e("slr-section-header", n),
+		...r
+	});
 }
-function m({ className: e, ...n }) {
-  return /* @__PURE__ */ r("span", { className: t("slr-eyebrow", e), ...n });
+function i({ className: n, ...r }) {
+	return /* @__PURE__ */ t("span", {
+		className: e("slr-eyebrow", n),
+		...r
+	});
 }
-function u({ className: e, ...n }) {
-  return /* @__PURE__ */ r("h2", { className: t("slr-section-title", e), ...n });
+function a({ className: n, ...r }) {
+	return /* @__PURE__ */ t("h2", {
+		className: e("slr-section-title", n),
+		...r
+	});
 }
-function f({ className: e, ...n }) {
-  return /* @__PURE__ */ r("p", { className: t("slr-section-description", e), ...n });
+function o({ className: n, ...r }) {
+	return /* @__PURE__ */ t("p", {
+		className: e("slr-section-description", n),
+		...r
+	});
 }
-export {
-  a as Section,
-  f as SectionDescription,
-  m as SectionEyebrow,
-  l as SectionHeader,
-  u as SectionTitle
-};
+export { n as Section, o as SectionDescription, i as SectionEyebrow, r as SectionHeader, a as SectionTitle };
+
 //# sourceMappingURL=section.js.map

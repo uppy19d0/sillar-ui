@@ -45,6 +45,10 @@
 - If you override `--slr-color-border` to make field edges stronger, override `--slr-color-field-border` instead.
 - The aggregate size budget grows from 128 to 147 kB raw and from 48.5 to 56 kB gzip. Per-module and consumer budgets do not change.
 
+### Tooling
+
+- Build with Vite 8, TypeScript 7.1 and `react-live` 5 in the documentation. Supported browsers are now explicit in the build configuration and stay the same.
+
 ## 1.4.0 — 2026-10-18
 
 - Add `Table`, `Pagination`, `Breadcrumb` and `Drawer` with focused `sillar-ui/table`, `sillar-ui/pagination`, `sillar-ui/breadcrumb` and `sillar-ui/drawer` entry points, `sillar-cli add` support and reference documentation.

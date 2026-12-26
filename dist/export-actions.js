@@ -1,51 +1,57 @@
-import { jsx as k } from "react/jsx-runtime";
-import { Button as v } from "./button.js";
-import { useLocale as A } from "./locale.js";
-import { cn as e } from "./utils.js";
-function w(t, {
-  labels: i,
-  onCopy: d,
-  onDownload: r,
-  onPdf: p,
-  onPrint: c,
-  onShare: f
-}) {
-  const n = [];
-  return c && n.push({ kind: "print", label: (i == null ? void 0 : i.print) ?? t.print, onClick: c }), p && n.push({ kind: "pdf", label: (i == null ? void 0 : i.pdf) ?? t.exportPdf, onClick: p }), d && n.push({ kind: "copy", label: (i == null ? void 0 : i.copy) ?? t.copy, onClick: d }), f && n.push({ kind: "share", label: (i == null ? void 0 : i.share) ?? t.share, onClick: f }), r && n.push({
-    kind: "download",
-    label: (i == null ? void 0 : i.download) ?? t.download,
-    onClick: r
-  }), n;
+import "react";
+import { Button as e } from "./button.js";
+import { useLocale as t } from "./locale.js";
+import { cn as n } from "./utils.js";
+import { jsx as r } from "react/jsx-runtime";
+// src/export-actions.tsx
+function i(e, { labels: t, onCopy: n, onDownload: r, onPdf: i, onPrint: a, onShare: o }) {
+	let s = [];
+	return a && s.push({
+		kind: "print",
+		label: (t == null ? void 0 : t.print) ?? e.print,
+		onClick: a
+	}), i && s.push({
+		kind: "pdf",
+		label: (t == null ? void 0 : t.pdf) ?? e.exportPdf,
+		onClick: i
+	}), n && s.push({
+		kind: "copy",
+		label: (t == null ? void 0 : t.copy) ?? e.copy,
+		onClick: n
+	}), o && s.push({
+		kind: "share",
+		label: (t == null ? void 0 : t.share) ?? e.share,
+		onClick: o
+	}), r && s.push({
+		kind: "download",
+		label: (t == null ? void 0 : t.download) ?? e.download,
+		onClick: r
+	}), s;
 }
-function E({
-  className: t,
-  actions: i,
-  labels: d,
-  onPrint: r,
-  onPdf: p,
-  onCopy: c,
-  onShare: f,
-  onDownload: n,
-  disabled: h = !1,
-  size: m = "sm",
-  ...x
-}) {
-  const { messages: C } = A(), u = i ?? w(C, { labels: d, onCopy: c, onDownload: n, onPdf: p, onPrint: r, onShare: f });
-  return u.length === 0 ? null : /* @__PURE__ */ k("div", { "data-slot": "export-actions", className: e("slr-export-actions", t), ...x, children: u.map((o) => /* @__PURE__ */ k(
-    v,
-    {
-      size: m,
-      variant: o.variant ?? (o.kind === "pdf" ? "default" : "outline"),
-      loading: o.loading,
-      disabled: h || o.disabled,
-      onClick: o.onClick,
-      "data-export-action": o.kind,
-      children: o.label
-    },
-    o.kind
-  )) });
+function a({ className: a, actions: o, labels: s, onPrint: c, onPdf: l, onCopy: u, onShare: d, onDownload: f, disabled: p = !1, size: m = "sm", ...h }) {
+	let { messages: g } = t(), _ = o ?? i(g, {
+		labels: s,
+		onCopy: u,
+		onDownload: f,
+		onPdf: l,
+		onPrint: c,
+		onShare: d
+	});
+	return _.length === 0 ? null : /* @__PURE__ */ r("div", {
+		"data-slot": "export-actions",
+		className: n("slr-export-actions", a),
+		...h,
+		children: _.map((t) => /* @__PURE__ */ r(e, {
+			size: m,
+			variant: t.variant ?? (t.kind === "pdf" ? "default" : "outline"),
+			loading: t.loading,
+			disabled: p || t.disabled,
+			onClick: t.onClick,
+			"data-export-action": t.kind,
+			children: t.label
+		}, t.kind))
+	});
 }
-export {
-  E as ExportActions
-};
+export { a as ExportActions };
+
 //# sourceMappingURL=export-actions.js.map

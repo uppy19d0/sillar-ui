@@ -1,42 +1,46 @@
-import { jsx as a } from "react/jsx-runtime";
-import { cva as n } from "class-variance-authority";
-import { cn as o } from "./utils.js";
-const s = n("slr-callout", {
-  variants: {
-    variant: {
-      info: "slr-callout--info",
-      success: "slr-callout--success",
-      warning: "slr-callout--warning",
-      danger: "slr-callout--danger"
-    }
-  },
-  defaultVariants: { variant: "info" }
+import "react";
+import { cva as e } from "class-variance-authority";
+import { cn as t } from "./utils.js";
+import { jsx as n } from "react/jsx-runtime";
+// src/callout.tsx
+var r = e("slr-callout", {
+	variants: { variant: {
+		info: "slr-callout--info",
+		success: "slr-callout--success",
+		warning: "slr-callout--warning",
+		danger: "slr-callout--danger"
+	} },
+	defaultVariants: { variant: "info" }
 });
-function e({ className: t, variant: l, ...r }) {
-  return /* @__PURE__ */ a(
-    "div",
-    {
-      "data-slot": "callout",
-      role: l === "danger" ? "alert" : void 0,
-      className: o(s({ variant: l }), t),
-      ...r
-    }
-  );
+function i({ className: e, variant: i, ...a }) {
+	return /* @__PURE__ */ n("div", {
+		"data-slot": "callout",
+		role: i === "danger" ? "alert" : void 0,
+		className: t(r({ variant: i }), e),
+		...a
+	});
 }
-function d({ className: t, ...l }) {
-  return /* @__PURE__ */ a("span", { "data-slot": "callout-icon", className: o("slr-callout__icon", t), ...l });
+function a({ className: e, ...r }) {
+	return /* @__PURE__ */ n("span", {
+		"data-slot": "callout-icon",
+		className: t("slr-callout__icon", e),
+		...r
+	});
 }
-function f({ className: t, ...l }) {
-  return /* @__PURE__ */ a("h3", { "data-slot": "callout-title", className: o("slr-callout__title", t), ...l });
+function o({ className: e, ...r }) {
+	return /* @__PURE__ */ n("h3", {
+		"data-slot": "callout-title",
+		className: t("slr-callout__title", e),
+		...r
+	});
 }
-function m({ className: t, ...l }) {
-  return /* @__PURE__ */ a("div", { "data-slot": "callout-description", className: o("slr-callout__description", t), ...l });
+function s({ className: e, ...r }) {
+	return /* @__PURE__ */ n("div", {
+		"data-slot": "callout-description",
+		className: t("slr-callout__description", e),
+		...r
+	});
 }
-export {
-  e as Callout,
-  m as CalloutDescription,
-  d as CalloutIcon,
-  f as CalloutTitle,
-  s as calloutVariants
-};
+export { i as Callout, s as CalloutDescription, a as CalloutIcon, o as CalloutTitle, r as calloutVariants };
+
 //# sourceMappingURL=callout.js.map

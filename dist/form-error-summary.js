@@ -1,45 +1,41 @@
-import { jsxs as b, jsx as l } from "react/jsx-runtime";
-import * as i from "react";
-import { useLocale as p } from "./locale.js";
-import { cn as _ } from "./utils.js";
-const I = i.forwardRef(
-  ({ errors: o, title: n, className: c, id: s, tabIndex: d = -1, role: f = "region", ...m }, u) => {
-    const y = i.useId(), { messages: h } = p();
-    if (o.length === 0) return null;
-    const t = `${s ?? y}-title`;
-    return /* @__PURE__ */ b(
-      "div",
-      {
-        ...m,
-        ref: u,
-        id: s,
-        role: f,
-        tabIndex: d,
-        "aria-labelledby": m["aria-labelledby"] ?? (m["aria-label"] ? void 0 : t),
-        className: _("slr-form-error-summary", c),
-        children: [
-          /* @__PURE__ */ l("h2", { id: t, className: "slr-form-error-summary__title", children: n ?? h.formProblem }),
-          /* @__PURE__ */ l("ul", { className: "slr-form-error-summary__list", children: o.map((e, g) => /* @__PURE__ */ l("li", { children: /* @__PURE__ */ l(
-            "a",
-            {
-              href: `#${encodeURIComponent(e.id)}`,
-              className: "slr-form-error-summary__link",
-              onClick: (r) => {
-                if (r.defaultPrevented || r.button !== 0 || r.metaKey || r.ctrlKey || r.shiftKey || r.altKey) return;
-                r.preventDefault();
-                const a = r.currentTarget.ownerDocument.getElementById(e.id);
-                a && "focus" in a && typeof a.focus == "function" && a.focus();
-              },
-              children: e.message
-            }
-          ) }, `${e.id}-${g}`)) })
-        ]
-      }
-    );
-  }
-);
-I.displayName = "FormErrorSummary";
-export {
-  I as FormErrorSummary
-};
+import * as e from "react";
+import { useLocale as t } from "./locale.js";
+import { cn as n } from "./utils.js";
+import { jsx as r, jsxs as i } from "react/jsx-runtime";
+// src/form-error-summary.tsx
+var a = e.forwardRef(({ errors: a, title: o, className: s, id: c, tabIndex: l = -1, role: u = "region", ...d }, f) => {
+	let p = e.useId(), { messages: m } = t();
+	if (a.length === 0) return null;
+	let h = `${c ?? p}-title`;
+	return /* @__PURE__ */ i("div", {
+		...d,
+		ref: f,
+		id: c,
+		role: u,
+		tabIndex: l,
+		"aria-labelledby": d["aria-labelledby"] ?? (d["aria-label"] ? void 0 : h),
+		className: n("slr-form-error-summary", s),
+		children: [/* @__PURE__ */ r("h2", {
+			id: h,
+			className: "slr-form-error-summary__title",
+			children: o ?? m.formProblem
+		}), /* @__PURE__ */ r("ul", {
+			className: "slr-form-error-summary__list",
+			children: a.map((e, t) => /* @__PURE__ */ r("li", { children: /* @__PURE__ */ r("a", {
+				href: `#${encodeURIComponent(e.id)}`,
+				className: "slr-form-error-summary__link",
+				onClick: (t) => {
+					if (t.defaultPrevented || t.button !== 0 || t.metaKey || t.ctrlKey || t.shiftKey || t.altKey) return;
+					t.preventDefault();
+					let n = t.currentTarget.ownerDocument.getElementById(e.id);
+					n && "focus" in n && typeof n.focus == "function" && n.focus();
+				},
+				children: e.message
+			}) }, `${e.id}-${t}`))
+		})]
+	});
+});
+a.displayName = "FormErrorSummary";
+export { a as FormErrorSummary };
+
 //# sourceMappingURL=form-error-summary.js.map

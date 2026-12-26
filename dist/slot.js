@@ -1,50 +1,43 @@
-import * as r from "react";
-import { cn as s } from "./utils.js";
-function i(...n) {
-  return (e) => {
-    const o = n.map((t) => {
-      if (typeof t == "function") return t(e);
-      t && (t.current = e);
-    });
-    if (o.some((t) => typeof t == "function"))
-      return () => {
-        n.forEach((t, c) => {
-          const f = o[c];
-          typeof f == "function" ? f() : typeof t == "function" ? t(null) : t && (t.current = null);
-        });
-      };
-  };
+import * as e from "react";
+import { cn as t } from "./utils.js";
+// src/slot.tsx
+function n(...e) {
+	return (t) => {
+		let n = e.map((e) => {
+			if (typeof e == "function") return e(t);
+			e && (e.current = t);
+		});
+		if (n.some((e) => typeof e == "function")) return () => {
+			e.forEach((e, t) => {
+				let r = n[t];
+				typeof r == "function" ? r() : typeof e == "function" ? e(null) : e && (e.current = null);
+			});
+		};
+	};
 }
-function p(n) {
-  const e = Object.getOwnPropertyDescriptor(n.props, "ref"), o = Object.getOwnPropertyDescriptor(n, "ref");
-  return (e && "value" in e ? e.value : void 0) ?? (o && "value" in o ? o.value : void 0);
-}
-function a(n, e) {
-  return (o) => {
-    n == null || n(o), o.defaultPrevented || e == null || e(o);
-  };
-}
-const m = r.forwardRef(
-  ({ children: n, ...e }, o) => {
-    if (!r.isValidElement(n) || n.type === r.Fragment)
-      throw new Error("Sillar UI Slot expects exactly one valid non-Fragment React element.");
-    const t = n.props, c = { ...e, ...t };
-    Object.keys(e).forEach((u) => {
-      /^on[A-Z]/.test(u) && typeof e[u] == "function" && (c[u] = a(
-        t[u],
-        e[u]
-      ));
-    }), c.className = s(e.className, t.className), c.style = {
-      ...e.style,
-      ...t.style
-    };
-    const f = p(n);
-    return c.ref = r.useMemo(() => i(o, f), [o, f]), r.cloneElement(n, c);
-  }
-);
-m.displayName = "Slot";
-export {
-  m as Slot,
-  i as composeRefs
-};
+var r = e.forwardRef(({ children: r, ...i }, a) => {
+	if (!e.isValidElement(r) || r.type === e.Fragment) throw Error("Sillar UI Slot expects exactly one valid non-Fragment React element.");
+	let o = r.props, s = {
+		...i,
+		...o
+	};
+	Object.keys(i).forEach((e) => {
+		/^on[A-Z]/.test(e) && typeof i[e] == "function" && (s[e] = function(e, t) {
+			return (n) => {
+				e == null || e(n), n.defaultPrevented || t == null || t(n);
+			};
+		}(o[e], i[e]));
+	}), s.className = t(i.className, o.className), s.style = {
+		...i.style,
+		...o.style
+	};
+	let c = function(e) {
+		let t = Object.getOwnPropertyDescriptor(e.props, "ref"), n = Object.getOwnPropertyDescriptor(e, "ref");
+		return (t && "value" in t ? t.value : void 0) ?? (n && "value" in n ? n.value : void 0);
+	}(r);
+	return s.ref = e.useMemo(() => n(a, c), [a, c]), e.cloneElement(r, s);
+});
+r.displayName = "Slot";
+export { r as Slot, n as composeRefs };
+
 //# sourceMappingURL=slot.js.map

@@ -1,25 +1,20 @@
-import { jsx as r } from "react/jsx-runtime";
-import * as m from "react";
-import { Button as c } from "./button.js";
-const s = {
-  sm: "iconSm",
-  default: "icon",
-  lg: "iconLg"
-}, f = m.forwardRef(
-  ({ label: o, tooltip: t, size: a = "default", children: i, ...e }, n) => /* @__PURE__ */ r(
-    c,
-    {
-      ref: n,
-      size: s[a],
-      "aria-label": o,
-      title: t,
-      ...e,
-      children: i
-    }
-  )
-);
-f.displayName = "IconButton";
-export {
-  f as IconButton
-};
+import * as e from "react";
+import { Button as t } from "./button.js";
+import { jsx as n } from "react/jsx-runtime";
+// src/icon-button.tsx
+var r = {
+	sm: "iconSm",
+	default: "icon",
+	lg: "iconLg"
+}, i = e.forwardRef(({ label: e, tooltip: i, size: a = "default", children: o, ...s }, c) => /* @__PURE__ */ n(t, {
+	ref: c,
+	size: r[a],
+	"aria-label": e,
+	title: i,
+	...s,
+	children: o
+}));
+i.displayName = "IconButton";
+export { i as IconButton };
+
 //# sourceMappingURL=icon-button.js.map

@@ -4,6 +4,10 @@ import react from '@vitejs/plugin-react-swc';
 export default defineConfig({
   plugins: [react()],
   build: {
+    // Browsers the published files support. Set here so that updating Vite never raises it silently.
+    target: ['es2020', 'edge88', 'firefox78', 'chrome87', 'safari14'],
+    // Keeps one compact rule set; the default minifier repeats rules and themes for these browsers.
+    cssMinify: 'esbuild',
     lib: {
       entry: {
         index: 'src/index.ts',
