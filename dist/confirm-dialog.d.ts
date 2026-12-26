@@ -10,8 +10,12 @@ export interface ConfirmDialogProps extends Omit<DialogProps, 'children'> {
     cancelLabel?: React.ReactNode;
     confirmVariant?: ButtonProps['variant'];
     confirmLoading?: boolean;
-    onConfirm?: React.MouseEventHandler<HTMLButtonElement>;
+    /**
+     * Return a promise to keep the dialog open, with the button loading, until it settles.
+     * It closes when the promise resolves and stays open when it rejects, so show the error yourself.
+     */
+    onConfirm?: (event: React.MouseEvent<HTMLButtonElement>) => unknown;
     contentProps?: Omit<DialogContentProps, 'children'>;
 }
-export declare function ConfirmDialog({ trigger, title, description, children, confirmLabel, cancelLabel, confirmVariant, confirmLoading, onConfirm, contentProps, ...props }: ConfirmDialogProps): React.JSX.Element;
+export declare function ConfirmDialog({ trigger, title, description, children, confirmLabel, cancelLabel, confirmVariant, confirmLoading, onConfirm, contentProps, open, defaultOpen, onOpenChange, }: ConfirmDialogProps): React.JSX.Element;
 //# sourceMappingURL=confirm-dialog.d.ts.map

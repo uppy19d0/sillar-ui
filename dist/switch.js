@@ -1,6 +1,6 @@
 import { jsx as c } from "react/jsx-runtime";
 import * as n from "react";
-import { u as p } from "./internal-D9EwPR7x.js";
+import { u as p } from "./internal-DqU2Y-Nf.js";
 import { cn as w } from "./utils.js";
 const k = n.forwardRef(
   ({ checked: r, defaultChecked: o = !1, onCheckedChange: h, onClick: e, className: d, disabled: a, type: l, ...m }, u) => {

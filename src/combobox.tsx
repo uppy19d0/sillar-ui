@@ -1,5 +1,6 @@
 import * as React from 'react';
 import { useControllableState } from './internal';
+import { useLocale } from './locale';
 import { cn } from './utils';
 
 export interface ComboboxOption {
@@ -41,9 +42,12 @@ export interface ComboboxProps extends Omit<React.HTMLAttributes<HTMLDivElement>
   inputProps?: Omit<React.InputHTMLAttributes<HTMLInputElement>, 'value' | 'defaultValue' | 'onChange' | 'role' | 'name' | 'disabled' | 'required' | 'form'>;
 }
 
+/** Ignores case and accents: `telefono` finds `Teléfono`. */
+const fold = (text: string) => text.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLocaleLowerCase();
+
 function defaultFilter(option: ComboboxOption, { normalizedQuery }: ComboboxFilterContext) {
-  return [option.label, option.value, ...(option.keywords ?? [])]
-    .some((entry) => entry.toLocaleLowerCase().includes(normalizedQuery));
+  const needle = fold(normalizedQuery);
+  return [option.label, option.value, ...(option.keywords ?? [])].some((entry) => fold(entry).includes(needle));
 }
 
 function nextEnabledIndex(options: ComboboxOption[], current: number, direction: 1 | -1, loop: boolean) {
@@ -77,10 +81,10 @@ export const Combobox = React.forwardRef<HTMLDivElement, ComboboxProps>(({
   onOpenChange,
   filter = defaultFilter,
   onCreateOption,
-  placeholder = 'Search options',
-  emptyMessage = 'No options found',
-  loadingMessage = 'Loading options',
-  createMessage = (query) => `Create “${query}”`,
+  placeholder: placeholderProp,
+  emptyMessage: emptyProp,
+  loadingMessage: loadingProp,
+  createMessage: createProp,
   loading = false,
   loop = true,
   name,
@@ -93,6 +97,11 @@ export const Combobox = React.forwardRef<HTMLDivElement, ComboboxProps>(({
   'aria-labelledby': ariaLabelledBy,
   ...props
 }, ref) => {
+  const { messages } = useLocale();
+  const placeholder = placeholderProp ?? messages.searchOptions;
+  const emptyMessage = emptyProp ?? messages.noOptions;
+  const loadingMessage = loadingProp ?? messages.loadingOptions;
+  const createMessage = createProp ?? messages.createOption;
   const [selected, setSelected] = useControllableState({ value, defaultValue, onChange: onValueChange });
   const initialLabel = options.find((option) => option.value === defaultValue)?.label ?? defaultInputValue;
   const [query, setQuery] = useControllableState({ value: inputValue, defaultValue: initialLabel, onChange: onInputValueChange });
@@ -176,7 +185,7 @@ export const Combobox = React.forwardRef<HTMLDivElement, ComboboxProps>(({
         }
       }}
     />
-    <span id={statusId} className="slr-visually-hidden" role="status" aria-live="polite">{loading ? loadingMessage : `${filtered.length} options available`}</span>
+    <span id={statusId} className="slr-visually-hidden" role="status" aria-live="polite">{loading ? loadingMessage : messages.optionsAvailable(filtered.length)}</span>
     {resolvedOpen && <div id={listboxId} role="listbox" aria-busy={loading || undefined} data-slot="combobox-content" className="slr-combobox__content">
       {loading
         ? <div role="presentation" className="slr-combobox__empty">{loadingMessage}</div>

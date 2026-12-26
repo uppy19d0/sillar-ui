@@ -1,24 +1,25 @@
 import { jsxs as b, jsx as l } from "react/jsx-runtime";
-import * as t from "react";
-import { cn as g } from "./utils.js";
-const p = t.forwardRef(
-  ({ errors: o, title: n = "There is a problem", className: c, id: i, tabIndex: d = -1, role: f = "region", ...m }, u) => {
-    const y = t.useId();
+import * as i from "react";
+import { useLocale as p } from "./locale.js";
+import { cn as _ } from "./utils.js";
+const I = i.forwardRef(
+  ({ errors: o, title: n, className: c, id: s, tabIndex: d = -1, role: f = "region", ...m }, u) => {
+    const y = i.useId(), { messages: h } = p();
     if (o.length === 0) return null;
-    const s = `${i ?? y}-title`;
+    const t = `${s ?? y}-title`;
     return /* @__PURE__ */ b(
       "div",
       {
         ...m,
         ref: u,
-        id: i,
+        id: s,
         role: f,
         tabIndex: d,
-        "aria-labelledby": m["aria-labelledby"] ?? (m["aria-label"] ? void 0 : s),
-        className: g("slr-form-error-summary", c),
+        "aria-labelledby": m["aria-labelledby"] ?? (m["aria-label"] ? void 0 : t),
+        className: _("slr-form-error-summary", c),
         children: [
-          /* @__PURE__ */ l("h2", { id: s, className: "slr-form-error-summary__title", children: n }),
-          /* @__PURE__ */ l("ul", { className: "slr-form-error-summary__list", children: o.map((e, h) => /* @__PURE__ */ l("li", { children: /* @__PURE__ */ l(
+          /* @__PURE__ */ l("h2", { id: t, className: "slr-form-error-summary__title", children: n ?? h.formProblem }),
+          /* @__PURE__ */ l("ul", { className: "slr-form-error-summary__list", children: o.map((e, g) => /* @__PURE__ */ l("li", { children: /* @__PURE__ */ l(
             "a",
             {
               href: `#${encodeURIComponent(e.id)}`,
@@ -31,14 +32,14 @@ const p = t.forwardRef(
               },
               children: e.message
             }
-          ) }, `${e.id}-${h}`)) })
+          ) }, `${e.id}-${g}`)) })
         ]
       }
     );
   }
 );
-p.displayName = "FormErrorSummary";
+I.displayName = "FormErrorSummary";
 export {
-  p as FormErrorSummary
+  I as FormErrorSummary
 };
 //# sourceMappingURL=form-error-summary.js.map

@@ -1,5 +1,6 @@
 import * as React from 'react';
 import { useControllableState } from './internal';
+import { useLocale } from './locale';
 import { cn } from './utils';
 
 export type PaginationItemKind = number | 'ellipsis-start' | 'ellipsis-end';
@@ -43,13 +44,6 @@ export interface PaginationLabels {
   page: (page: number) => string;
 }
 
-const defaultLabels: PaginationLabels = {
-  navigation: 'Pagination',
-  previous: 'Previous',
-  next: 'Next',
-  page: (page) => `Page ${page}`,
-};
-
 export interface PaginationProps extends Omit<React.ComponentPropsWithoutRef<'nav'>, 'onChange' | 'children'> {
   /** Current page (1-based) for controlled use. */
   page?: number;
@@ -58,7 +52,7 @@ export interface PaginationProps extends Omit<React.ComponentPropsWithoutRef<'na
   onPageChange?: (page: number) => void;
   siblingCount?: number;
   boundaryCount?: number;
-  /** Localized text. Provide all four keys: they are announced by assistive technology. */
+  /** Overrides the text from `LocaleProvider`. It is announced by assistive technology. */
   labels?: Partial<PaginationLabels>;
   /** Render real links (useful for server-rendered or crawlable pages). Clicks still call `onPageChange`. */
   getHref?: (page: number) => string;
@@ -68,7 +62,8 @@ export interface PaginationProps extends Omit<React.ComponentPropsWithoutRef<'na
 export const Pagination = React.forwardRef<HTMLElement, PaginationProps>(
   ({ page, defaultPage = 1, pageCount, onPageChange, siblingCount, boundaryCount, labels, getHref, disabled = false, className, ...props }, ref) => {
     const [value, setValue] = useControllableState({ value: page, defaultValue: defaultPage, onChange: onPageChange });
-    const text = { ...defaultLabels, ...labels };
+    const { messages } = useLocale();
+    const text: PaginationLabels = { navigation: messages.pagination, previous: messages.previous, next: messages.next, page: messages.page, ...labels };
     const total = integer(pageCount, 0, 0);
     const current = total === 0 ? 0 : Math.min(Math.max(integer(value, 1, 1), 1), total);
     if (total <= 1) return null;

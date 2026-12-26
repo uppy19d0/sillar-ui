@@ -20,5 +20,6 @@ export declare function useToast(): {
 export interface ToastViewportProps extends React.HTMLAttributes<HTMLDivElement> {
     closeLabel?: string;
 }
+/** Notifications wait while the pointer or keyboard focus is on them (WCAG 2.2.1). */
 export declare const ToastViewport: React.ForwardRefExoticComponent<ToastViewportProps & React.RefAttributes<HTMLDivElement>>;
 //# sourceMappingURL=toast.d.ts.map

@@ -25,7 +25,7 @@ export interface PaginationProps extends Omit<React.ComponentPropsWithoutRef<'na
     onPageChange?: (page: number) => void;
     siblingCount?: number;
     boundaryCount?: number;
-    /** Localized text. Provide all four keys: they are announced by assistive technology. */
+    /** Overrides the text from `LocaleProvider`. It is announced by assistive technology. */
     labels?: Partial<PaginationLabels>;
     /** Render real links (useful for server-rendered or crawlable pages). Clicks still call `onPageChange`. */
     getHref?: (page: number) => string;

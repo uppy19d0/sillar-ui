@@ -1,6 +1,6 @@
 {
   "name": "sillar-ui",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "description": "Accessible, typed React primitives and design tokens for consistent product interfaces.",
   "license": "MIT",
   "type": "module",
@@ -126,6 +126,14 @@
       "types": "./dist/label.d.ts",
       "import": "./dist/label.js"
     },
+    "./locale": {
+      "types": "./dist/locale.d.ts",
+      "import": "./dist/locale.js"
+    },
+    "./locales": {
+      "types": "./dist/locales.d.ts",
+      "import": "./dist/locales.js"
+    },
     "./money-input": {
       "types": "./dist/money-input.d.ts",
       "import": "./dist/money-input.js"
@@ -249,7 +257,7 @@
     "jsdom": "^26.1.0",
     "react-live": "^4.1.8",
     "typescript": "^7.0.2",
-    "vite": "6.4.3"
+    "vite": "6.4.6"
   },
   "publishConfig": {
     "access": "public",

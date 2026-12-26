@@ -1,13 +1,14 @@
 import * as React from 'react';
 import { useControllableState } from './internal';
 import { moveFocus } from './internal/roving-focus';
+import { useLocale } from './locale';
 import { cn } from './utils';
 
 type NavigationContextValue = { value: string; setValue: (value: string) => void; baseId: string };
 const NavigationContext = React.createContext<NavigationContextValue | null>(null);
 function useNavigation(name: string) { const value = React.useContext(NavigationContext); if (!value) throw new Error(`${name} must be rendered inside NavigationMenu.`); return value; }
 export interface NavigationMenuProps extends Omit<React.HTMLAttributes<HTMLElement>, 'defaultValue' | 'onChange'> { value?: string; defaultValue?: string; onValueChange?: (value: string) => void; label?: string }
-export const NavigationMenu = React.forwardRef<HTMLElement, NavigationMenuProps>(({ value, defaultValue = '', onValueChange, label = 'Primary navigation', className, children, ...props }, ref) => { const [resolved, setValue] = useControllableState({ value, defaultValue, onChange: onValueChange }); const baseId = React.useId(); const context = React.useMemo(() => ({ value: resolved, setValue, baseId }), [baseId, resolved, setValue]); return <NavigationContext.Provider value={context}><nav {...props} ref={ref} aria-label={label} data-slot="navigation-menu" className={cn('slr-navigation', className)}>{children}</nav></NavigationContext.Provider>; });
+export const NavigationMenu = React.forwardRef<HTMLElement, NavigationMenuProps>(({ value, defaultValue = '', onValueChange, label, className, children, ...props }, ref) => { const { messages } = useLocale(); const [resolved, setValue] = useControllableState({ value, defaultValue, onChange: onValueChange }); const baseId = React.useId(); const context = React.useMemo(() => ({ value: resolved, setValue, baseId }), [baseId, resolved, setValue]); return <NavigationContext.Provider value={context}><nav {...props} ref={ref} aria-label={label ?? messages.primaryNavigation} data-slot="navigation-menu" className={cn('slr-navigation', className)}>{children}</nav></NavigationContext.Provider>; });
 NavigationMenu.displayName = 'NavigationMenu';
 export const NavigationMenuList = React.forwardRef<HTMLUListElement, React.HTMLAttributes<HTMLUListElement>>(({ className, ...props }, ref) => <ul {...props} ref={ref} data-slot="navigation-menu-list" className={cn('slr-navigation__list', className)} />);
 NavigationMenuList.displayName = 'NavigationMenuList';

@@ -12,6 +12,8 @@ import {
   type DialogContentProps,
   type DialogProps,
 } from './dialog';
+import { useControllableState } from './internal';
+import { useLocale } from './locale';
 
 export interface ConfirmDialogProps extends Omit<DialogProps, 'children'> {
   trigger?: React.ReactNode;
@@ -22,7 +24,11 @@ export interface ConfirmDialogProps extends Omit<DialogProps, 'children'> {
   cancelLabel?: React.ReactNode;
   confirmVariant?: ButtonProps['variant'];
   confirmLoading?: boolean;
-  onConfirm?: React.MouseEventHandler<HTMLButtonElement>;
+  /**
+   * Return a promise to keep the dialog open, with the button loading, until it settles.
+   * It closes when the promise resolves and stays open when it rejects, so show the error yourself.
+   */
+  onConfirm?: (event: React.MouseEvent<HTMLButtonElement>) => unknown;
   contentProps?: Omit<DialogContentProps, 'children'>;
 }
 
@@ -31,16 +37,28 @@ export function ConfirmDialog({
   title,
   description,
   children,
-  confirmLabel = 'Confirm',
-  cancelLabel = 'Cancel',
+  confirmLabel,
+  cancelLabel,
   confirmVariant = 'destructive',
   confirmLoading = false,
   onConfirm,
   contentProps,
-  ...props
+  open,
+  defaultOpen = false,
+  onOpenChange,
 }: ConfirmDialogProps) {
+  const { messages } = useLocale();
+  const [resolvedOpen, setOpen] = useControllableState({ value: open, defaultValue: defaultOpen, onChange: onOpenChange });
+  const [pending, setPending] = React.useState(false);
+  const confirm = (event: React.MouseEvent<HTMLButtonElement>) => {
+    const result = onConfirm?.(event);
+    if (event.defaultPrevented) return;
+    if (!(result instanceof Promise)) { setOpen(false); return; }
+    setPending(true);
+    result.then(() => setOpen(false), () => undefined).finally(() => setPending(false));
+  };
   return (
-    <Dialog {...props}>
+    <Dialog open={resolvedOpen} onOpenChange={setOpen}>
       {trigger ? <DialogTrigger asChild>{trigger}</DialogTrigger> : null}
       <DialogContent {...contentProps}>
         <DialogHeader>
@@ -50,13 +68,11 @@ export function ConfirmDialog({
         {children}
         <DialogFooter>
           <DialogClose asChild>
-            <Button variant="outline">{cancelLabel}</Button>
+            <Button variant="outline">{cancelLabel ?? messages.cancel}</Button>
           </DialogClose>
-          <DialogClose asChild>
-            <Button variant={confirmVariant} loading={confirmLoading} onClick={onConfirm}>
-              {confirmLabel}
-            </Button>
-          </DialogClose>
+          <Button variant={confirmVariant} loading={confirmLoading || pending} onClick={confirm}>
+            {confirmLabel ?? messages.confirm}
+          </Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>

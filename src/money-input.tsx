@@ -1,5 +1,6 @@
 import * as React from 'react';
 import { Input } from './input';
+import { useLocale } from './locale';
 import { cn } from './utils';
 
 export function parseNumericInput(input: string, locale = 'en-US') {
@@ -77,7 +78,7 @@ export const MoneyInput = React.forwardRef<HTMLInputElement, MoneyInputProps>(
     className,
     value,
     defaultValue,
-    locale = 'en-US',
+    locale: localeProp,
     currency = 'USD',
     minimumFractionDigits = 2,
     maximumFractionDigits = 2,
@@ -87,6 +88,8 @@ export const MoneyInput = React.forwardRef<HTMLInputElement, MoneyInputProps>(
     onBlur,
     ...props
   }, ref) => {
+    const context = useLocale();
+    const locale = localeProp ?? context.locale ?? 'en-US';
     const formatterOptions = React.useMemo<Intl.NumberFormatOptions>(() => ({
       currency,
       maximumFractionDigits,
@@ -148,13 +151,15 @@ export const PercentageInput = React.forwardRef<HTMLInputElement, PercentageInpu
     className,
     value,
     defaultValue,
-    locale = 'en-US',
+    locale: localeProp,
     minimumFractionDigits = 0,
     maximumFractionDigits = 2,
     onValueChange,
     onBlur,
     ...props
   }, ref) => {
+    const context = useLocale();
+    const locale = localeProp ?? context.locale ?? 'en-US';
     const formatterOptions = React.useMemo<Intl.NumberFormatOptions>(() => ({
       maximumFractionDigits,
       minimumFractionDigits,

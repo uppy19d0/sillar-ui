@@ -1,7 +1,7 @@
 import * as React from 'react';
 export interface BreadcrumbProps extends React.ComponentPropsWithoutRef<'nav'> {
 }
-/** Navigation landmark. The default accessible name is English: pass `aria-label` to localize it. */
+/** Navigation landmark. The accessible name follows `LocaleProvider`; `aria-label` overrides it. */
 export declare const Breadcrumb: React.ForwardRefExoticComponent<BreadcrumbProps & React.RefAttributes<HTMLElement>>;
 export declare const BreadcrumbList: React.ForwardRefExoticComponent<Omit<React.DetailedHTMLProps<React.OlHTMLAttributes<HTMLOListElement>, HTMLOListElement>, "ref"> & React.RefAttributes<HTMLOListElement>>;
 export declare const BreadcrumbItem: React.ForwardRefExoticComponent<Omit<React.DetailedHTMLProps<React.LiHTMLAttributes<HTMLLIElement>, HTMLLIElement>, "ref"> & React.RefAttributes<HTMLLIElement>>;

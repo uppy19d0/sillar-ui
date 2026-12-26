@@ -1,38 +1,39 @@
-import { jsxs as k, jsx as c } from "react/jsx-runtime";
-import * as f from "react";
-import { cn as V } from "./utils.js";
-const w = (r, s) => r.getFullYear() === s.getFullYear() && r.getMonth() === s.getMonth() && r.getDate() === s.getDate(), m = (r) => new Date(r.getFullYear(), r.getMonth(), r.getDate()), a = (r, s) => new Date(r.getFullYear(), r.getMonth(), r.getDate() + s), u = (r, s) => new Date(r.getFullYear(), r.getMonth() + s, 1), C = f.forwardRef(({ value: r, defaultValue: s = null, onValueChange: y, month: _, defaultMonth: R, onMonthChange: D, min: F, max: M, locale: h = "en", weekStartsOn: d = 0, previousLabel: T = "Previous month", nextLabel: j = "Next month", className: q, ...x }, B) => {
-  const b = r !== void 0, [U, z] = f.useState(s), g = b ? r : U, N = _ !== void 0, [E, H] = f.useState(() => m(R ?? g ?? /* @__PURE__ */ new Date())), n = N ? _ : E, [K, Y] = f.useState(() => m(g ?? /* @__PURE__ */ new Date())), p = (t) => {
+import { jsxs as F, jsx as i } from "react/jsx-runtime";
+import * as d from "react";
+import { useLocale as re } from "./locale.js";
+import { cn as oe } from "./utils.js";
+const u = (r, s) => r.getFullYear() === s.getFullYear() && r.getMonth() === s.getMonth() && r.getDate() === s.getDate(), m = (r) => new Date(r.getFullYear(), r.getMonth(), r.getDate()), a = (r, s) => new Date(r.getFullYear(), r.getMonth(), r.getDate() + s), y = (r, s) => new Date(r.getFullYear(), r.getMonth() + s, 1), le = d.forwardRef(({ value: r, defaultValue: s = null, onValueChange: D, month: M, defaultMonth: q, onMonthChange: h, min: b, max: N, locale: B, weekStartsOn: g = 0, previousLabel: L, nextLabel: U, className: z, ...E }, H) => {
+  const p = re(), k = B ?? p.locale ?? "en", Y = d.useRef(null), v = r !== void 0, [K, G] = d.useState(s), f = v ? r : K, A = M !== void 0, [J, Q] = d.useState(() => m(q ?? f ?? /* @__PURE__ */ new Date())), n = A ? M : J, [I, $] = d.useState(() => m(f ?? /* @__PURE__ */ new Date())), w = (t) => {
     const o = new Date(t.getFullYear(), t.getMonth(), 1);
-    N || H(o), D == null || D(o);
-  }, L = (t) => {
-    b || z(t), y == null || y(t), Y(t);
-  }, v = new Date(n.getFullYear(), n.getMonth(), 1), G = (v.getDay() - d + 7) % 7, J = a(v, -G), Q = Array.from({ length: 42 }, (t, o) => a(J, o)), A = new Intl.DateTimeFormat(h, { weekday: "short" }), I = new Intl.DateTimeFormat(h, { month: "long", year: "numeric" }), W = new Intl.DateTimeFormat(h, { dateStyle: "full" }), $ = new Date(2024, 0, d === 1 ? 1 : 7), P = (t) => !!(F && m(t) < m(F) || M && m(t) > m(M)), X = (t) => {
-    Y(t), (t.getMonth() !== n.getMonth() || t.getFullYear() !== n.getFullYear()) && p(t), requestAnimationFrame(() => {
-      var o;
-      return (o = document.querySelector(`[data-sillar-date="${t.getFullYear()}-${t.getMonth()}-${t.getDate()}"]`)) == null ? void 0 : o.focus();
+    A || Q(o), h == null || h(o);
+  }, W = (t) => {
+    v || G(t), D == null || D(t), $(t);
+  }, _ = new Date(n.getFullYear(), n.getMonth(), 1), X = (_.getDay() - g + 7) % 7, Z = a(_, -X), R = Array.from({ length: 42 }, (t, o) => a(Z, o)), S = new Intl.DateTimeFormat(k, { weekday: "short" }), P = new Intl.DateTimeFormat(k, { month: "long", year: "numeric" }), O = new Intl.DateTimeFormat(k, { dateStyle: "full" }), x = new Date(2024, 0, g === 1 ? 1 : 7), V = R.some((t) => u(t, I)) ? I : _, T = (t) => !!(b && m(t) < m(b) || N && m(t) > m(N)), C = (t) => {
+    $(t), (t.getMonth() !== n.getMonth() || t.getFullYear() !== n.getFullYear()) && w(t), requestAnimationFrame(() => {
+      var o, e;
+      return (e = (o = Y.current) == null ? void 0 : o.querySelector(`[data-sillar-date="${t.getFullYear()}-${t.getMonth()}-${t.getDate()}"]`)) == null ? void 0 : e.focus();
     });
   };
-  return /* @__PURE__ */ k("div", { ...x, ref: B, "data-slot": "date-picker", className: V("slr-date-picker", q), children: [
-    /* @__PURE__ */ k("div", { className: "slr-date-picker__header", children: [
-      /* @__PURE__ */ c("button", { type: "button", "aria-label": T, className: "slr-date-picker__nav", onClick: () => p(u(n, -1)), children: "‹" }),
-      /* @__PURE__ */ c("div", { "aria-live": "polite", className: "slr-date-picker__month", children: I.format(n) }),
-      /* @__PURE__ */ c("button", { type: "button", "aria-label": j, className: "slr-date-picker__nav", onClick: () => p(u(n, 1)), children: "›" })
+  return /* @__PURE__ */ F("div", { ...E, ref: H, "data-slot": "date-picker", className: oe("slr-date-picker", z), children: [
+    /* @__PURE__ */ F("div", { className: "slr-date-picker__header", children: [
+      /* @__PURE__ */ i("button", { type: "button", "aria-label": L ?? p.messages.previousMonth, className: "slr-date-picker__nav", onClick: () => w(y(n, -1)), children: "‹" }),
+      /* @__PURE__ */ i("div", { "aria-live": "polite", className: "slr-date-picker__month", children: P.format(n) }),
+      /* @__PURE__ */ i("button", { type: "button", "aria-label": U ?? p.messages.nextMonth, className: "slr-date-picker__nav", onClick: () => w(y(n, 1)), children: "›" })
     ] }),
-    /* @__PURE__ */ k("div", { role: "grid", "aria-label": I.format(n), className: "slr-date-picker__grid", children: [
-      /* @__PURE__ */ c("div", { role: "row", className: "slr-date-picker__row", children: Array.from({ length: 7 }, (t, o) => /* @__PURE__ */ c("div", { role: "columnheader", "aria-label": A.format(a($, o)), className: "slr-date-picker__weekday", children: A.format(a($, o)).slice(0, 2) }, o)) }),
-      Array.from({ length: 6 }, (t, o) => /* @__PURE__ */ c("div", { role: "row", className: "slr-date-picker__row", children: Q.slice(o * 7, o * 7 + 7).map((e) => {
-        const Z = e.getMonth() !== n.getMonth(), S = g ? w(e, g) : !1, O = P(e);
-        return /* @__PURE__ */ c("button", { type: "button", role: "gridcell", "aria-label": W.format(e), "aria-selected": S, disabled: O, tabIndex: w(e, K) ? 0 : -1, "data-sillar-date": `${e.getFullYear()}-${e.getMonth()}-${e.getDate()}`, "data-outside": Z || void 0, "data-today": w(e, /* @__PURE__ */ new Date()) || void 0, "data-state": S ? "selected" : "unselected", className: "slr-date-picker__day", onClick: () => L(e), onKeyDown: (i) => {
+    /* @__PURE__ */ F("div", { ref: Y, role: "grid", "aria-label": P.format(n), className: "slr-date-picker__grid", children: [
+      /* @__PURE__ */ i("div", { role: "row", className: "slr-date-picker__row", children: Array.from({ length: 7 }, (t, o) => /* @__PURE__ */ i("div", { role: "columnheader", "aria-label": S.format(a(x, o)), className: "slr-date-picker__weekday", children: S.format(a(x, o)).slice(0, 2) }, o)) }),
+      Array.from({ length: 6 }, (t, o) => /* @__PURE__ */ i("div", { role: "row", className: "slr-date-picker__row", children: R.slice(o * 7, o * 7 + 7).map((e) => {
+        const ee = e.getMonth() !== n.getMonth(), j = f ? u(e, f) : !1, te = T(e);
+        return /* @__PURE__ */ i("button", { type: "button", role: "gridcell", "aria-label": O.format(e), "aria-selected": j, disabled: te, tabIndex: u(e, V) ? 0 : -1, "data-sillar-date": `${e.getFullYear()}-${e.getMonth()}-${e.getDate()}`, "data-outside": ee || void 0, "data-today": u(e, /* @__PURE__ */ new Date()) || void 0, "data-state": j ? "selected" : "unselected", className: "slr-date-picker__day", onClick: () => W(e), onKeyDown: (c) => {
           let l = null;
-          i.key === "ArrowLeft" && (l = a(e, -1)), i.key === "ArrowRight" && (l = a(e, 1)), i.key === "ArrowUp" && (l = a(e, -7)), i.key === "ArrowDown" && (l = a(e, 7)), i.key === "Home" && (l = a(e, -((e.getDay() - d + 7) % 7))), i.key === "End" && (l = a(e, 6 - (e.getDay() - d + 7) % 7)), i.key === "PageUp" && (l = u(e, -1)), i.key === "PageDown" && (l = u(e, 1)), l && !P(l) && (i.preventDefault(), X(l));
+          c.key === "ArrowLeft" && (l = a(e, -1)), c.key === "ArrowRight" && (l = a(e, 1)), c.key === "ArrowUp" && (l = a(e, -7)), c.key === "ArrowDown" && (l = a(e, 7)), c.key === "Home" && (l = a(e, -((e.getDay() - g + 7) % 7))), c.key === "End" && (l = a(e, 6 - (e.getDay() - g + 7) % 7)), c.key === "PageUp" && (l = y(e, -1)), c.key === "PageDown" && (l = y(e, 1)), l && !T(l) && (c.preventDefault(), C(l));
         }, children: e.getDate() }, e.toISOString());
       }) }, o))
     ] })
   ] });
 });
-C.displayName = "DatePicker";
+le.displayName = "DatePicker";
 export {
-  C as DatePicker
+  le as DatePicker
 };
 //# sourceMappingURL=date-picker.js.map

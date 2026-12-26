@@ -1,14 +1,16 @@
 import * as React from 'react';
 import { Slot } from './slot';
+import { useLocale } from './locale';
 import { cn } from './utils';
 
 export interface BreadcrumbProps extends React.ComponentPropsWithoutRef<'nav'> {}
 
-/** Navigation landmark. The default accessible name is English: pass `aria-label` to localize it. */
+/** Navigation landmark. The accessible name follows `LocaleProvider`; `aria-label` overrides it. */
 export const Breadcrumb = React.forwardRef<HTMLElement, BreadcrumbProps>(
-  ({ className, 'aria-label': ariaLabel = 'Breadcrumb', ...props }, ref) => (
-    <nav {...props} ref={ref} aria-label={ariaLabel} data-slot="breadcrumb" className={cn('slr-breadcrumb', className)} />
-  ),
+  ({ className, 'aria-label': ariaLabel, ...props }, ref) => {
+    const { messages } = useLocale();
+    return <nav {...props} ref={ref} aria-label={ariaLabel ?? messages.breadcrumb} data-slot="breadcrumb" className={cn('slr-breadcrumb', className)} />;
+  },
 );
 Breadcrumb.displayName = 'Breadcrumb';
 
