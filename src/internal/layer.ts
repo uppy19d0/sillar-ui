@@ -21,6 +21,19 @@ export function isTopLayer(layer: HTMLElement) {
   return layerStack.at(-1) === layer;
 }
 
+/** Whether `target` sits in a layer opened after `layer`, such as a select inside a popover. */
+export function isBelowLayerOf(layer: HTMLElement, target: Node) {
+  return layerStack.slice(layerStack.indexOf(layer) + 1).some((above) => above.contains(target));
+}
+
+/** A dialog keeps trapping focus while the layers above it live inside its own content. */
+export function trapsFocus(layer: HTMLElement) {
+  const index = layerStack.lastIndexOf(layer);
+  return index >= 0 && layerStack.slice(index + 1).every((above) => layer.contains(above));
+}
+
+export const toastViewportSelector = '[data-slot="toast-viewport"]';
+
 export function lockBodyScroll() {
   if (scrollLockCount === 0) {
     originalBodyOverflow = document.body.style.overflow;
@@ -38,6 +51,12 @@ export function makeOutsideContentInert(portal: HTMLElement) {
   const outside = new Set<HTMLElement>();
   let branch: HTMLElement = portal;
   let parent = branch.parentElement;
+  // Notifications stay audible and dismissable above a modal, so only what surrounds them is hidden.
+  const hide = (element: Element) => {
+    if (!(element instanceof HTMLElement) || element.matches(toastViewportSelector)) return;
+    if (element.querySelector(toastViewportSelector)) [...element.children].forEach(hide);
+    else outside.add(element);
+  };
 
   while (parent) {
     for (const element of parent.children) {
@@ -45,7 +64,7 @@ export function makeOutsideContentInert(portal: HTMLElement) {
         element instanceof HTMLElement
         && element !== branch
         && !['SCRIPT', 'STYLE', 'LINK'].includes(element.tagName)
-      ) outside.add(element);
+      ) hide(element);
     }
     if (parent === document.body) break;
     branch = parent;

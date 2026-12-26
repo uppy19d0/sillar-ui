@@ -1,36 +1,39 @@
-import { jsx as c } from "react/jsx-runtime";
-import * as n from "react";
-import { u as p } from "./internal-DqU2Y-Nf.js";
-import { cn as w } from "./utils.js";
-const k = n.forwardRef(
-  ({ checked: r, defaultChecked: o = !1, onCheckedChange: h, onClick: e, className: d, disabled: a, type: l, ...m }, u) => {
-    const [t, f] = p({
-      value: r,
+import { jsxs as k, Fragment as x, jsx as c } from "react/jsx-runtime";
+import * as y from "react";
+import { u as b } from "./internal-DqU2Y-Nf.js";
+import { cn as N } from "./utils.js";
+const S = y.forwardRef(
+  ({ checked: h, defaultChecked: o = !1, onCheckedChange: d, onClick: t, className: n, disabled: a, type: u, name: r, form: l, value: i = "on", ...m }, f) => {
+    const [e, p] = b({
+      value: h,
       defaultValue: o,
-      onChange: h
+      onChange: d
     });
-    return /* @__PURE__ */ c(
-      "button",
-      {
-        ...m,
-        ref: u,
-        type: l ?? "button",
-        role: "switch",
-        "aria-checked": t,
-        disabled: a,
-        "data-slot": "switch",
-        "data-state": t ? "checked" : "unchecked",
-        className: w("slr-switch", d),
-        onClick: (s) => {
-          e == null || e(s), !s.defaultPrevented && !a && f((i) => !i);
-        },
-        children: /* @__PURE__ */ c("span", { className: "slr-switch__thumb", "data-state": t ? "checked" : "unchecked" })
-      }
-    );
+    return /* @__PURE__ */ k(x, { children: [
+      /* @__PURE__ */ c(
+        "button",
+        {
+          ...m,
+          ref: f,
+          type: u ?? "button",
+          role: "switch",
+          "aria-checked": e,
+          disabled: a,
+          "data-slot": "switch",
+          "data-state": e ? "checked" : "unchecked",
+          className: N("slr-switch", n),
+          onClick: (s) => {
+            t == null || t(s), !s.defaultPrevented && !a && p((w) => !w);
+          },
+          children: /* @__PURE__ */ c("span", { className: "slr-switch__thumb", "data-state": e ? "checked" : "unchecked" })
+        }
+      ),
+      r && /* @__PURE__ */ c("input", { type: "checkbox", name: r, form: l, value: i, checked: e, disabled: a, readOnly: !0, hidden: !0 })
+    ] });
   }
 );
-k.displayName = "Switch";
+S.displayName = "Switch";
 export {
-  k as Switch
+  S as Switch
 };
 //# sourceMappingURL=switch.js.map

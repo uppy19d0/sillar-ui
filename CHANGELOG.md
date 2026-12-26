@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.5.0
+## 1.5.0 — 2026-12-26
 
 ### Languages
 
@@ -13,9 +13,22 @@
 - Toasts wait while the pointer or keyboard focus is on them (WCAG 2.2.1).
 - `LoadingState` is announced as a status.
 - Dropdown and select options no longer paint the focus ring on hover.
+- `Tooltip` stays open while the pointer is on its text and closes with Escape from anywhere (WCAG 1.4.13). It keeps the `aria-describedby` its trigger already had.
+- `Popover` moves focus inside when the user opens it, is named by its trigger and returns to the trigger when Tab leaves it.
+- `RadioGroup` and `Tabs` always expose exactly one Tab stop, also without a selection or when the selected item is disabled. Radios accept both arrow axes, like native ones.
+- `NavigationMenu` closes with Escape, when pressing or tabbing outside and when a link is followed.
+- Notifications stay audible and dismissable while a dialog is open.
 
 ### Fixes
 
+- `SelectRoot`, `DropdownMenu` and `Popover` work inside `Dialog` and `Drawer`: the dialog used to take their focus back, close with their Escape and cover the popover. The first press outside now closes only the layer on top.
+- `MoneyInput` and `PercentageInput` with a numeric `value` show what is typed and format on blur; each key used to reformat the amount and corrupt it.
+- `Combobox` with a controlled `value` can be searched; it used to restore the selected label on every key. Emptying the text clears the selection, and leaving without choosing restores its label.
+- `Combobox` keeps the active option in view, reaches "Create" with the arrow keys, opens again on click and ignores Enter while composing Chinese or Japanese.
+- `Checkbox` and `Switch` with a `name` are sent with their form, and accept `value` (`on` by default). A disabled `RadioGroupItem` is no longer sent.
+- Space chooses an option in `SelectRoot`; Tab from an open select or menu continues from its trigger.
+- Disabled `AccordionItem` and `Collapsible` can no longer be toggled.
+- `DatePicker` keeps an enabled day reachable with `min` and `max`, and PageUp/PageDown stay on the same day of the month.
 - `TextField` without a leading adornment fills its whole control, and its focus outline no longer shows as a vertical line at rest.
 - `TextField` counts what is typed when it is uncontrolled; it used to show the initial length forever.
 - Updating a toast by `id` restarts its time; the previous timer used to close the new message early.
@@ -26,8 +39,11 @@
 
 ### Migration
 
+- `Combobox` calls `onValueChange('')` when the user empties the text.
+- `Checkbox` and `Switch` put `name` on a hidden input next to the button, not on the button. If you added your own hidden input for the form, remove it.
+- If you moved focus into a `Popover` yourself, you can stop doing it.
 - If you override `--slr-color-border` to make field edges stronger, override `--slr-color-field-border` instead.
-- The aggregate size budget grows from 128 to 138 kB raw and from 48.5 to 53 kB gzip. Per-module and consumer budgets do not change.
+- The aggregate size budget grows from 128 to 147 kB raw and from 48.5 to 56 kB gzip. Per-module and consumer budgets do not change.
 
 ## 1.4.0 — 2026-10-18
 

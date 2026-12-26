@@ -103,12 +103,15 @@ export const Combobox = React.forwardRef<HTMLDivElement, ComboboxProps>(({
   const loadingMessage = loadingProp ?? messages.loadingOptions;
   const createMessage = createProp ?? messages.createOption;
   const [selected, setSelected] = useControllableState({ value, defaultValue, onChange: onValueChange });
-  const initialLabel = options.find((option) => option.value === defaultValue)?.label ?? defaultInputValue;
+  const initialLabel = options.find((option) => option.value === selected)?.label ?? defaultInputValue;
   const [query, setQuery] = useControllableState({ value: inputValue, defaultValue: initialLabel, onChange: onInputValueChange });
   const [resolvedOpen, setOpen] = useControllableState({ value: open, defaultValue: defaultOpen, onChange: onOpenChange });
   const [activeIndex, setActiveIndex] = React.useState(-1);
   const listboxId = React.useId();
   const statusId = React.useId();
+  const listRef = React.useRef<HTMLDivElement>(null);
+  const trimmedQuery = query.trim();
+  const canCreate = Boolean(onCreateOption && trimmedQuery && !loading && !options.some((option) => option.label.toLocaleLowerCase() === trimmedQuery.toLocaleLowerCase()));
 
   const filtered = React.useMemo(() => {
     const normalizedQuery = query.trim().toLocaleLowerCase();
@@ -116,18 +119,47 @@ export const Combobox = React.forwardRef<HTMLDivElement, ComboboxProps>(({
     return options.filter((option) => filter(option, { query, normalizedQuery }));
   }, [filter, options, query, selected]);
 
-  React.useEffect(() => {
-    setActiveIndex((current) => {
-      if (current >= 0 && current < filtered.length && !filtered[current].disabled) return current;
-      return edgeEnabledIndex(filtered, 'first');
-    });
-  }, [filtered]);
+  // "Create" is the last stop of the arrow keys.
+  const items = React.useMemo(() => (canCreate ? [...filtered, { value: '', label: trimmedQuery }] : filtered), [canCreate, filtered, trimmedQuery]);
 
   React.useEffect(() => {
-    if (inputValue !== undefined) return;
-    const selectedOption = options.find((option) => option.value === selected);
-    if (selectedOption && query !== selectedOption.label && value !== undefined) setQuery(selectedOption.label);
-  }, [inputValue, options, query, selected, setQuery, value]);
+    setActiveIndex((current) => {
+      if (current >= 0 && current < items.length && !items[current].disabled) return current;
+      const selectedIndex = items.findIndex((option) => option.value === selected && !option.disabled);
+      return selectedIndex >= 0 && selected ? selectedIndex : edgeEnabledIndex(items, 'first');
+    });
+  }, [items, selected]);
+
+  React.useEffect(() => {
+    // The list is the offset parent of its options, so this never scrolls the page.
+    const list = listRef.current;
+    const option = resolvedOpen ? list?.querySelector<HTMLElement>('[data-active]') : null;
+    if (!list || !option) return;
+    list.scrollTop = Math.min(option.offsetTop, Math.max(list.scrollTop, option.offsetTop + option.offsetHeight - list.clientHeight));
+  }, [activeIndex, items, resolvedOpen]);
+
+  // Text follows the selection, not the other way round: only a new selection (or its label) rewrites what is typed.
+  const selectedLabel = options.find((option) => option.value === selected)?.label;
+  const syncedRef = React.useRef({ value: selected, label: selectedLabel });
+  React.useEffect(() => {
+    const synced = syncedRef.current;
+    const changed = synced.value !== selected;
+    if (selectedLabel === undefined && (selected || !changed)) return;
+    if (!changed && synced.label === selectedLabel) return;
+    syncedRef.current = { value: selected, label: selectedLabel };
+    if (inputValue === undefined) setQuery(selectedLabel ?? '');
+  }, [inputValue, selected, selectedLabel, setQuery]);
+
+  /** Closing without choosing brings back the text of what is really selected. */
+  const close = () => {
+    setOpen(false);
+    const { value: syncedValue, label } = syncedRef.current;
+    if (inputValue === undefined && selected && syncedValue === selected && label !== undefined && query.trim()) setQuery(label);
+  };
+  const create = () => {
+    onCreateOption?.(trimmedQuery);
+    setOpen(false);
+  };
 
   const choose = React.useCallback((option: ComboboxOption) => {
     if (option.disabled) return;
@@ -136,8 +168,6 @@ export const Combobox = React.forwardRef<HTMLDivElement, ComboboxProps>(({
     setOpen(false);
   }, [setOpen, setQuery, setSelected]);
 
-  const trimmedQuery = query.trim();
-  const canCreate = Boolean(onCreateOption && trimmedQuery && !loading && !options.some((option) => option.label.toLocaleLowerCase() === trimmedQuery.toLocaleLowerCase()));
   const describedBy = [inputProps?.['aria-describedby'], statusId].filter(Boolean).join(' ') || undefined;
 
   return <div {...props} ref={ref} data-slot="combobox" data-state={resolvedOpen ? 'open' : 'closed'} className={cn('slr-combobox', className)}>
@@ -158,41 +188,42 @@ export const Combobox = React.forwardRef<HTMLDivElement, ComboboxProps>(({
       placeholder={placeholder}
       className={cn('slr-field slr-input slr-combobox__input', inputProps?.className)}
       onFocus={(event) => { inputProps?.onFocus?.(event); if (!event.defaultPrevented) setOpen(true); }}
-      onBlur={(event) => { inputProps?.onBlur?.(event); if (!event.defaultPrevented && !event.currentTarget.parentElement?.contains(event.relatedTarget)) setOpen(false); }}
-      onChange={(event) => { setQuery(event.target.value); setOpen(true); }}
+      onBlur={(event) => { inputProps?.onBlur?.(event); if (!event.defaultPrevented && !event.currentTarget.parentElement?.contains(event.relatedTarget)) close(); }}
+      onClick={(event) => { inputProps?.onClick?.(event); if (!event.defaultPrevented) setOpen(true); }}
+      onChange={(event) => { setQuery(event.target.value); setActiveIndex(-1); if (!event.target.value) setSelected(''); setOpen(true); }}
       onKeyDown={(event) => {
         inputProps?.onKeyDown?.(event);
-        if (event.defaultPrevented) return;
+        // While composing Chinese or Japanese, these keys belong to the input method.
+        if (event.defaultPrevented || event.nativeEvent.isComposing) return;
         if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
           event.preventDefault();
           setOpen(true);
-          setActiveIndex((index) => nextEnabledIndex(filtered, index, event.key === 'ArrowDown' ? 1 : -1, loop));
-        } else if (event.key === 'Home' || event.key === 'End') {
+          setActiveIndex((index) => nextEnabledIndex(items, index, event.key === 'ArrowDown' ? 1 : -1, loop));
+        } else if ((event.key === 'Home' || event.key === 'End') && resolvedOpen) {
           event.preventDefault();
-          setActiveIndex(edgeEnabledIndex(filtered, event.key === 'Home' ? 'first' : 'last'));
+          setActiveIndex(edgeEnabledIndex(items, event.key === 'Home' ? 'first' : 'last'));
         } else if (event.key === 'Enter' && resolvedOpen) {
           if (filtered[activeIndex] && !filtered[activeIndex].disabled) {
             event.preventDefault();
             choose(filtered[activeIndex]);
           } else if (canCreate) {
             event.preventDefault();
-            onCreateOption?.(trimmedQuery);
-            setOpen(false);
+            create();
           }
         } else if (event.key === 'Escape') {
           if (resolvedOpen) event.preventDefault();
-          setOpen(false);
+          close();
         }
       }}
     />
     <span id={statusId} className="slr-visually-hidden" role="status" aria-live="polite">{loading ? loadingMessage : messages.optionsAvailable(filtered.length)}</span>
-    {resolvedOpen && <div id={listboxId} role="listbox" aria-busy={loading || undefined} data-slot="combobox-content" className="slr-combobox__content">
+    {resolvedOpen && <div ref={listRef} id={listboxId} role="listbox" aria-busy={loading || undefined} data-slot="combobox-content" className="slr-combobox__content">
       {loading
         ? <div role="presentation" className="slr-combobox__empty">{loadingMessage}</div>
         : filtered.length === 0 && !canCreate
           ? <div role="presentation" className="slr-combobox__empty">{emptyMessage}</div>
           : renderOptions(filtered, { activeIndex, listboxId, selected, setActiveIndex, choose })}
-      {canCreate && <button type="button" role="option" aria-selected="false" className="slr-combobox__option slr-combobox__create" onMouseDown={(event) => event.preventDefault()} onClick={() => { onCreateOption?.(trimmedQuery); setOpen(false); }}><span aria-hidden="true">+</span>{createMessage(trimmedQuery)}</button>}
+      {canCreate && <button id={`${listboxId}-${filtered.length}`} type="button" role="option" aria-selected="false" tabIndex={-1} data-active={activeIndex === filtered.length || undefined} onPointerMove={() => setActiveIndex(filtered.length)} className="slr-combobox__option slr-combobox__create" onMouseDown={(event) => event.preventDefault()} onClick={create}><span aria-hidden="true">+</span>{createMessage(trimmedQuery)}</button>}
     </div>}
     {name && <input type="hidden" name={name} value={selected} disabled={disabled} form={form} />}
   </div>;

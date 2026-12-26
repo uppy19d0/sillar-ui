@@ -1,47 +1,51 @@
-import { jsx as n, jsxs as N } from "react/jsx-runtime";
+import { jsxs as x, Fragment as N, jsx as n } from "react/jsx-runtime";
 import * as p from "react";
-import { u as R } from "./internal-DqU2Y-Nf.js";
-import { m as w } from "./roving-focus-BBnqq1MU.js";
-import { cn as k } from "./utils.js";
-const A = p.forwardRef(({ checked: a, defaultChecked: d = !1, onCheckedChange: m, className: c, onClick: o, disabled: s, type: u, children: f, ...h }, r) => {
-  const [t, i] = R({ value: a, defaultValue: d, onChange: m });
-  return /* @__PURE__ */ n("button", { ...h, ref: r, type: u ?? "button", role: "checkbox", "aria-checked": t, disabled: s, "data-slot": "checkbox", "data-state": t ? "checked" : "unchecked", className: k("slr-checkbox", c), onClick: (e) => {
-    o == null || o(e), !e.defaultPrevented && !s && i(!t);
-  }, children: f ?? /* @__PURE__ */ n("span", { "aria-hidden": "true", className: "slr-checkbox__indicator", children: "✓" }) });
+import { u as y } from "./internal-DqU2Y-Nf.js";
+import { u as S, m as v } from "./roving-focus-DyQLs8l5.js";
+import { composeRefs as C } from "./slot.js";
+import { cn as g } from "./utils.js";
+const I = p.forwardRef(({ checked: o, defaultChecked: s = !1, onCheckedChange: R, className: c, onClick: t, disabled: a, type: m, children: k, name: f, form: r, value: i = "on", ...d }, e) => {
+  const [u, h] = y({ value: o, defaultValue: s, onChange: R });
+  return /* @__PURE__ */ x(N, { children: [
+    /* @__PURE__ */ n("button", { ...d, ref: e, type: m ?? "button", role: "checkbox", "aria-checked": u, disabled: a, "data-slot": "checkbox", "data-state": u ? "checked" : "unchecked", className: g("slr-checkbox", c), onClick: (l) => {
+      t == null || t(l), !l.defaultPrevented && !a && h(!u);
+    }, children: k ?? /* @__PURE__ */ n("span", { "aria-hidden": "true", className: "slr-checkbox__indicator", children: "✓" }) }),
+    f && /* @__PURE__ */ n("input", { type: "checkbox", name: f, form: r, value: i, checked: u, disabled: a, readOnly: !0, hidden: !0 })
+  ] });
 });
-A.displayName = "Checkbox";
-const y = p.createContext(null);
-function I(a) {
-  const d = p.useContext(y);
-  if (!d) throw new Error(`${a} must be rendered inside RadioGroup.`);
-  return d;
+I.displayName = "Checkbox";
+const w = p.createContext(null);
+function P(o) {
+  const s = p.useContext(w);
+  if (!s) throw new Error(`${o} must be rendered inside RadioGroup.`);
+  return s;
 }
-const P = p.forwardRef(({ value: a, defaultValue: d = "", onValueChange: m, name: c, disabled: o = !1, orientation: s = "vertical", loop: u = !0, className: f, children: h, ...r }, t) => {
-  const [i, e] = R({ value: a, defaultValue: d, onChange: m }), b = p.useMemo(() => ({ value: i, setValue: e, name: c, disabled: o, orientation: s, loop: u }), [o, u, c, s, i, e]);
-  return /* @__PURE__ */ n(y.Provider, { value: b, children: /* @__PURE__ */ n("div", { ...r, ref: t, role: "radiogroup", "aria-orientation": s, "data-slot": "radio-group", "data-orientation": s, className: k("slr-radio-group", f), children: h }) });
+const T = p.forwardRef(({ value: o, defaultValue: s = "", onValueChange: R, name: c, disabled: t = !1, orientation: a = "vertical", loop: m = !0, className: k, children: f, ...r }, i) => {
+  const [d, e] = y({ value: o, defaultValue: s, onChange: R }), u = p.useRef(null), h = S(u, '[role="radio"]:not(:disabled)', d), l = p.useMemo(() => ({ value: d, setValue: e, name: c, disabled: t, tabStop: h, orientation: a, loop: m }), [t, m, c, a, d, e, h]);
+  return /* @__PURE__ */ n(w.Provider, { value: l, children: /* @__PURE__ */ n("div", { ...r, ref: C(u, i), role: "radiogroup", "aria-orientation": a, "data-slot": "radio-group", "data-orientation": a, className: g("slr-radio-group", k), children: f }) });
 });
-P.displayName = "RadioGroup";
-const _ = p.forwardRef(({ value: a, disabled: d, className: m, onClick: c, onKeyDown: o, type: s, children: u, ...f }, h) => {
-  const r = I("RadioGroupItem"), t = r.value === a, i = r.disabled || d;
-  return /* @__PURE__ */ N("button", { ...f, ref: h, type: s ?? "button", role: "radio", "aria-checked": t, disabled: i, tabIndex: t || !r.value ? 0 : -1, "data-slot": "radio-group-item", "data-state": t ? "checked" : "unchecked", className: k("slr-radio", m), onClick: (e) => {
-    c == null || c(e), !e.defaultPrevented && !i && r.setValue(a);
+T.displayName = "RadioGroup";
+const _ = p.forwardRef(({ value: o, disabled: s, className: R, onClick: c, onKeyDown: t, type: a, children: m, ...k }, f) => {
+  const r = P("RadioGroupItem"), i = r.value === o, d = r.disabled || s;
+  return /* @__PURE__ */ x("button", { ...k, ref: f, type: a ?? "button", role: "radio", "aria-checked": i, disabled: d, tabIndex: (r.tabStop === null ? i || !r.value : r.tabStop === o) ? 0 : -1, "data-value": o, "data-slot": "radio-group-item", "data-state": i ? "checked" : "unchecked", className: g("slr-radio", R), onClick: (e) => {
+    c == null || c(e), !e.defaultPrevented && !d && r.setValue(o);
   }, onKeyDown: (e) => {
-    if (o == null || o(e), e.defaultPrevented) return;
-    const b = r.orientation === "vertical" ? "ArrowUp" : "ArrowLeft", g = r.orientation === "vertical" ? "ArrowDown" : "ArrowRight";
-    if (![b, g, "Home", "End"].includes(e.key)) return;
-    const x = e.currentTarget.closest('[role="radiogroup"]'), v = Array.from((x == null ? void 0 : x.querySelectorAll('[role="radio"]:not(:disabled)')) ?? []), G = e.key === "Home" ? "first" : e.key === "End" ? "last" : e.key === b ? "previous" : "next";
+    if (t == null || t(e), e.defaultPrevented) return;
+    const h = ["ArrowUp", window.getComputedStyle(e.currentTarget).direction === "rtl" ? "ArrowRight" : "ArrowLeft"];
+    if (!["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) return;
+    const l = e.currentTarget.closest('[role="radiogroup"]'), A = Array.from((l == null ? void 0 : l.querySelectorAll('[role="radio"]:not(:disabled)')) ?? []), G = e.key === "Home" ? "first" : e.key === "End" ? "last" : h.includes(e.key) ? "previous" : "next";
     e.preventDefault();
-    const l = w(v, e.currentTarget, { direction: G, loop: r.loop });
-    l == null || l.focus(), l == null || l.click();
+    const b = v(A, e.currentTarget, { direction: G, loop: r.loop });
+    b == null || b.focus(), b == null || b.click();
   }, children: [
-    u ?? /* @__PURE__ */ n("span", { "aria-hidden": "true", className: "slr-radio__indicator" }),
-    r.name && /* @__PURE__ */ n("input", { type: "radio", name: r.name, value: a, checked: t, readOnly: !0, hidden: !0 })
+    m ?? /* @__PURE__ */ n("span", { "aria-hidden": "true", className: "slr-radio__indicator" }),
+    r.name && /* @__PURE__ */ n("input", { type: "radio", name: r.name, value: o, checked: i, disabled: d, readOnly: !0, hidden: !0 })
   ] });
 });
 _.displayName = "RadioGroupItem";
 export {
-  A as Checkbox,
-  P as RadioGroup,
+  I as Checkbox,
+  T as RadioGroup,
   _ as RadioGroupItem
 };
 //# sourceMappingURL=choice.js.map

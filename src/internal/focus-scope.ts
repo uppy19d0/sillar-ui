@@ -1,5 +1,5 @@
 import { getFocusableElements } from '../internal';
-import { isTopLayer, registerLayer } from './layer';
+import { isTopLayer, registerLayer, toastViewportSelector, trapsFocus } from './layer';
 
 export interface FocusScopeOptions {
   initialFocus?: HTMLElement | null;
@@ -20,13 +20,14 @@ export function activateFocusScope(container: HTMLElement, options: FocusScopeOp
   const frame = window.requestAnimationFrame(focusInitial);
 
   const handleKeyDown = (event: KeyboardEvent) => {
-    if (!isTopLayer(container)) return;
     if (event.key === 'Escape') {
+      // Already used by something inside, such as an open list.
+      if (event.defaultPrevented || !isTopLayer(container)) return;
       options.onEscapeKeyDown?.(event);
       if (!event.defaultPrevented) options.onDismiss?.();
       return;
     }
-    if (event.key !== 'Tab') return;
+    if (event.key !== 'Tab' || event.defaultPrevented || !trapsFocus(container)) return;
     const focusable = getFocusableElements(container);
     if (focusable.length === 0) {
       event.preventDefault();
@@ -46,7 +47,7 @@ export function activateFocusScope(container: HTMLElement, options: FocusScopeOp
       // wrap-around above may never run. After the browser moves focus, pull it back if it escaped.
       const reverse = event.shiftKey;
       window.setTimeout(() => {
-        if (!isTopLayer(container) || container.contains(document.activeElement)) return;
+        if (!trapsFocus(container) || container.contains(document.activeElement)) return;
         const current = getFocusableElements(container);
         (reverse ? current[current.length - 1] : current[0] ?? container)?.focus({ preventScroll: true });
       }, 0);
@@ -54,7 +55,8 @@ export function activateFocusScope(container: HTMLElement, options: FocusScopeOp
   };
 
   const handleFocusIn = (event: FocusEvent) => {
-    if (!isTopLayer(container) || container.contains(event.target as Node)) return;
+    const target = event.target as Element;
+    if (!trapsFocus(container) || container.contains(target) || target.closest?.(toastViewportSelector)) return;
     focusInitial();
   };
 

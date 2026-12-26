@@ -1,124 +1,132 @@
-import { jsxs as D, jsx as S } from "react/jsx-runtime";
-import * as g from "react";
-import { Input as U } from "./input.js";
-import { useLocale as $ } from "./locale.js";
-import { cn as w } from "./utils.js";
-function h(n, a = "en-US") {
-  var b, s;
-  const o = Intl.NumberFormat(a).formatToParts(1000.1), _ = ((b = o.find((t) => t.type === "decimal")) == null ? void 0 : b.value) ?? ".", m = ((s = o.find((t) => t.type === "group")) == null ? void 0 : s.value) ?? ",", u = n.trim().replaceAll(/\s/g, "").replace(/[^\d.,-]/g, "");
-  if (!/\d/.test(u)) return null;
-  const f = u.includes("-") ? "-" : "", e = u.replaceAll("-", ""), I = e.lastIndexOf("."), d = e.lastIndexOf(",");
-  let r = "";
-  if (I >= 0 && d >= 0)
-    r = I > d ? "." : ",";
-  else if (I >= 0 || d >= 0) {
-    const t = I >= 0 ? "." : ",", M = e.split(t), p = M.at(-1) ?? "", x = p.length > 0 && p.length <= 2;
-    (t === _ && p.length > 0 || t !== m && x || M.length === 2 && x && e.length > 3) && (r = t);
+import { jsxs as O, jsx as x } from "react/jsx-runtime";
+import * as I from "react";
+import { Input as P } from "./input.js";
+import { useLocale as U } from "./locale.js";
+import { cn as $ } from "./utils.js";
+function _(t, o = "en-US") {
+  var g, f;
+  const r = Intl.NumberFormat(o).formatToParts(1000.1), m = ((g = r.find((p) => p.type === "decimal")) == null ? void 0 : g.value) ?? ".", u = ((f = r.find((p) => p.type === "group")) == null ? void 0 : f.value) ?? ",", l = t.trim().replaceAll(/\s/g, "").replace(/[^\d.,-]/g, "");
+  if (!/\d/.test(l)) return null;
+  const c = l.includes("-") ? "-" : "", e = l.replaceAll("-", ""), a = e.lastIndexOf("."), n = e.lastIndexOf(",");
+  let s = "";
+  if (a >= 0 && n >= 0)
+    s = a > n ? "." : ",";
+  else if (a >= 0 || n >= 0) {
+    const p = a >= 0 ? "." : ",", M = e.split(p), S = M.at(-1) ?? "", h = S.length > 0 && S.length <= 2;
+    (p === m && S.length > 0 || p !== u && h || M.length === 2 && h && e.length > 3) && (s = p);
   }
-  const l = r ? e.lastIndexOf(r) : -1, N = l >= 0 ? e.slice(0, l).replace(/\D/g, "") : e.replace(/\D/g, ""), y = l >= 0 ? e.slice(l + 1).replace(/\D/g, "") : "", c = `${f}${N || "0"}${y ? `.${y}` : ""}`, i = Number(c);
-  return Number.isFinite(i) ? i : null;
+  const d = s ? e.lastIndexOf(s) : -1, b = d >= 0 ? e.slice(0, d).replace(/\D/g, "") : e.replace(/\D/g, ""), N = d >= 0 ? e.slice(d + 1).replace(/\D/g, "") : "", i = `${c}${b || "0"}${N ? `.${N}` : ""}`, y = Number(i);
+  return Number.isFinite(y) ? y : null;
 }
-function P(n, a, o) {
-  return new Intl.NumberFormat(a, o).format(n);
+function w(t, o, r) {
+  return new Intl.NumberFormat(o, r).format(t);
 }
-function O(n, a, o) {
-  return n == null ? "" : typeof n == "number" ? P(n, a, o) : n;
+function D(t, o, r) {
+  return t == null ? "" : typeof t == "number" ? w(t, o, r) : t;
 }
-const R = g.forwardRef(
+function R(t, o, r, m) {
+  const [u, l] = I.useState(() => D(o, r, m)), [c, e] = I.useState(null), a = t !== void 0;
+  return I.useEffect(() => {
+    t === null && e((n) => n !== null && _(n, r) !== null ? null : n);
+  }, [r, t]), {
+    text: a ? c !== null && typeof t != "string" ? c : D(t, r, m) : u,
+    edit(n) {
+      a ? e(n) : l(n);
+    },
+    commit(n) {
+      if (e(null), a) return;
+      const s = _(n, r);
+      l(s === null ? "" : w(s, r, m));
+    }
+  };
+}
+const j = I.forwardRef(
   ({
-    className: n,
-    value: a,
-    defaultValue: o,
-    locale: _,
-    currency: m = "USD",
-    minimumFractionDigits: u = 2,
-    maximumFractionDigits: f = 2,
+    className: t,
+    value: o,
+    defaultValue: r,
+    locale: m,
+    currency: u = "USD",
+    minimumFractionDigits: l = 2,
+    maximumFractionDigits: c = 2,
     leadingLabel: e,
-    trailingLabel: I,
-    onValueChange: d,
-    onBlur: r,
-    ...l
-  }, N) => {
-    const y = $(), c = _ ?? y.locale ?? "en-US", i = g.useMemo(() => ({
-      currency: m,
-      maximumFractionDigits: f,
-      minimumFractionDigits: u,
+    trailingLabel: a,
+    onValueChange: n,
+    onBlur: s,
+    ...d
+  }, b) => {
+    const N = U(), i = m ?? N.locale ?? "en-US", y = I.useMemo(() => ({
+      currency: u,
+      maximumFractionDigits: c,
+      minimumFractionDigits: l,
       style: "currency"
-    }), [m, f, u]), [b, s] = g.useState(() => O(o, c, i)), t = a !== void 0, M = t ? O(a, c, i) : b;
-    return /* @__PURE__ */ D("span", { "data-slot": "money-input", className: w("slr-number-input", n), children: [
-      e ? /* @__PURE__ */ S("span", { className: "slr-number-input__adornment", children: e }) : null,
-      /* @__PURE__ */ S(
-        U,
+    }), [u, c, l]), g = R(o, r, i, y);
+    return /* @__PURE__ */ O("span", { "data-slot": "money-input", className: $("slr-number-input", t), children: [
+      e ? /* @__PURE__ */ x("span", { className: "slr-number-input__adornment", children: e }) : null,
+      /* @__PURE__ */ x(
+        P,
         {
-          ...l,
-          ref: N,
+          ...d,
+          ref: b,
           type: "text",
           inputMode: "decimal",
-          value: M,
+          value: g.text,
           className: "slr-number-input__control",
-          onChange: (p) => {
-            t || s(p.target.value), d == null || d(h(p.target.value, c), p);
+          onChange: (f) => {
+            g.edit(f.target.value), n == null || n(_(f.target.value, i), f);
           },
-          onBlur: (p) => {
-            if (!t) {
-              const x = h(p.target.value, c);
-              s(x === null ? "" : P(x, c, i));
-            }
-            r == null || r(p);
+          onBlur: (f) => {
+            g.commit(f.target.value), s == null || s(f);
           }
         }
       ),
-      /* @__PURE__ */ S("span", { className: "slr-number-input__adornment", "aria-hidden": "true", children: I ?? m })
+      /* @__PURE__ */ x("span", { className: "slr-number-input__adornment", "aria-hidden": "true", children: a ?? u })
     ] });
   }
 );
-R.displayName = "MoneyInput";
-const j = g.forwardRef(
+j.displayName = "MoneyInput";
+const k = I.forwardRef(
   ({
-    className: n,
-    value: a,
-    defaultValue: o,
-    locale: _,
-    minimumFractionDigits: m = 0,
-    maximumFractionDigits: u = 2,
-    onValueChange: f,
+    className: t,
+    value: o,
+    defaultValue: r,
+    locale: m,
+    minimumFractionDigits: u = 0,
+    maximumFractionDigits: l = 2,
+    onValueChange: c,
     onBlur: e,
-    ...I
-  }, d) => {
-    const r = $(), l = _ ?? r.locale ?? "en-US", N = g.useMemo(() => ({
-      maximumFractionDigits: u,
-      minimumFractionDigits: m
-    }), [u, m]), [y, c] = g.useState(() => O(o, l, N)), i = a !== void 0, b = i ? O(a, l, N) : y;
-    return /* @__PURE__ */ D("span", { "data-slot": "percentage-input", className: w("slr-number-input", n), children: [
-      /* @__PURE__ */ S(
-        U,
+    ...a
+  }, n) => {
+    const s = U(), d = m ?? s.locale ?? "en-US", b = I.useMemo(() => ({
+      maximumFractionDigits: l,
+      minimumFractionDigits: u
+    }), [l, u]), N = R(o, r, d, b);
+    return /* @__PURE__ */ O("span", { "data-slot": "percentage-input", className: $("slr-number-input", t), children: [
+      /* @__PURE__ */ x(
+        P,
         {
-          ...I,
-          ref: d,
+          ...a,
+          ref: n,
           type: "text",
           inputMode: "decimal",
-          value: b,
+          value: N.text,
           className: "slr-number-input__control",
-          onChange: (s) => {
-            i || c(s.target.value), f == null || f(h(s.target.value, l), s);
+          onChange: (i) => {
+            N.edit(i.target.value), c == null || c(_(i.target.value, d), i);
           },
-          onBlur: (s) => {
-            if (!i) {
-              const t = h(s.target.value, l);
-              c(t === null ? "" : P(t, l, N));
-            }
-            e == null || e(s);
+          onBlur: (i) => {
+            N.commit(i.target.value), e == null || e(i);
           }
         }
       ),
-      /* @__PURE__ */ S("span", { className: "slr-number-input__adornment", "aria-hidden": "true", children: "%" })
+      /* @__PURE__ */ x("span", { className: "slr-number-input__adornment", "aria-hidden": "true", children: "%" })
     ] });
   }
 );
-j.displayName = "PercentageInput";
+k.displayName = "PercentageInput";
 export {
-  R as MoneyInput,
-  j as PercentageInput,
-  h as parseNumericInput
+  j as MoneyInput,
+  k as PercentageInput,
+  _ as parseNumericInput
 };
 //# sourceMappingURL=money-input.js.map

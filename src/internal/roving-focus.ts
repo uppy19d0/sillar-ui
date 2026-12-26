@@ -1,3 +1,6 @@
+import { useState, type RefObject } from 'react';
+import { useIsomorphicLayoutEffect } from '../internal';
+
 export type FocusDirection = 'first' | 'last' | 'next' | 'previous';
 
 export interface MoveFocusOptions {
@@ -21,4 +24,18 @@ export function moveFocus(
     ? (candidate + items.length) % items.length
     : Math.max(0, Math.min(candidate, items.length - 1));
   return items[nextIndex] ?? null;
+}
+
+/**
+ * Value of the item that Tab must reach: the selected one or, when it is missing or disabled, the first enabled.
+ * Items expose their value as `data-value`. Returns null until the group is mounted.
+ */
+export function useTabStop(rootRef: RefObject<HTMLElement | null>, selector: string, selected: string) {
+  const [tabStop, setTabStop] = useState<string | null>(null);
+  useIsomorphicLayoutEffect(() => {
+    const items = Array.from(rootRef.current?.querySelectorAll<HTMLElement>(selector) ?? []);
+    const item = items.find((entry) => entry.dataset.value === selected) ?? items[0];
+    setTabStop(item?.dataset.value ?? null);
+  });
+  return tabStop;
 }

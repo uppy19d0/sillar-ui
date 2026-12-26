@@ -2,7 +2,7 @@ import * as React from 'react';
 import { useControllableState } from './internal';
 import { cn } from './utils';
 
-type CollapsibleContextValue = { open: boolean; setOpen: (open: boolean) => void; contentId: string };
+type CollapsibleContextValue = { open: boolean; setOpen: (open: boolean) => void; disabled: boolean; contentId: string };
 const CollapsibleContext = React.createContext<CollapsibleContextValue | null>(null);
 
 function useCollapsible(name: string) {
@@ -25,6 +25,7 @@ export const Collapsible = React.forwardRef<HTMLDivElement, CollapsibleProps>(
     const value = React.useMemo(() => ({
       open: resolvedOpen,
       setOpen: (next: boolean) => { if (!disabled) setOpen(next); },
+      disabled: Boolean(disabled),
       contentId,
     }), [contentId, disabled, resolvedOpen, setOpen]);
     return <CollapsibleContext.Provider value={value}>
@@ -35,9 +36,9 @@ export const Collapsible = React.forwardRef<HTMLDivElement, CollapsibleProps>(
 Collapsible.displayName = 'Collapsible';
 
 export const CollapsibleTrigger = React.forwardRef<HTMLButtonElement, React.ButtonHTMLAttributes<HTMLButtonElement>>(
-  ({ onClick, type, ...props }, ref) => {
+  ({ onClick, type, disabled, ...props }, ref) => {
     const context = useCollapsible('CollapsibleTrigger');
-    return <button {...props} ref={ref} type={type ?? 'button'} aria-expanded={context.open} aria-controls={context.contentId} data-slot="collapsible-trigger" data-state={context.open ? 'open' : 'closed'} onClick={(event) => { onClick?.(event); if (!event.defaultPrevented) context.setOpen(!context.open); }} />;
+    return <button {...props} ref={ref} type={type ?? 'button'} disabled={disabled || context.disabled} aria-expanded={context.open} aria-controls={context.contentId} data-slot="collapsible-trigger" data-state={context.open ? 'open' : 'closed'} onClick={(event) => { onClick?.(event); if (!event.defaultPrevented) context.setOpen(!context.open); }} />;
   },
 );
 CollapsibleTrigger.displayName = 'CollapsibleTrigger';

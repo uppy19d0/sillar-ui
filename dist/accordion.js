@@ -1,63 +1,63 @@
-import { jsx as f, jsxs as R } from "react/jsx-runtime";
+import { jsx as g, jsxs as R } from "react/jsx-runtime";
 import * as c from "react";
 import { u as T } from "./internal-DqU2Y-Nf.js";
-import { m as E } from "./roving-focus-BBnqq1MU.js";
-import { cn as I } from "./utils.js";
-const _ = c.createContext(null), h = c.createContext(null);
-function y(o) {
-  const r = c.useContext(_);
-  if (!r) throw new Error(`${o} must be rendered inside Accordion.`);
-  return r;
+import { m as E } from "./roving-focus-DyQLs8l5.js";
+import { cn as x } from "./utils.js";
+const N = c.createContext(null), _ = c.createContext(null);
+function h(r) {
+  const o = c.useContext(N);
+  if (!o) throw new Error(`${r} must be rendered inside Accordion.`);
+  return o;
 }
-function b(o) {
-  const r = c.useContext(h);
-  if (!r) throw new Error(`${o} must be rendered inside AccordionItem.`);
-  return r;
+function y(r) {
+  const o = c.useContext(_);
+  if (!o) throw new Error(`${r} must be rendered inside AccordionItem.`);
+  return o;
 }
 const P = c.forwardRef(({
-  type: o = "single",
-  value: r,
+  type: r = "single",
+  value: o,
   defaultValue: d,
   onValueChange: n,
-  collapsible: a = !1,
-  orientation: s = "vertical",
-  loop: l = !0,
-  className: u,
-  children: i,
-  ...m
-}, t) => {
-  const A = c.useCallback((e) => e === void 0 ? [] : Array.isArray(e) ? e : [e], []), [p, g] = T({ value: r === void 0 ? void 0 : A(r), defaultValue: A(d), onChange: (e) => n == null ? void 0 : n(o === "single" ? e[0] ?? "" : e) }), v = c.useCallback((e) => g((w) => {
-    const N = w.includes(e);
-    return o === "multiple" ? N ? w.filter((C) => C !== e) : [...w, e] : N && a ? [] : [e];
-  }), [a, g, o]), x = c.useMemo(() => ({ values: p, toggle: v, type: o, collapsible: a, orientation: s, loop: l }), [a, l, s, v, o, p]);
-  return /* @__PURE__ */ f(_.Provider, { value: x, children: /* @__PURE__ */ f("div", { ...m, ref: t, "data-slot": "accordion", "data-orientation": s, className: I("slr-accordion", u), children: i }) });
+  collapsible: i = !1,
+  orientation: l = "vertical",
+  loop: u = !0,
+  className: m,
+  children: a,
+  ...s
+}, v) => {
+  const e = c.useCallback((t) => t === void 0 ? [] : Array.isArray(t) ? t : [t], []), [p, I] = T({ value: o === void 0 ? void 0 : e(o), defaultValue: e(d), onChange: (t) => n == null ? void 0 : n(r === "single" ? t[0] ?? "" : t) }), A = c.useCallback((t) => I((f) => {
+    const w = f.includes(t);
+    return r === "multiple" ? w ? f.filter((C) => C !== t) : [...f, t] : w ? i ? [] : f : [t];
+  }), [i, I, r]), b = c.useMemo(() => ({ values: p, toggle: A, type: r, collapsible: i, orientation: l, loop: u }), [i, u, l, A, r, p]);
+  return /* @__PURE__ */ g(N.Provider, { value: b, children: /* @__PURE__ */ g("div", { ...s, ref: v, "data-slot": "accordion", "data-orientation": l, className: x("slr-accordion", m), children: a }) });
 });
 P.displayName = "Accordion";
-const $ = c.forwardRef(({ value: o, disabled: r, className: d, children: n, ...a }, s) => {
-  const l = y("AccordionItem"), u = c.useId(), i = c.useMemo(() => ({ value: o, open: l.values.includes(o), triggerId: `${u}-trigger`, contentId: `${u}-content` }), [l.values, u, o]);
-  return /* @__PURE__ */ f(h.Provider, { value: i, children: /* @__PURE__ */ f("div", { ...a, ref: s, "data-slot": "accordion-item", "data-state": i.open ? "open" : "closed", "data-disabled": r || void 0, className: I("slr-accordion__item", d), children: n }) });
+const $ = c.forwardRef(({ value: r, disabled: o, className: d, children: n, ...i }, l) => {
+  const u = h("AccordionItem"), m = c.useId(), a = c.useMemo(() => ({ value: r, open: u.values.includes(r), disabled: !!o, triggerId: `${m}-trigger`, contentId: `${m}-content` }), [u.values, m, o, r]);
+  return /* @__PURE__ */ g(_.Provider, { value: a, children: /* @__PURE__ */ g("div", { ...i, ref: l, "data-slot": "accordion-item", "data-state": a.open ? "open" : "closed", "data-disabled": o || void 0, className: x("slr-accordion__item", d), children: n }) });
 });
 $.displayName = "AccordionItem";
-const k = c.forwardRef(({ className: o, onClick: r, onKeyDown: d, type: n, disabled: a, children: s, ...l }, u) => {
-  const i = y("AccordionTrigger"), m = b("AccordionTrigger");
-  return /* @__PURE__ */ f("h3", { className: "slr-accordion__heading", children: /* @__PURE__ */ R("button", { ...l, ref: u, id: m.triggerId, type: n ?? "button", disabled: a, "aria-expanded": m.open, "aria-controls": m.contentId, "data-slot": "accordion-trigger", "data-state": m.open ? "open" : "closed", className: I("slr-accordion__trigger", o), onClick: (t) => {
-    r == null || r(t), !t.defaultPrevented && !a && i.toggle(m.value);
-  }, onKeyDown: (t) => {
-    var e;
-    if (d == null || d(t), t.defaultPrevented) return;
-    const A = i.orientation === "vertical" ? "ArrowUp" : "ArrowLeft", p = i.orientation === "vertical" ? "ArrowDown" : "ArrowRight";
-    if (![A, p, "Home", "End"].includes(t.key)) return;
-    const g = t.currentTarget.closest('[data-slot="accordion"]'), v = Array.from((g == null ? void 0 : g.querySelectorAll('[data-slot="accordion-trigger"]:not(:disabled)')) ?? []), x = t.key === "Home" ? "first" : t.key === "End" ? "last" : t.key === A ? "previous" : "next";
-    t.preventDefault(), (e = E(v, t.currentTarget, { direction: x, loop: i.loop })) == null || e.focus();
+const k = c.forwardRef(({ className: r, onClick: o, onKeyDown: d, type: n, disabled: i, children: l, ...u }, m) => {
+  const a = h("AccordionTrigger"), s = y("AccordionTrigger"), v = i || s.disabled;
+  return /* @__PURE__ */ g("h3", { className: "slr-accordion__heading", children: /* @__PURE__ */ R("button", { ...u, ref: m, id: s.triggerId, type: n ?? "button", disabled: v, "aria-expanded": s.open, "aria-controls": s.contentId, "data-slot": "accordion-trigger", "data-state": s.open ? "open" : "closed", className: x("slr-accordion__trigger", r), onClick: (e) => {
+    o == null || o(e), !e.defaultPrevented && !v && a.toggle(s.value);
+  }, onKeyDown: (e) => {
+    var f;
+    if (d == null || d(e), e.defaultPrevented) return;
+    const p = a.orientation === "vertical" ? "ArrowUp" : "ArrowLeft", I = a.orientation === "vertical" ? "ArrowDown" : "ArrowRight";
+    if (![p, I, "Home", "End"].includes(e.key)) return;
+    const A = e.currentTarget.closest('[data-slot="accordion"]'), b = Array.from((A == null ? void 0 : A.querySelectorAll('[data-slot="accordion-trigger"]:not(:disabled)')) ?? []), t = e.key === "Home" ? "first" : e.key === "End" ? "last" : e.key === p ? "previous" : "next";
+    e.preventDefault(), (f = E(b, e.currentTarget, { direction: t, loop: a.loop })) == null || f.focus();
   }, children: [
-    s,
-    /* @__PURE__ */ f("span", { "aria-hidden": "true", className: "slr-accordion__chevron" })
+    l,
+    /* @__PURE__ */ g("span", { "aria-hidden": "true", className: "slr-accordion__chevron" })
   ] }) });
 });
 k.displayName = "AccordionTrigger";
-const j = c.forwardRef(({ className: o, ...r }, d) => {
-  const n = b("AccordionContent");
-  return /* @__PURE__ */ f("div", { ...r, ref: d, id: n.contentId, role: "region", "aria-labelledby": n.triggerId, hidden: !n.open, "data-slot": "accordion-content", "data-state": n.open ? "open" : "closed", className: I("slr-accordion__content", o) });
+const j = c.forwardRef(({ className: r, ...o }, d) => {
+  const n = y("AccordionContent");
+  return /* @__PURE__ */ g("div", { ...o, ref: d, id: n.contentId, role: "region", "aria-labelledby": n.triggerId, hidden: !n.open, "data-slot": "accordion-content", "data-state": n.open ? "open" : "closed", className: x("slr-accordion__content", r) });
 });
 j.displayName = "AccordionContent";
 export {

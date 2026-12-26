@@ -1,62 +1,64 @@
-import { jsx as u } from "react/jsx-runtime";
+import { jsx as f } from "react/jsx-runtime";
 import * as l from "react";
 import { u as N } from "./internal-DqU2Y-Nf.js";
-import { m as V } from "./roving-focus-BBnqq1MU.js";
-import { cn as f } from "./utils.js";
+import { u as S, m as V } from "./roving-focus-DyQLs8l5.js";
+import { composeRefs as _ } from "./slot.js";
+import { cn as p } from "./utils.js";
 const w = l.createContext(null);
-function x(e) {
+function y(t) {
   const r = l.useContext(w);
-  if (!r) throw new Error(`${e} must be rendered inside Tabs.`);
+  if (!r) throw new Error(`${t} must be rendered inside Tabs.`);
   return r;
 }
-function I(e, r) {
-  return `${e}-tab-${encodeURIComponent(r)}`;
+function I(t, r) {
+  return `${t}-tab-${encodeURIComponent(r)}`;
 }
-function h(e, r) {
-  return `${e}-panel-${encodeURIComponent(r)}`;
+function h(t, r) {
+  return `${t}-panel-${encodeURIComponent(r)}`;
 }
-const _ = l.forwardRef(
+const L = l.forwardRef(
   ({
-    value: e,
+    value: t,
     defaultValue: r,
     onValueChange: n,
     orientation: o = "horizontal",
     activationMode: s = "automatic",
     loop: i = !0,
-    className: m,
-    children: p,
-    ...T
+    className: T,
+    children: g,
+    ...x
   }, a) => {
-    const [d, t] = N({
-      value: e,
+    const [d, e] = N({
+      value: t,
       defaultValue: r ?? "",
       onChange: n
-    }), c = l.useId(), b = l.useMemo(() => ({
+    }), c = l.useId(), u = l.useRef(null), m = S(u, '[role="tab"]:not(:disabled)', d), b = l.useMemo(() => ({
       value: d,
-      setValue: t,
+      setValue: e,
       orientation: o,
       activationMode: s,
       loop: i,
+      tabStop: m,
       baseId: c
-    }), [s, c, i, o, d, t]);
-    return /* @__PURE__ */ u(w.Provider, { value: b, children: /* @__PURE__ */ u(
+    }), [s, c, i, o, d, e, m]);
+    return /* @__PURE__ */ f(w.Provider, { value: b, children: /* @__PURE__ */ f(
       "div",
       {
-        ...T,
-        ref: a,
+        ...x,
+        ref: _(u, a),
         "data-slot": "tabs",
         "data-orientation": o,
-        className: f("slr-tabs", m),
-        children: p
+        className: p("slr-tabs", T),
+        children: g
       }
     ) });
   }
 );
-_.displayName = "Tabs";
-const L = l.forwardRef(
-  ({ className: e, ...r }, n) => {
-    const { orientation: o } = x("TabsList");
-    return /* @__PURE__ */ u(
+L.displayName = "Tabs";
+const P = l.forwardRef(
+  ({ className: t, ...r }, n) => {
+    const { orientation: o } = y("TabsList");
+    return /* @__PURE__ */ f(
       "div",
       {
         ...r,
@@ -65,82 +67,83 @@ const L = l.forwardRef(
         "aria-orientation": o,
         "data-slot": "tabs-list",
         "data-orientation": o,
-        className: f("slr-tabs__list", e)
+        className: p("slr-tabs__list", t)
       }
     );
   }
 );
-L.displayName = "TabsList";
-const P = l.forwardRef(
-  ({ value: e, className: r, disabled: n, onClick: o, onFocus: s, onKeyDown: i, type: m, ...p }, T) => {
-    const a = x("TabsTrigger"), d = a.value === e;
-    return /* @__PURE__ */ u(
+P.displayName = "TabsList";
+const $ = l.forwardRef(
+  ({ value: t, className: r, disabled: n, onClick: o, onFocus: s, onKeyDown: i, type: T, ...g }, x) => {
+    const a = y("TabsTrigger"), d = a.value === t;
+    return /* @__PURE__ */ f(
       "button",
       {
-        ...p,
-        ref: T,
-        id: I(a.baseId, e),
-        type: m ?? "button",
+        ...g,
+        ref: x,
+        id: I(a.baseId, t),
+        type: T ?? "button",
         role: "tab",
         "aria-selected": d,
-        "aria-controls": h(a.baseId, e),
-        tabIndex: d ? 0 : -1,
+        "aria-controls": h(a.baseId, t),
+        tabIndex: (a.tabStop === null ? d || !a.value : a.tabStop === t) ? 0 : -1,
+        "data-value": t,
         disabled: n,
         "data-slot": "tabs-trigger",
         "data-state": d ? "active" : "inactive",
         "data-orientation": a.orientation,
-        className: f("slr-tabs__trigger", r),
-        onClick: (t) => {
-          o == null || o(t), !t.defaultPrevented && !n && a.setValue(e);
+        className: p("slr-tabs__trigger", r),
+        onClick: (e) => {
+          o == null || o(e), !e.defaultPrevented && !n && a.setValue(t);
         },
-        onFocus: (t) => {
-          s == null || s(t), !t.defaultPrevented && !n && a.activationMode === "automatic" && a.setValue(e);
+        onFocus: (e) => {
+          s == null || s(e), !e.defaultPrevented && !n && a.activationMode === "automatic" && a.setValue(t);
         },
-        onKeyDown: (t) => {
-          var y;
-          if (i == null || i(t), t.defaultPrevented) return;
-          if (a.activationMode === "manual" && ["Enter", " "].includes(t.key)) {
-            t.preventDefault(), a.setValue(e);
+        onKeyDown: (e) => {
+          var R;
+          if (i == null || i(e), e.defaultPrevented) return;
+          if (a.activationMode === "manual" && ["Enter", " "].includes(e.key)) {
+            e.preventDefault(), a.setValue(t);
             return;
           }
-          const c = a.orientation === "horizontal" && window.getComputedStyle(t.currentTarget).direction === "rtl", b = a.orientation === "horizontal" ? c ? "ArrowRight" : "ArrowLeft" : "ArrowUp", R = a.orientation === "horizontal" ? c ? "ArrowLeft" : "ArrowRight" : "ArrowDown";
-          if (![b, R, "Home", "End"].includes(t.key)) return;
-          const g = t.currentTarget.closest('[role="tablist"]'), A = Array.from((g == null ? void 0 : g.querySelectorAll('[role="tab"]:not([disabled])')) ?? []);
-          t.preventDefault();
-          const C = t.key === "Home" ? "first" : t.key === "End" ? "last" : t.key === b ? "previous" : "next";
-          (y = V(A, t.currentTarget, { direction: C, loop: a.loop })) == null || y.focus();
+          const c = a.orientation === "horizontal" && window.getComputedStyle(e.currentTarget).direction === "rtl", u = a.orientation === "horizontal" ? c ? "ArrowRight" : "ArrowLeft" : "ArrowUp", m = a.orientation === "horizontal" ? c ? "ArrowLeft" : "ArrowRight" : "ArrowDown";
+          if (![u, m, "Home", "End"].includes(e.key)) return;
+          const b = e.currentTarget.closest('[role="tablist"]'), A = Array.from((b == null ? void 0 : b.querySelectorAll('[role="tab"]:not([disabled])')) ?? []);
+          e.preventDefault();
+          const C = e.key === "Home" ? "first" : e.key === "End" ? "last" : e.key === u ? "previous" : "next";
+          (R = V(A, e.currentTarget, { direction: C, loop: a.loop })) == null || R.focus();
         }
       }
     );
   }
 );
-P.displayName = "TabsTrigger";
-const $ = l.forwardRef(
-  ({ value: e, className: r, ...n }, o) => {
-    const s = x("TabsContent"), i = s.value === e;
-    return /* @__PURE__ */ u(
+$.displayName = "TabsTrigger";
+const z = l.forwardRef(
+  ({ value: t, className: r, ...n }, o) => {
+    const s = y("TabsContent"), i = s.value === t;
+    return /* @__PURE__ */ f(
       "div",
       {
         ...n,
         ref: o,
-        id: h(s.baseId, e),
+        id: h(s.baseId, t),
         role: "tabpanel",
-        "aria-labelledby": I(s.baseId, e),
+        "aria-labelledby": I(s.baseId, t),
         tabIndex: 0,
         hidden: !i,
         "data-slot": "tabs-content",
         "data-state": i ? "active" : "inactive",
         "data-orientation": s.orientation,
-        className: f("slr-tabs__content", r)
+        className: p("slr-tabs__content", r)
       }
     );
   }
 );
-$.displayName = "TabsContent";
+z.displayName = "TabsContent";
 export {
-  _ as Tabs,
-  $ as TabsContent,
-  L as TabsList,
-  P as TabsTrigger
+  L as Tabs,
+  z as TabsContent,
+  P as TabsList,
+  $ as TabsTrigger
 };
 //# sourceMappingURL=tabs.js.map

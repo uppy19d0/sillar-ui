@@ -1,49 +1,66 @@
-import { jsx as r } from "react/jsx-runtime";
-import * as o from "react";
-import { u as y } from "./internal-DqU2Y-Nf.js";
-import { m as x } from "./roving-focus-BBnqq1MU.js";
-import { useLocale as b } from "./locale.js";
-import { cn as c } from "./utils.js";
-const p = o.createContext(null);
-function M(a) {
-  const e = o.useContext(p);
-  if (!e) throw new Error(`${a} must be rendered inside NavigationMenu.`);
-  return e;
+import { jsx as c } from "react/jsx-runtime";
+import * as n from "react";
+import { u as x } from "./internal-DqU2Y-Nf.js";
+import { a as I } from "./dismissable-layer-Dnx1pVDz.js";
+import { m as L } from "./roving-focus-DyQLs8l5.js";
+import { useLocale as T } from "./locale.js";
+import { composeRefs as _ } from "./slot.js";
+import { cn as N } from "./utils.js";
+const R = n.createContext(null);
+function b(t) {
+  const a = n.useContext(R);
+  if (!a) throw new Error(`${t} must be rendered inside NavigationMenu.`);
+  return a;
 }
-const w = o.forwardRef(({ value: a, defaultValue: e = "", onValueChange: n, label: i, className: s, children: l, ...v }, d) => {
-  const { messages: g } = b(), [t, u] = y({ value: a, defaultValue: e, onChange: n }), m = o.useId(), f = o.useMemo(() => ({ value: t, setValue: u, baseId: m }), [m, t, u]);
-  return /* @__PURE__ */ r(p.Provider, { value: f, children: /* @__PURE__ */ r("nav", { ...v, ref: d, "aria-label": i ?? g.primaryNavigation, "data-slot": "navigation-menu", className: c("slr-navigation", s), children: l }) });
+const h = n.forwardRef(({ value: t, defaultValue: a = "", onValueChange: o, label: r, className: i, children: s, onBlur: g, ...f }, v) => {
+  const { messages: e } = T(), d = n.useRef(null), [m, u] = x({ value: t, defaultValue: a, onChange: o }), p = n.useId(), M = n.useMemo(() => ({ value: m, setValue: u, baseId: p }), [p, m, u]);
+  return n.useEffect(() => {
+    const l = d.current;
+    if (!(!m || !l))
+      return I(l, { onDismiss: () => u(""), onEscapeKeyDown: (w) => {
+        w.preventDefault();
+        const y = l.querySelector('[data-slot="navigation-menu-trigger"][data-state="open"]');
+        u(""), y == null || y.focus({ preventScroll: !0 });
+      } });
+  }, [m, u]), /* @__PURE__ */ c(R.Provider, { value: M, children: /* @__PURE__ */ c("nav", { ...f, ref: _(d, v), onBlur: (l) => {
+    g == null || g(l), l.relatedTarget && !l.currentTarget.contains(l.relatedTarget) && u("");
+  }, "aria-label": r ?? e.primaryNavigation, "data-slot": "navigation-menu", className: N("slr-navigation", i), children: s }) });
 });
-w.displayName = "NavigationMenu";
-const R = o.forwardRef(({ className: a, ...e }, n) => /* @__PURE__ */ r("ul", { ...e, ref: n, "data-slot": "navigation-menu-list", className: c("slr-navigation__list", a) }));
-R.displayName = "NavigationMenuList";
-const _ = o.forwardRef((a, e) => /* @__PURE__ */ r("li", { ...a, ref: e, "data-slot": "navigation-menu-item" }));
-_.displayName = "NavigationMenuItem";
-const h = o.forwardRef(({ value: a, className: e, onClick: n, onKeyDown: i, type: s, ...l }, v) => {
-  const d = M("NavigationMenuTrigger"), g = d.value === a;
-  return /* @__PURE__ */ r("button", { ...l, ref: v, type: s ?? "button", "aria-expanded": g, "aria-controls": `${d.baseId}-${a}-content`, "data-slot": "navigation-menu-trigger", "data-state": g ? "open" : "closed", className: c("slr-navigation__trigger", e), onClick: (t) => {
-    n == null || n(t), t.defaultPrevented || d.setValue(g ? "" : a);
-  }, onKeyDown: (t) => {
-    var N;
-    if (i == null || i(t), t.defaultPrevented || !["ArrowLeft", "ArrowRight", "Home", "End"].includes(t.key)) return;
-    const u = t.currentTarget.closest('[data-slot="navigation-menu-list"]'), m = Array.from((u == null ? void 0 : u.querySelectorAll('[data-slot="navigation-menu-trigger"]:not(:disabled),a[href]')) ?? []), f = t.key === "ArrowLeft" ? "previous" : t.key === "ArrowRight" ? "next" : t.key === "Home" ? "first" : "last";
-    t.preventDefault(), (N = x(m, t.currentTarget, { direction: f })) == null || N.focus();
+h.displayName = "NavigationMenu";
+const A = n.forwardRef(({ className: t, ...a }, o) => /* @__PURE__ */ c("ul", { ...a, ref: o, "data-slot": "navigation-menu-list", className: N("slr-navigation__list", t) }));
+A.displayName = "NavigationMenuList";
+const C = n.forwardRef((t, a) => /* @__PURE__ */ c("li", { ...t, ref: a, "data-slot": "navigation-menu-item" }));
+C.displayName = "NavigationMenuItem";
+const $ = n.forwardRef(({ value: t, className: a, onClick: o, onKeyDown: r, type: i, ...s }, g) => {
+  const f = b("NavigationMenuTrigger"), v = f.value === t;
+  return /* @__PURE__ */ c("button", { ...s, ref: g, type: i ?? "button", "aria-expanded": v, "aria-controls": `${f.baseId}-${encodeURIComponent(t)}-content`, "data-slot": "navigation-menu-trigger", "data-state": v ? "open" : "closed", className: N("slr-navigation__trigger", a), onClick: (e) => {
+    o == null || o(e), e.defaultPrevented || f.setValue(v ? "" : t);
+  }, onKeyDown: (e) => {
+    var p;
+    if (r == null || r(e), e.defaultPrevented || !["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) return;
+    const d = e.currentTarget.closest('[data-slot="navigation-menu-list"]'), m = Array.from((d == null ? void 0 : d.querySelectorAll('[data-slot="navigation-menu-trigger"]:not(:disabled),a[href]')) ?? []).filter((M) => !M.closest('[data-slot="navigation-menu-content"]')), u = e.key === "ArrowLeft" ? "previous" : e.key === "ArrowRight" ? "next" : e.key === "Home" ? "first" : "last";
+    e.preventDefault(), (p = L(m, e.currentTarget, { direction: u })) == null || p.focus();
   } });
 });
-h.displayName = "NavigationMenuTrigger";
-const L = o.forwardRef(({ value: a, className: e, ...n }, i) => {
-  const s = M("NavigationMenuContent"), l = s.value === a;
-  return /* @__PURE__ */ r("div", { ...n, ref: i, id: `${s.baseId}-${a}-content`, hidden: !l, "data-slot": "navigation-menu-content", "data-state": l ? "open" : "closed", className: c("slr-navigation__content", e) });
+$.displayName = "NavigationMenuTrigger";
+const E = n.forwardRef(({ value: t, className: a, ...o }, r) => {
+  const i = b("NavigationMenuContent"), s = i.value === t;
+  return /* @__PURE__ */ c("div", { ...o, ref: r, id: `${i.baseId}-${encodeURIComponent(t)}-content`, hidden: !s, "data-slot": "navigation-menu-content", "data-state": s ? "open" : "closed", className: N("slr-navigation__content", a) });
 });
-L.displayName = "NavigationMenuContent";
-const A = o.forwardRef(({ className: a, ...e }, n) => /* @__PURE__ */ r("a", { ...e, ref: n, "data-slot": "navigation-menu-link", className: c("slr-navigation__link", a) }));
-A.displayName = "NavigationMenuLink";
+E.displayName = "NavigationMenuContent";
+const S = n.forwardRef(({ className: t, onClick: a, ...o }, r) => {
+  const i = n.useContext(R);
+  return /* @__PURE__ */ c("a", { ...o, ref: r, "data-slot": "navigation-menu-link", className: N("slr-navigation__link", t), onClick: (s) => {
+    a == null || a(s), i == null || i.setValue("");
+  } });
+});
+S.displayName = "NavigationMenuLink";
 export {
-  w as NavigationMenu,
-  L as NavigationMenuContent,
-  _ as NavigationMenuItem,
-  A as NavigationMenuLink,
-  R as NavigationMenuList,
-  h as NavigationMenuTrigger
+  h as NavigationMenu,
+  E as NavigationMenuContent,
+  C as NavigationMenuItem,
+  S as NavigationMenuLink,
+  A as NavigationMenuList,
+  $ as NavigationMenuTrigger
 };
 //# sourceMappingURL=navigation-menu.js.map

@@ -12,7 +12,7 @@ type AccordionContextValue = {
   loop: boolean;
 };
 const AccordionContext = React.createContext<AccordionContextValue | null>(null);
-const AccordionItemContext = React.createContext<{ value: string; open: boolean; triggerId: string; contentId: string } | null>(null);
+const AccordionItemContext = React.createContext<{ value: string; open: boolean; disabled: boolean; triggerId: string; contentId: string } | null>(null);
 
 function useAccordion(name: string) { const value = React.useContext(AccordionContext); if (!value) throw new Error(`${name} must be rendered inside Accordion.`); return value; }
 function useAccordionItem(name: string) { const value = React.useContext(AccordionItemContext); if (!value) throw new Error(`${name} must be rendered inside AccordionItem.`); return value; }
@@ -35,7 +35,7 @@ export const Accordion = React.forwardRef<HTMLDivElement, AccordionProps>(({
   const toggle = React.useCallback((item: string) => setValues((current) => {
     const open = current.includes(item);
     if (type === 'multiple') return open ? current.filter((entry) => entry !== item) : [...current, item];
-    if (open && collapsible) return [];
+    if (open) return collapsible ? [] : current;
     return [item];
   }), [collapsible, setValues, type]);
   const context = React.useMemo(() => ({ values, toggle, type, collapsible, orientation, loop }), [collapsible, loop, orientation, toggle, type, values]);
@@ -47,14 +47,14 @@ export interface AccordionItemProps extends React.HTMLAttributes<HTMLDivElement>
 export const AccordionItem = React.forwardRef<HTMLDivElement, AccordionItemProps>(({ value, disabled, className, children, ...props }, ref) => {
   const accordion = useAccordion('AccordionItem');
   const baseId = React.useId();
-  const context = React.useMemo(() => ({ value, open: accordion.values.includes(value), triggerId: `${baseId}-trigger`, contentId: `${baseId}-content` }), [accordion.values, baseId, value]);
+  const context = React.useMemo(() => ({ value, open: accordion.values.includes(value), disabled: Boolean(disabled), triggerId: `${baseId}-trigger`, contentId: `${baseId}-content` }), [accordion.values, baseId, disabled, value]);
   return <AccordionItemContext.Provider value={context}><div {...props} ref={ref} data-slot="accordion-item" data-state={context.open ? 'open' : 'closed'} data-disabled={disabled || undefined} className={cn('slr-accordion__item', className)}>{children}</div></AccordionItemContext.Provider>;
 });
 AccordionItem.displayName = 'AccordionItem';
 
-export const AccordionTrigger = React.forwardRef<HTMLButtonElement, React.ButtonHTMLAttributes<HTMLButtonElement>>(({ className, onClick, onKeyDown, type, disabled, children, ...props }, ref) => {
+export const AccordionTrigger = React.forwardRef<HTMLButtonElement, React.ButtonHTMLAttributes<HTMLButtonElement>>(({ className, onClick, onKeyDown, type, disabled: triggerDisabled, children, ...props }, ref) => {
   const accordion = useAccordion('AccordionTrigger');
-  const item = useAccordionItem('AccordionTrigger');
+  const item = useAccordionItem('AccordionTrigger'); const disabled = triggerDisabled || item.disabled;
   return <h3 className="slr-accordion__heading"><button {...props} ref={ref} id={item.triggerId} type={type ?? 'button'} disabled={disabled} aria-expanded={item.open} aria-controls={item.contentId} data-slot="accordion-trigger" data-state={item.open ? 'open' : 'closed'} className={cn('slr-accordion__trigger', className)} onClick={(event) => { onClick?.(event); if (!event.defaultPrevented && !disabled) accordion.toggle(item.value); }} onKeyDown={(event) => {
     onKeyDown?.(event); if (event.defaultPrevented) return;
     const previousKey = accordion.orientation === 'vertical' ? 'ArrowUp' : 'ArrowLeft';
