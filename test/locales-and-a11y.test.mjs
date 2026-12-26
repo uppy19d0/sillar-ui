@@ -39,7 +39,7 @@ afterEach(async () => {
 
 test('every language translates every sentence', () => {
   const keys = Object.keys(locales.en).sort();
-  for (const name of ['es', 'pt', 'fr']) {
+  for (const name of ['es', 'pt', 'fr', 'it', 'zh', 'ja']) {
     assert.deepEqual(Object.keys(locales[name]).sort(), keys);
     for (const key of keys) {
       assert.equal(typeof locales[name][key], typeof locales.en[key], `${name}.${key}`);
@@ -47,6 +47,7 @@ test('every language translates every sentence', () => {
       assert.ok(text.trim(), `${name}.${key} is empty`);
     }
   }
+  assert.equal(locales.ja.characters(4, 20), '20文字中4文字');
   assert.equal(locales.es.optionsAvailable(1), '1 opción disponible');
   assert.equal(locales.es.optionsAvailable(3), '3 opciones disponibles');
 });

@@ -4,7 +4,7 @@
 
 ### Languages
 
-- Add `LocaleProvider`, `useLocale` and `sillar-ui/locales` with English, Spanish, Portuguese and French. They translate every default sentence, including the ones only screen readers hear. English stays the default and props still win, so existing applications do not change.
+- Add `LocaleProvider`, `useLocale` and `sillar-ui/locales` with English, Spanish, Portuguese, French, Italian, Chinese and Japanese. They translate every default sentence, including the ones only screen readers hear. English stays the default and props still win, so existing applications do not change.
 - `DatePicker`, `MoneyInput` and `PercentageInput` use the provider's `locale` when they do not receive one.
 
 ### Accessibility
@@ -27,7 +27,7 @@
 ### Migration
 
 - If you override `--slr-color-border` to make field edges stronger, override `--slr-color-field-border` instead.
-- The aggregate size budget grows from 128 to 136 kB raw and from 48.5 to 51.5 kB gzip. Per-module and consumer budgets do not change.
+- The aggregate size budget grows from 128 to 138 kB raw and from 48.5 to 53 kB gzip. Per-module and consumer budgets do not change.
 
 ## 1.4.0 — 2026-10-18
 

@@ -154,13 +154,13 @@ export function PricingEstimator() {
 
 ## Languages
 
-Sillar UI speaks English, Spanish, Portuguese and French. Wrap the application once:
+Sillar UI speaks English, Spanish, Portuguese, French, Italian, Chinese and Japanese. Wrap the application once:
 
 ```tsx
 import { LocaleProvider } from 'sillar-ui';
-import { es, pt, fr } from 'sillar-ui/locales';
+import { es, fr, it, ja, pt, zh } from 'sillar-ui/locales';
 
-const languages = { es, pt, fr };
+const languages = { es, fr, it, ja, pt, zh };
 const code = navigator.language.split('-')[0];
 
 <LocaleProvider locale={navigator.language} messages={languages[code]}>
