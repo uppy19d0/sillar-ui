@@ -1,84 +1,127 @@
-import { jsx as w, jsxs as b } from "react/jsx-runtime";
 import * as e from "react";
-import { useLocale as N } from "./locale.js";
-import { cn as _ } from "./utils.js";
-const g = e.createContext(null);
-function C(c) {
-  const o = e.useContext(g);
-  if (!o) throw new Error(`${c} must be rendered inside ToastProvider.`);
-  return o;
+import { useLocale as t } from "./locale.js";
+import { cn as n } from "./utils.js";
+import { jsx as r, jsxs as i } from "react/jsx-runtime";
+// src/toast.tsx
+var a = e.createContext(null);
+function o(t) {
+	let n = e.useContext(a);
+	if (!n) throw Error(`${t} must be rendered inside ToastProvider.`);
+	return n;
 }
-function y({ children: c, duration: o = 5e3 }) {
-  const [n, i] = e.useState([]), a = e.useRef(/* @__PURE__ */ new Map()), r = e.useRef(!1), u = e.useCallback((t) => {
-    var l;
-    const s = (l = a.current.get(t)) == null ? void 0 : l.handle;
-    s != null && window.clearTimeout(s), a.current.delete(t);
-  }, []), d = e.useCallback((t) => {
-    u(t), i((s) => s.filter((l) => l.id !== t));
-  }, [u]), f = e.useCallback((t, s) => {
-    a.current.set(t, { remaining: s, startedAt: Date.now(), handle: r.current ? null : window.setTimeout(() => d(t), s) });
-  }, [d]), p = e.useCallback((t) => {
-    const s = t.id ?? `slr-toast-${Date.now()}-${Math.random().toString(36).slice(2)}`;
-    u(s), i((v) => [...v.filter((x) => x.id !== s), { ...t, id: s }]);
-    const l = t.duration ?? o;
-    return l > 0 && f(s, l), s;
-  }, [u, o, f]), m = e.useCallback(() => {
-    r.current || (r.current = !0, a.current.forEach((t) => {
-      t.handle !== null && (window.clearTimeout(t.handle), t.handle = null, t.remaining = Math.max(0, t.remaining - (Date.now() - t.startedAt)));
-    }));
-  }, []), h = e.useCallback(() => {
-    r.current && (r.current = !1, [...a.current].forEach(([t, s]) => f(t, Math.max(1e3, s.remaining))));
-  }, [f]);
-  e.useEffect(() => {
-    n.length === 0 && (r.current = !1);
-  }, [n.length]), e.useEffect(() => () => {
-    a.current.forEach(({ handle: t }) => {
-      t !== null && window.clearTimeout(t);
-    });
-  }, []);
-  const T = e.useMemo(() => ({ toasts: n, toast: p, dismiss: d, pause: m, resume: h }), [d, m, h, p, n]);
-  return /* @__PURE__ */ w(g.Provider, { value: T, children: c });
+function s({ children: t, duration: n = 5e3 }) {
+	let [i, o] = e.useState([]), s = e.useRef(/* @__PURE__ */ new Map()), c = e.useRef(!1), l = e.useCallback((e) => {
+		var t;
+		let n = (t = s.current.get(e)) == null ? void 0 : t.handle;
+		n != null && window.clearTimeout(n), s.current.delete(e);
+	}, []), u = e.useCallback((e) => {
+		l(e), o((t) => t.filter((t) => t.id !== e));
+	}, [l]), d = e.useCallback((e, t) => {
+		s.current.set(e, {
+			remaining: t,
+			startedAt: Date.now(),
+			handle: c.current ? null : window.setTimeout(() => u(e), t)
+		});
+	}, [u]), f = e.useCallback((e) => {
+		let t = e.id ?? `slr-toast-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+		l(t), o((n) => [...n.filter((e) => e.id !== t), {
+			...e,
+			id: t
+		}]);
+		let r = e.duration ?? n;
+		return r > 0 && d(t, r), t;
+	}, [
+		l,
+		n,
+		d
+	]), p = e.useCallback(() => {
+		c.current || (c.current = !0, s.current.forEach((e) => {
+			e.handle !== null && (window.clearTimeout(e.handle), e.handle = null, e.remaining = Math.max(0, e.remaining - (Date.now() - e.startedAt)));
+		}));
+	}, []), m = e.useCallback(() => {
+		c.current && (c.current = !1, [...s.current].forEach(([e, t]) => d(e, Math.max(1e3, t.remaining))));
+	}, [d]);
+	e.useEffect(() => {
+		i.length === 0 && (c.current = !1);
+	}, [i.length]), e.useEffect(() => () => {
+		s.current.forEach(({ handle: e }) => {
+			e !== null && window.clearTimeout(e);
+		});
+	}, []);
+	let h = e.useMemo(() => ({
+		toasts: i,
+		toast: f,
+		dismiss: u,
+		pause: p,
+		resume: m
+	}), [
+		u,
+		p,
+		m,
+		f,
+		i
+	]);
+	return /* @__PURE__ */ r(a.Provider, {
+		value: h,
+		children: t
+	});
 }
-function D() {
-  const { toast: c, dismiss: o } = C("useToast");
-  return { toast: c, dismiss: o };
+function c() {
+	let { toast: e, dismiss: t } = o("useToast");
+	return {
+		toast: e,
+		dismiss: t
+	};
 }
-const k = e.forwardRef(({ className: c, closeLabel: o, onPointerEnter: n, onPointerLeave: i, onFocus: a, onBlur: r, ...u }, d) => {
-  const { toasts: f, dismiss: p, pause: m, resume: h } = C("ToastViewport"), { messages: T } = N();
-  return /* @__PURE__ */ w(
-    "div",
-    {
-      ...u,
-      ref: d,
-      "data-slot": "toast-viewport",
-      className: _("slr-toast-viewport", c),
-      onPointerEnter: (t) => {
-        n == null || n(t), m();
-      },
-      onPointerLeave: (t) => {
-        i == null || i(t), t.currentTarget.contains(document.activeElement) || h();
-      },
-      onFocus: (t) => {
-        a == null || a(t), m();
-      },
-      onBlur: (t) => {
-        r == null || r(t), t.currentTarget.contains(t.relatedTarget) || h();
-      },
-      children: f.map((t) => /* @__PURE__ */ b("div", { role: t.variant === "danger" ? "alert" : "status", "aria-atomic": "true", "data-slot": "toast", "data-variant": t.variant ?? "default", className: "slr-toast", children: [
-        /* @__PURE__ */ b("div", { className: "slr-toast__body", children: [
-          /* @__PURE__ */ w("div", { className: "slr-toast__title", children: t.title }),
-          t.description && /* @__PURE__ */ w("div", { className: "slr-toast__description", children: t.description })
-        ] }),
-        t.action,
-        /* @__PURE__ */ w("button", { type: "button", "aria-label": o ?? T.dismissNotification, className: "slr-toast__close", onClick: () => p(t.id), children: "×" })
-      ] }, t.id))
-    }
-  );
+var l = e.forwardRef(({ className: e, closeLabel: a, onPointerEnter: s, onPointerLeave: c, onFocus: l, onBlur: u, ...d }, f) => {
+	let { toasts: p, dismiss: m, pause: h, resume: g } = o("ToastViewport"), { messages: _ } = t();
+	return /* @__PURE__ */ r("div", {
+		...d,
+		ref: f,
+		"data-slot": "toast-viewport",
+		className: n("slr-toast-viewport", e),
+		onPointerEnter: (e) => {
+			s == null || s(e), h();
+		},
+		onPointerLeave: (e) => {
+			c == null || c(e), e.currentTarget.contains(document.activeElement) || g();
+		},
+		onFocus: (e) => {
+			l == null || l(e), h();
+		},
+		onBlur: (e) => {
+			u == null || u(e), e.currentTarget.contains(e.relatedTarget) || g();
+		},
+		children: p.map((e) => /* @__PURE__ */ i("div", {
+			role: e.variant === "danger" ? "alert" : "status",
+			"aria-atomic": "true",
+			"data-slot": "toast",
+			"data-variant": e.variant ?? "default",
+			className: "slr-toast",
+			children: [
+				/* @__PURE__ */ i("div", {
+					className: "slr-toast__body",
+					children: [/* @__PURE__ */ r("div", {
+						className: "slr-toast__title",
+						children: e.title
+					}), e.description && /* @__PURE__ */ r("div", {
+						className: "slr-toast__description",
+						children: e.description
+					})]
+				}),
+				e.action,
+				/* @__PURE__ */ r("button", {
+					type: "button",
+					"aria-label": a ?? _.dismissNotification,
+					className: "slr-toast__close",
+					onClick: () => m(e.id),
+					children: "×"
+				})
+			]
+		}, e.id))
+	});
 });
-k.displayName = "ToastViewport";
-export {
-  y as ToastProvider,
-  k as ToastViewport,
-  D as useToast
-};
+l.displayName = "ToastViewport";
+export { s as ToastProvider, l as ToastViewport, c as useToast };
+
 //# sourceMappingURL=toast.js.map

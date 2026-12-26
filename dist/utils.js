@@ -1,9 +1,9 @@
-import { clsx as o } from "clsx";
+import { clsx as e } from "clsx";
 import { twMerge as t } from "tailwind-merge";
-function n(...r) {
-  return t(o(r));
+// src/utils.ts
+function n(...n) {
+	return t(e(n));
 }
-export {
-  n as cn
-};
+export { n as cn };
+
 //# sourceMappingURL=utils.js.map

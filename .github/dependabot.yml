@@ -21,3 +21,7 @@ updates:
       day: monday
       timezone: America/Santo_Domingo
     open-pull-requests-limit: 3
+    groups:
+      # Actions that ship together, such as CodeQL init and analyze, fail when they update apart.
+      github-actions:
+        patterns: ['*']

@@ -1,110 +1,165 @@
-import { jsx as f, jsxs as q } from "react/jsx-runtime";
-import * as n from "react";
-import { Slot as V } from "./slot.js";
-import { cn as C } from "./utils.js";
-const w = typeof window > "u" ? n.useEffect : n.useLayoutEffect;
-function D({ initialValues: r, validate: e, onSubmit: t }) {
-  const [o, i] = n.useState(r), [s, c] = n.useState({}), [d, m] = n.useState(!1), u = n.useRef(o), F = n.useRef({ initialValues: r, validate: e, onSubmit: t }), l = n.useRef(!1), v = n.useRef(!0);
-  w(() => {
-    F.current = { initialValues: r, validate: e, onSubmit: t };
-  }, [r, e, t]), w(() => (v.current = !0, () => {
-    v.current = !1;
-  }), []);
-  const p = n.useCallback((a, b) => {
-    const y = { ...u.current, [a]: b };
-    u.current = y, i(y), c((g) => ({ ...g, [a]: void 0 }));
-  }, []), I = n.useCallback(async (a) => {
-    var b;
-    if (a == null || a.preventDefault(), l.current) return !1;
-    l.current = !0;
-    try {
-      const y = u.current, g = F.current, _ = ((b = g.validate) == null ? void 0 : b.call(g, y)) ?? {};
-      return c(_), Object.values(_).some(Boolean) ? !1 : (m(!0), await g.onSubmit(y), !0);
-    } finally {
-      l.current = !1, v.current && m(!1);
-    }
-  }, []), S = n.useCallback(() => {
-    const a = F.current.initialValues;
-    u.current = a, i(a), c({});
-  }, []);
-  return {
-    values: o,
-    errors: s,
-    submitting: d,
-    setValue: p,
-    setErrors: c,
-    handleSubmit: I,
-    reset: S,
-    field: (a) => ({
-      name: String(a),
-      value: o[a],
-      "aria-invalid": !!s[a],
-      onChange: (b) => p(a, b.target.value)
-    })
-  };
+import * as e from "react";
+import { Slot as t } from "./slot.js";
+import { cn as n } from "./utils.js";
+import { jsx as r, jsxs as i } from "react/jsx-runtime";
+// src/form.tsx
+var a = typeof window > "u" ? e.useEffect : e.useLayoutEffect;
+function o({ initialValues: t, validate: n, onSubmit: r }) {
+	let [i, o] = e.useState(t), [s, c] = e.useState({}), [l, u] = e.useState(!1), d = e.useRef(i), f = e.useRef({
+		initialValues: t,
+		validate: n,
+		onSubmit: r
+	}), p = e.useRef(!1), m = e.useRef(!0);
+	a(() => {
+		f.current = {
+			initialValues: t,
+			validate: n,
+			onSubmit: r
+		};
+	}, [
+		t,
+		n,
+		r
+	]), a(() => (m.current = !0, () => {
+		m.current = !1;
+	}), []);
+	let h = e.useCallback((e, t) => {
+		let n = {
+			...d.current,
+			[e]: t
+		};
+		d.current = n, o(n), c((t) => ({
+			...t,
+			[e]: void 0
+		}));
+	}, []);
+	return {
+		values: i,
+		errors: s,
+		submitting: l,
+		setValue: h,
+		setErrors: c,
+		handleSubmit: e.useCallback(async (e) => {
+			if (e == null || e.preventDefault(), p.current) return !1;
+			p.current = !0;
+			try {
+				var t;
+				let e = d.current, n = f.current, r = ((t = n.validate) == null ? void 0 : t.call(n, e)) ?? {};
+				return c(r), !Object.values(r).some(Boolean) && (u(!0), await n.onSubmit(e), !0);
+			} finally {
+				p.current = !1, m.current && u(!1);
+			}
+		}, []),
+		reset: e.useCallback(() => {
+			let e = f.current.initialValues;
+			d.current = e, o(e), c({});
+		}, []),
+		field: (e) => ({
+			name: String(e),
+			value: i[e],
+			"aria-invalid": !!s[e],
+			onChange: (t) => h(e, t.target.value)
+		})
+	};
 }
-const $ = n.forwardRef(
-  ({ className: r, ...e }, t) => /* @__PURE__ */ f("form", { ...e, ref: t, noValidate: e.noValidate ?? !0, className: C("slr-form", r) })
-);
-$.displayName = "Form";
-const R = n.createContext(null);
-function E(r) {
-  const e = n.useContext(R);
-  if (!e) throw new Error(`${r} must be rendered inside FormItem.`);
-  return e;
+var s = e.forwardRef(({ className: e, ...t }, i) => /* @__PURE__ */ r("form", {
+	...t,
+	ref: i,
+	noValidate: t.noValidate ?? !0,
+	className: n("slr-form", e)
+}));
+s.displayName = "Form";
+var c = e.createContext(null);
+function l(t) {
+	let n = e.useContext(c);
+	if (!n) throw Error(`${t} must be rendered inside FormItem.`);
+	return n;
 }
-function x(r, e, t = 0) {
-  if (t > 8) return;
-  const o = n.Children.toArray(r);
-  for (const i of o.slice(0, 128)) {
-    if (!n.isValidElement(i)) continue;
-    const s = i;
-    if (s.type === e) return s;
-    if (s.type === n.Fragment) {
-      const c = x(s.props.children, e, t + 1);
-      if (c) return c;
-    }
-  }
+function u(t, n, r = 0) {
+	if (r > 8) return;
+	let i = e.Children.toArray(t);
+	for (let t of i.slice(0, 128)) {
+		if (!e.isValidElement(t)) continue;
+		let i = t;
+		if (i.type === n) return i;
+		if (i.type === e.Fragment) {
+			let e = u(i.props.children, n, r + 1);
+			if (e) return e;
+		}
+	}
 }
-function j(...r) {
-  return [...new Set(r.flatMap((e) => (e == null ? void 0 : e.split(/\s+/).filter(Boolean)) ?? []))].join(" ") || void 0;
+function d(...e) {
+	return [...new Set(e.flatMap((e) => (e == null ? void 0 : e.split(/\s+/).filter(Boolean)) ?? []))].join(" ") || void 0;
 }
-function A({ invalid: r = !1, required: e = !1, controlId: t, className: o, children: i, ...s }) {
-  const c = n.useId(), d = x(i, N), m = n.isValidElement(d == null ? void 0 : d.props.children) ? d.props.children : void 0, u = (m == null ? void 0 : m.props.id) ?? (d == null ? void 0 : d.props.id) ?? t ?? c, F = x(i, M), l = x(i, k), v = F ? F.props.id ?? `${u}-description` : void 0, p = (l == null ? void 0 : l.props.id) ?? `${u}-message`, I = n.useMemo(() => ({ id: u, invalid: r, required: e, descriptionId: v, messageId: p }), [u, r, e, v, p]);
-  return /* @__PURE__ */ f(R.Provider, { value: I, children: /* @__PURE__ */ f("div", { ...s, "data-invalid": r || void 0, className: C("slr-form__item", o), children: i }) });
+function f({ invalid: t = !1, required: i = !1, controlId: a, className: o, children: s, ...l }) {
+	let d = e.useId(), f = u(s, m), p = e.isValidElement(f == null ? void 0 : f.props.children) ? f.props.children : void 0, _ = (p == null ? void 0 : p.props.id) ?? (f == null ? void 0 : f.props.id) ?? a ?? d, v = u(s, h), y = u(s, g), b = v ? v.props.id ?? `${_}-description` : void 0, x = (y == null ? void 0 : y.props.id) ?? `${_}-message`, S = e.useMemo(() => ({
+		id: _,
+		invalid: t,
+		required: i,
+		descriptionId: b,
+		messageId: x
+	}), [
+		_,
+		t,
+		i,
+		b,
+		x
+	]);
+	return /* @__PURE__ */ r(c.Provider, {
+		value: S,
+		children: /* @__PURE__ */ r("div", {
+			...l,
+			"data-invalid": t || void 0,
+			className: n("slr-form__item", o),
+			children: s
+		})
+	});
 }
-function O({ className: r, children: e, ...t }) {
-  const o = E("FormLabel");
-  return /* @__PURE__ */ q("label", { ...t, htmlFor: t.htmlFor ?? o.id, className: C("slr-form__label", r), children: [
-    e,
-    o.required && /* @__PURE__ */ f("span", { "aria-hidden": "true", className: "slr-form__required", children: "*" })
-  ] });
+function p({ className: e, children: t, ...a }) {
+	let o = l("FormLabel");
+	return /* @__PURE__ */ i("label", {
+		...a,
+		htmlFor: a.htmlFor ?? o.id,
+		className: n("slr-form__label", e),
+		children: [t, o.required && /* @__PURE__ */ r("span", {
+			"aria-hidden": "true",
+			className: "slr-form__required",
+			children: "*"
+		})]
+	});
 }
-const N = n.forwardRef(({ children: r, ...e }, t) => {
-  const o = E("FormControl"), i = n.isValidElement(r) ? r : void 0, s = i == null ? void 0 : i.props, c = {
-    id: (s == null ? void 0 : s.id) ?? e.id ?? o.id,
-    "aria-invalid": (s == null ? void 0 : s["aria-invalid"]) ?? e["aria-invalid"] ?? (o.invalid || void 0),
-    "aria-required": (s == null ? void 0 : s["aria-required"]) ?? e["aria-required"] ?? (o.required || void 0),
-    "aria-describedby": j(s == null ? void 0 : s["aria-describedby"], e["aria-describedby"], o.descriptionId, o.invalid ? o.messageId : void 0)
-  };
-  return /* @__PURE__ */ f(V, { ...e, ...c, ref: t, children: i ? n.cloneElement(i, c) : r });
+var m = e.forwardRef(({ children: n, ...i }, a) => {
+	let o = l("FormControl"), s = e.isValidElement(n) ? n : void 0, c = s == null ? void 0 : s.props, u = {
+		id: (c == null ? void 0 : c.id) ?? i.id ?? o.id,
+		"aria-invalid": (c == null ? void 0 : c["aria-invalid"]) ?? i["aria-invalid"] ?? (o.invalid || void 0),
+		"aria-required": (c == null ? void 0 : c["aria-required"]) ?? i["aria-required"] ?? (o.required || void 0),
+		"aria-describedby": d(c == null ? void 0 : c["aria-describedby"], i["aria-describedby"], o.descriptionId, o.invalid ? o.messageId : void 0)
+	};
+	return /* @__PURE__ */ r(t, {
+		...i,
+		...u,
+		ref: a,
+		children: s ? e.cloneElement(s, u) : n
+	});
 });
-N.displayName = "FormControl";
-function M({ className: r, ...e }) {
-  const t = n.useContext(R);
-  return /* @__PURE__ */ f("p", { ...e, id: e.id ?? (t == null ? void 0 : t.descriptionId) ?? (t ? `${t.id}-description` : void 0), className: C("slr-form__description", r) });
+m.displayName = "FormControl";
+function h({ className: t, ...i }) {
+	let a = e.useContext(c);
+	return /* @__PURE__ */ r("p", {
+		...i,
+		id: i.id ?? (a == null ? void 0 : a.descriptionId) ?? (a ? `${a.id}-description` : void 0),
+		className: n("slr-form__description", t)
+	});
 }
-function k({ className: r, ...e }) {
-  const t = E("FormMessage");
-  return !t.invalid && !e.children ? null : /* @__PURE__ */ f("p", { ...e, id: e.id ?? t.messageId ?? `${t.id}-message`, role: "alert", className: C("slr-form__message", r) });
+function g({ className: e, ...t }) {
+	let i = l("FormMessage");
+	return !i.invalid && !t.children ? null : /* @__PURE__ */ r("p", {
+		...t,
+		id: t.id ?? i.messageId ?? `${i.id}-message`,
+		role: "alert",
+		className: n("slr-form__message", e)
+	});
 }
-export {
-  $ as Form,
-  N as FormControl,
-  M as FormDescription,
-  A as FormItem,
-  O as FormLabel,
-  k as FormMessage,
-  D as useForm
-};
+export { s as Form, m as FormControl, h as FormDescription, f as FormItem, p as FormLabel, g as FormMessage, o as useForm };
+
 //# sourceMappingURL=form.js.map

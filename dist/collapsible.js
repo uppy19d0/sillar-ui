@@ -1,46 +1,76 @@
+import * as e from "react";
+import { n } from "./internal-DZrwZgYf.js";
+import { cn as t } from "./utils.js";
 import { jsx as r } from "react/jsx-runtime";
-import * as a from "react";
-import { u as x } from "./internal-DqU2Y-Nf.js";
-import { cn as b } from "./utils.js";
-const u = a.createContext(null);
-function f(t) {
-  const o = a.useContext(u);
-  if (!o) throw new Error(`${t} must be rendered inside Collapsible.`);
-  return o;
+// src/collapsible.tsx
+var i = e.createContext(null);
+function a(n) {
+	let t = e.useContext(i);
+	if (!t) throw Error(`${n} must be rendered inside Collapsible.`);
+	return t;
 }
-const v = a.forwardRef(
-  ({ open: t, defaultOpen: o = !1, onOpenChange: n, disabled: e, className: i, children: l, ...s }, C) => {
-    const [d, p] = x({ value: t, defaultValue: o, onChange: n }), c = a.useId(), m = a.useMemo(() => ({
-      open: d,
-      setOpen: (g) => {
-        e || p(g);
-      },
-      disabled: !!e,
-      contentId: c
-    }), [c, e, d, p]);
-    return /* @__PURE__ */ r(u.Provider, { value: m, children: /* @__PURE__ */ r("div", { ...s, ref: C, "data-slot": "collapsible", "data-state": d ? "open" : "closed", "data-disabled": e || void 0, className: b("slr-collapsible", i), children: l }) });
-  }
-);
-v.displayName = "Collapsible";
-const w = a.forwardRef(
-  ({ onClick: t, type: o, disabled: n, ...e }, i) => {
-    const l = f("CollapsibleTrigger");
-    return /* @__PURE__ */ r("button", { ...e, ref: i, type: o ?? "button", disabled: n || l.disabled, "aria-expanded": l.open, "aria-controls": l.contentId, "data-slot": "collapsible-trigger", "data-state": l.open ? "open" : "closed", onClick: (s) => {
-      t == null || t(s), s.defaultPrevented || l.setOpen(!l.open);
-    } });
-  }
-);
-w.displayName = "CollapsibleTrigger";
-const N = a.forwardRef(
-  ({ className: t, ...o }, n) => {
-    const e = f("CollapsibleContent");
-    return /* @__PURE__ */ r("div", { ...o, ref: n, id: e.contentId, hidden: !e.open, "data-slot": "collapsible-content", "data-state": e.open ? "open" : "closed", className: b("slr-collapsible__content", t) });
-  }
-);
-N.displayName = "CollapsibleContent";
-export {
-  v as Collapsible,
-  N as CollapsibleContent,
-  w as CollapsibleTrigger
-};
+var o = e.forwardRef(({ open: a, defaultOpen: o = !1, onOpenChange: s, disabled: c, className: l, children: u, ...d }, f) => {
+	let [p, m] = n({
+		value: a,
+		defaultValue: o,
+		onChange: s
+	}), h = e.useId(), g = e.useMemo(() => ({
+		open: p,
+		setOpen: (e) => {
+			c || m(e);
+		},
+		disabled: !!c,
+		contentId: h
+	}), [
+		h,
+		c,
+		p,
+		m
+	]);
+	return /* @__PURE__ */ r(i.Provider, {
+		value: g,
+		children: /* @__PURE__ */ r("div", {
+			...d,
+			ref: f,
+			"data-slot": "collapsible",
+			"data-state": p ? "open" : "closed",
+			"data-disabled": c || void 0,
+			className: t("slr-collapsible", l),
+			children: u
+		})
+	});
+});
+o.displayName = "Collapsible";
+var s = e.forwardRef(({ onClick: e, type: n, disabled: t, ...i }, o) => {
+	let s = a("CollapsibleTrigger");
+	return /* @__PURE__ */ r("button", {
+		...i,
+		ref: o,
+		type: n ?? "button",
+		disabled: t || s.disabled,
+		"aria-expanded": s.open,
+		"aria-controls": s.contentId,
+		"data-slot": "collapsible-trigger",
+		"data-state": s.open ? "open" : "closed",
+		onClick: (n) => {
+			e == null || e(n), n.defaultPrevented || s.setOpen(!s.open);
+		}
+	});
+});
+s.displayName = "CollapsibleTrigger";
+var c = e.forwardRef(({ className: e, ...n }, i) => {
+	let o = a("CollapsibleContent");
+	return /* @__PURE__ */ r("div", {
+		...n,
+		ref: i,
+		id: o.contentId,
+		hidden: !o.open,
+		"data-slot": "collapsible-content",
+		"data-state": o.open ? "open" : "closed",
+		className: t("slr-collapsible__content", e)
+	});
+});
+c.displayName = "CollapsibleContent";
+export { o as Collapsible, c as CollapsibleContent, s as CollapsibleTrigger };
+
 //# sourceMappingURL=collapsible.js.map

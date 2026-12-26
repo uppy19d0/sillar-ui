@@ -1,69 +1,88 @@
-import { jsxs as a, jsx as l } from "react/jsx-runtime";
-import { Badge as N } from "./badge.js";
-import { cn as u } from "./utils.js";
-function x({
-  className: n,
-  eyebrow: c,
-  title: s,
-  description: r,
-  badge: e,
-  badgeVariant: t = "secondary",
-  actions: i,
-  aside: o,
-  footer: d,
-  width: h = "default",
-  children: _,
-  ...m
-}) {
-  return /* @__PURE__ */ a(
-    "section",
-    {
-      "data-slot": "calculator-shell",
-      "data-width": h,
-      className: u("slr-calculator-shell", n),
-      ...m,
-      children: [
-        /* @__PURE__ */ a("div", { className: "slr-calculator-shell__header", children: [
-          /* @__PURE__ */ a("div", { className: "slr-calculator-shell__intro", children: [
-            c ? /* @__PURE__ */ l("p", { className: "slr-calculator-shell__eyebrow", children: c }) : null,
-            /* @__PURE__ */ a("div", { className: "slr-calculator-shell__title-row", children: [
-              /* @__PURE__ */ l("h2", { className: "slr-calculator-shell__title", children: s }),
-              e ? /* @__PURE__ */ l(N, { variant: t, children: e }) : null
-            ] }),
-            r ? /* @__PURE__ */ l("p", { className: "slr-calculator-shell__description", children: r }) : null
-          ] }),
-          i ? /* @__PURE__ */ l("div", { className: "slr-calculator-shell__actions", children: i }) : null
-        ] }),
-        /* @__PURE__ */ a("div", { className: "slr-calculator-shell__layout", "data-has-aside": !!o || void 0, children: [
-          /* @__PURE__ */ l("div", { className: "slr-calculator-shell__main", children: _ }),
-          o ? /* @__PURE__ */ l("aside", { className: "slr-calculator-shell__aside", children: o }) : null
-        ] }),
-        d ? /* @__PURE__ */ l("div", { className: "slr-calculator-shell__footer", children: d }) : null
-      ]
-    }
-  );
+import "react";
+import { Badge as e } from "./badge.js";
+import { cn as t } from "./utils.js";
+import { jsx as n, jsxs as r } from "react/jsx-runtime";
+// src/calculator-shell.tsx
+function i({ className: i, eyebrow: a, title: o, description: s, badge: c, badgeVariant: l = "secondary", actions: u, aside: d, footer: f, width: p = "default", children: m, ...h }) {
+	return /* @__PURE__ */ r("section", {
+		"data-slot": "calculator-shell",
+		"data-width": p,
+		className: t("slr-calculator-shell", i),
+		...h,
+		children: [
+			/* @__PURE__ */ r("div", {
+				className: "slr-calculator-shell__header",
+				children: [/* @__PURE__ */ r("div", {
+					className: "slr-calculator-shell__intro",
+					children: [
+						a ? /* @__PURE__ */ n("p", {
+							className: "slr-calculator-shell__eyebrow",
+							children: a
+						}) : null,
+						/* @__PURE__ */ r("div", {
+							className: "slr-calculator-shell__title-row",
+							children: [/* @__PURE__ */ n("h2", {
+								className: "slr-calculator-shell__title",
+								children: o
+							}), c ? /* @__PURE__ */ n(e, {
+								variant: l,
+								children: c
+							}) : null]
+						}),
+						s ? /* @__PURE__ */ n("p", {
+							className: "slr-calculator-shell__description",
+							children: s
+						}) : null
+					]
+				}), u ? /* @__PURE__ */ n("div", {
+					className: "slr-calculator-shell__actions",
+					children: u
+				}) : null]
+			}),
+			/* @__PURE__ */ r("div", {
+				className: "slr-calculator-shell__layout",
+				"data-has-aside": !!d || void 0,
+				children: [/* @__PURE__ */ n("div", {
+					className: "slr-calculator-shell__main",
+					children: m
+				}), d ? /* @__PURE__ */ n("aside", {
+					className: "slr-calculator-shell__aside",
+					children: d
+				}) : null]
+			}),
+			f ? /* @__PURE__ */ n("div", {
+				className: "slr-calculator-shell__footer",
+				children: f
+			}) : null
+		]
+	});
 }
-function j({
-  className: n,
-  title: c,
-  description: s,
-  actions: r,
-  children: e,
-  ...t
-}) {
-  return /* @__PURE__ */ a("div", { "data-slot": "calculator-panel", className: u("slr-calculator-panel", n), ...t, children: [
-    c || s || r ? /* @__PURE__ */ a("div", { className: "slr-calculator-panel__header", children: [
-      /* @__PURE__ */ a("div", { className: "slr-calculator-panel__intro", children: [
-        c ? /* @__PURE__ */ l("h3", { className: "slr-calculator-panel__title", children: c }) : null,
-        s ? /* @__PURE__ */ l("p", { className: "slr-calculator-panel__description", children: s }) : null
-      ] }),
-      r ? /* @__PURE__ */ l("div", { className: "slr-calculator-panel__actions", children: r }) : null
-    ] }) : null,
-    /* @__PURE__ */ l("div", { className: "slr-calculator-panel__content", children: e })
-  ] });
+function a({ className: e, title: i, description: a, actions: o, children: s, ...c }) {
+	return /* @__PURE__ */ r("div", {
+		"data-slot": "calculator-panel",
+		className: t("slr-calculator-panel", e),
+		...c,
+		children: [i || a || o ? /* @__PURE__ */ r("div", {
+			className: "slr-calculator-panel__header",
+			children: [/* @__PURE__ */ r("div", {
+				className: "slr-calculator-panel__intro",
+				children: [i ? /* @__PURE__ */ n("h3", {
+					className: "slr-calculator-panel__title",
+					children: i
+				}) : null, a ? /* @__PURE__ */ n("p", {
+					className: "slr-calculator-panel__description",
+					children: a
+				}) : null]
+			}), o ? /* @__PURE__ */ n("div", {
+				className: "slr-calculator-panel__actions",
+				children: o
+			}) : null]
+		}) : null, /* @__PURE__ */ n("div", {
+			className: "slr-calculator-panel__content",
+			children: s
+		})]
+	});
 }
-export {
-  j as CalculatorPanel,
-  x as CalculatorShell
-};
+export { a as CalculatorPanel, i as CalculatorShell };
+
 //# sourceMappingURL=calculator-shell.js.map

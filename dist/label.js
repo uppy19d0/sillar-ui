@@ -1,11 +1,14 @@
-import { jsx as o } from "react/jsx-runtime";
-import * as r from "react";
-import { cn as m } from "./utils.js";
-const s = r.forwardRef(
-  ({ className: a, ...l }, e) => /* @__PURE__ */ o("label", { ref: e, "data-slot": "label", className: m("slr-label", a), ...l })
-);
-s.displayName = "Label";
-export {
-  s as Label
-};
+import * as e from "react";
+import { cn as t } from "./utils.js";
+import { jsx as n } from "react/jsx-runtime";
+// src/label.tsx
+var r = e.forwardRef(({ className: e, ...r }, i) => /* @__PURE__ */ n("label", {
+	ref: i,
+	"data-slot": "label",
+	className: t("slr-label", e),
+	...r
+}));
+r.displayName = "Label";
+export { r as Label };
+
 //# sourceMappingURL=label.js.map

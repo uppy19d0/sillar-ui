@@ -1,29 +1,16 @@
-import { jsx as s } from "react/jsx-runtime";
-import * as l from "react";
-import { DialogContent as D } from "./dialog.js";
-import { Dialog as c, DialogClose as f, DialogDescription as C, DialogFooter as T, DialogHeader as _, DialogTitle as x, DialogTrigger as y } from "./dialog.js";
-import { cn as r } from "./utils.js";
-const g = l.forwardRef(
-  ({ side: a = "right", className: e, overlayClassName: o, ...t }, i) => /* @__PURE__ */ s(
-    D,
-    {
-      ...t,
-      ref: i,
-      "data-side": a,
-      className: r("slr-drawer__content", e),
-      overlayClassName: r("slr-drawer__overlay", o)
-    }
-  )
-);
-g.displayName = "DrawerContent";
-export {
-  c as Drawer,
-  f as DrawerClose,
-  g as DrawerContent,
-  C as DrawerDescription,
-  T as DrawerFooter,
-  _ as DrawerHeader,
-  x as DrawerTitle,
-  y as DrawerTrigger
-};
+import * as e from "react";
+import { a, i, l, n, o, r, t, u } from "./dialog-CxLcU3VX.js";
+import { cn as s } from "./utils.js";
+import { jsx as c } from "react/jsx-runtime";
+// src/drawer.tsx
+var d = e.forwardRef(({ side: e = "right", className: a, overlayClassName: i, ...l }, n) => /* @__PURE__ */ c(r, {
+	...l,
+	ref: n,
+	"data-side": e,
+	className: s("slr-drawer__content", a),
+	overlayClassName: s("slr-drawer__overlay", i)
+}));
+d.displayName = "DrawerContent";
+export { t as Drawer, n as DrawerClose, d as DrawerContent, i as DrawerDescription, a as DrawerFooter, o as DrawerHeader, l as DrawerTitle, u as DrawerTrigger };
+
 //# sourceMappingURL=drawer.js.map
