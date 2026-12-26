@@ -183,6 +183,11 @@ export const DropdownMenuContent = React.forwardRef<HTMLDivElement, DropdownMenu
         ? activateDismissableLayer(contentRef.current, {
           branches: [context.triggerRef.current],
           onDismiss: () => setOpenRef.current(false),
+          onEscapeKeyDown: (event) => {
+            event.preventDefault();
+            setOpenRef.current(false);
+            context.triggerRef.current?.focus({ preventScroll: true });
+          },
         })
         : () => undefined;
       return () => {
@@ -227,6 +232,8 @@ export const DropdownMenuContent = React.forwardRef<HTMLDivElement, DropdownMenu
             event.preventDefault();
             moveFocus(items, items[currentIndex], { direction: 'last' })?.focus();
           } else if (event.key === 'Tab') {
+            // Tab continues from the trigger, not from the end of the page.
+            context.triggerRef.current?.focus({ preventScroll: true });
             context.setOpen(false);
           } else if (
             event.key.length === 1

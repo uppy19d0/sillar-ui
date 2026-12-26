@@ -1,268 +1,230 @@
-import { jsx as g, jsxs as V } from "react/jsx-runtime";
-import * as i from "react";
-import { g as T, a as k, u as Y } from "./internal-DqU2Y-Nf.js";
-import { P as $ } from "./portal-DEB9SKy7.js";
-import { Slot as P, composeRefs as A } from "./slot.js";
+import { jsx as m, jsxs as A } from "react/jsx-runtime";
+import * as s from "react";
+import { g as E, a as I, u as V } from "./internal-DqU2Y-Nf.js";
+import { r as B, i as O, t as T, a as H, l as $, m as z } from "./layer-DZvrBSNS.js";
+import { P as G } from "./portal-DEB9SKy7.js";
+import { Slot as S, composeRefs as P } from "./slot.js";
 import { cn as b } from "./utils.js";
-const w = /* @__PURE__ */ new Map(), E = [];
-let R = 0, L = "";
-function z(e) {
-  return E.push(e), () => {
-    const t = E.lastIndexOf(e);
-    t >= 0 && E.splice(t, 1);
-  };
-}
-function C(e) {
-  return E.at(-1) === e;
-}
-function G() {
-  return R === 0 && (L = document.body.style.overflow, document.body.style.overflow = "hidden"), R += 1, () => {
-    R = Math.max(0, R - 1), R === 0 && (document.body.style.overflow = L);
-  };
-}
-function J(e) {
-  const t = /* @__PURE__ */ new Set();
-  let s = e, a = s.parentElement;
-  for (; a; ) {
-    for (const o of a.children)
-      o instanceof HTMLElement && o !== s && !["SCRIPT", "STYLE", "LINK"].includes(o.tagName) && t.add(o);
-    if (a === document.body) break;
-    s = a, a = s.parentElement;
-  }
-  const r = [...t];
-  return r.forEach((o) => {
-    const l = w.get(o);
-    if (l) {
-      l.count += 1;
+function J(e, t) {
+  const n = document.activeElement, l = B(e), r = () => {
+    e.contains(document.activeElement) || (t.initialFocus ?? E(e)[0] ?? e).focus({ preventScroll: !0 });
+  }, a = window.requestAnimationFrame(r), f = (o) => {
+    var y, c;
+    if (o.key === "Escape") {
+      if (o.defaultPrevented || !O(e)) return;
+      (y = t.onEscapeKeyDown) == null || y.call(t, o), o.defaultPrevented || (c = t.onDismiss) == null || c.call(t);
       return;
     }
-    w.set(o, {
-      count: 1,
-      inert: o.inert === !0,
-      ariaHidden: o.getAttribute("aria-hidden")
-    }), o.inert = !0, o.setAttribute("aria-hidden", "true");
-  }), () => {
-    r.forEach((o) => {
-      const l = w.get(o);
-      l && (l.count -= 1, !(l.count > 0) && (o.inert = l.inert, l.ariaHidden === null ? o.removeAttribute("aria-hidden") : o.setAttribute("aria-hidden", l.ariaHidden), w.delete(o)));
-    });
-  };
-}
-function Q(e, t) {
-  const s = document.activeElement, a = z(e), r = () => {
-    e.contains(document.activeElement) || (t.initialFocus ?? T(e)[0] ?? e).focus({ preventScroll: !0 });
-  }, o = window.requestAnimationFrame(r), l = (n) => {
-    var D, c;
-    if (!C(e)) return;
-    if (n.key === "Escape") {
-      (D = t.onEscapeKeyDown) == null || D.call(t, n), n.defaultPrevented || (c = t.onDismiss) == null || c.call(t);
+    if (o.key !== "Tab" || o.defaultPrevented || !T(e)) return;
+    const i = E(e);
+    if (i.length === 0) {
+      o.preventDefault(), e.focus();
       return;
     }
-    if (n.key !== "Tab") return;
-    const f = T(e);
-    if (f.length === 0) {
-      n.preventDefault(), e.focus();
-      return;
-    }
-    const p = f[0], y = f[f.length - 1];
-    if (n.shiftKey && (document.activeElement === p || !e.contains(document.activeElement)))
-      n.preventDefault(), y.focus();
-    else if (!n.shiftKey && document.activeElement === y)
-      n.preventDefault(), p.focus();
+    const g = i[0], D = i[i.length - 1];
+    if (o.shiftKey && (document.activeElement === g || !e.contains(document.activeElement)))
+      o.preventDefault(), D.focus();
+    else if (!o.shiftKey && document.activeElement === D)
+      o.preventDefault(), g.focus();
     else {
-      const v = n.shiftKey;
+      const v = o.shiftKey;
       window.setTimeout(() => {
-        var u;
-        if (!C(e) || e.contains(document.activeElement)) return;
-        const m = T(e);
-        (u = v ? m[m.length - 1] : m[0] ?? e) == null || u.focus({ preventScroll: !0 });
+        var d;
+        if (!T(e) || e.contains(document.activeElement)) return;
+        const p = E(e);
+        (d = v ? p[p.length - 1] : p[0] ?? e) == null || d.focus({ preventScroll: !0 });
       }, 0);
     }
-  }, d = (n) => {
-    !C(e) || e.contains(n.target) || r();
+  }, u = (o) => {
+    var g;
+    const i = o.target;
+    !T(e) || e.contains(i) || (g = i.closest) != null && g.call(i, H) || r();
   };
-  return document.addEventListener("keydown", l), document.addEventListener("focusin", d), () => {
-    var f;
-    window.cancelAnimationFrame(o), document.removeEventListener("keydown", l), document.removeEventListener("focusin", d), a();
-    const n = t.finalFocus ?? t.fallbackFocus ?? s;
-    (f = n == null ? void 0 : n.focus) == null || f.call(n, { preventScroll: !0 });
+  return document.addEventListener("keydown", f), document.addEventListener("focusin", u), () => {
+    var i;
+    window.cancelAnimationFrame(a), document.removeEventListener("keydown", f), document.removeEventListener("focusin", u), l();
+    const o = t.finalFocus ?? t.fallbackFocus ?? n;
+    (i = o == null ? void 0 : o.focus) == null || i.call(o, { preventScroll: !0 });
   };
 }
-const M = i.createContext(null);
+const L = s.createContext(null);
 function h(e) {
-  const t = i.useContext(M);
+  const t = s.useContext(L);
   if (!t) throw new Error(`${e} must be rendered inside Dialog.`);
   return t;
 }
-function ie({ open: e, defaultOpen: t = !1, onOpenChange: s, children: a }) {
-  const [r, o] = Y({
+function ne({ open: e, defaultOpen: t = !1, onOpenChange: n, children: l }) {
+  const [r, a] = V({
     value: e,
     defaultValue: t,
-    onChange: s
-  }), l = i.useRef(null), d = i.useId(), n = i.useId(), [f, p] = i.useState(0), [y, D] = i.useState(0), c = i.useCallback(() => (p((u) => u + 1), () => p((u) => Math.max(0, u - 1))), []), v = i.useCallback(() => (D((u) => u + 1), () => D((u) => Math.max(0, u - 1))), []), m = i.useMemo(() => ({
+    onChange: n
+  }), f = s.useRef(null), u = s.useId(), o = s.useId(), [i, g] = s.useState(0), [D, y] = s.useState(0), c = s.useCallback(() => (g((d) => d + 1), () => g((d) => Math.max(0, d - 1))), []), v = s.useCallback(() => (y((d) => d + 1), () => y((d) => Math.max(0, d - 1))), []), p = s.useMemo(() => ({
     open: r,
-    setOpen: o,
-    triggerRef: l,
-    titleId: d,
-    descriptionId: n,
-    hasTitle: f > 0,
-    hasDescription: y > 0,
+    setOpen: a,
+    triggerRef: f,
+    titleId: u,
+    descriptionId: o,
+    hasTitle: i > 0,
+    hasDescription: D > 0,
     registerTitle: c,
     registerDescription: v
   }), [
-    y,
-    n,
+    D,
+    o,
     v,
     c,
     r,
-    o,
-    f,
-    d
+    a,
+    i,
+    u
   ]);
-  return /* @__PURE__ */ g(M.Provider, { value: m, children: a });
+  return /* @__PURE__ */ m(L.Provider, { value: p, children: l });
 }
-const U = i.forwardRef(
-  ({ asChild: e = !1, onClick: t, type: s, ...a }, r) => {
-    const o = h("DialogTrigger");
-    return /* @__PURE__ */ g(
-      e ? P : "button",
+const Q = s.forwardRef(
+  ({ asChild: e = !1, onClick: t, type: n, ...l }, r) => {
+    const a = h("DialogTrigger");
+    return /* @__PURE__ */ m(
+      e ? S : "button",
       {
-        ...a,
-        ref: A(r, o.triggerRef),
-        type: e ? void 0 : s ?? "button",
+        ...l,
+        ref: P(r, a.triggerRef),
+        type: e ? void 0 : n ?? "button",
         "aria-haspopup": "dialog",
-        "aria-expanded": o.open,
-        "data-state": o.open ? "open" : "closed",
-        onClick: (d) => {
-          t == null || t(d), d.defaultPrevented || o.setOpen(!0);
+        "aria-expanded": a.open,
+        "data-state": a.open ? "open" : "closed",
+        onClick: (u) => {
+          t == null || t(u), u.defaultPrevented || a.setOpen(!0);
         }
       }
     );
   }
 );
-U.displayName = "DialogTrigger";
-const W = i.forwardRef(
-  ({ asChild: e = !1, onClick: t, type: s, ...a }, r) => {
-    const o = h("DialogClose");
-    return /* @__PURE__ */ g(
-      e ? P : "button",
+Q.displayName = "DialogTrigger";
+const U = s.forwardRef(
+  ({ asChild: e = !1, onClick: t, type: n, ...l }, r) => {
+    const a = h("DialogClose");
+    return /* @__PURE__ */ m(
+      e ? S : "button",
       {
-        ...a,
+        ...l,
         ref: r,
-        type: e ? void 0 : s ?? "button",
-        onClick: (d) => {
-          t == null || t(d), d.defaultPrevented || o.setOpen(!1);
+        type: e ? void 0 : n ?? "button",
+        onClick: (u) => {
+          t == null || t(u), u.defaultPrevented || a.setOpen(!1);
         }
       }
     );
   }
 );
-W.displayName = "DialogClose";
-function X({ children: e, container: t, className: s, ...a }) {
+U.displayName = "DialogClose";
+function W({ children: e, container: t, className: n, ...l }) {
   const { open: r } = h("DialogPortal");
-  return !r || typeof document > "u" ? null : /* @__PURE__ */ g($, { container: t, children: /* @__PURE__ */ g("div", { ...a, "data-slot": "dialog-portal", className: b("slr-dialog__portal", s), children: e }) });
+  return !r || typeof document > "u" ? null : /* @__PURE__ */ m(G, { container: t, children: /* @__PURE__ */ m("div", { ...l, "data-slot": "dialog-portal", className: b("slr-dialog__portal", n), children: e }) });
 }
-const H = i.forwardRef(
-  ({ className: e, onPointerDown: t, ...s }, a) => {
+const k = s.forwardRef(
+  ({ className: e, onPointerDown: t, ...n }, l) => {
     const r = h("DialogOverlay");
-    return /* @__PURE__ */ g(
+    return /* @__PURE__ */ m(
       "div",
       {
-        ...s,
-        ref: a,
+        ...n,
+        ref: l,
         "data-slot": "dialog-overlay",
         "data-state": r.open ? "open" : "closed",
         className: b("slr-dialog__overlay", e),
-        onPointerDown: (o) => {
-          t == null || t(o), !o.defaultPrevented && o.target === o.currentTarget && r.setOpen(!1);
+        onPointerDown: (a) => {
+          var u;
+          if (t == null || t(a), a.defaultPrevented || a.target !== a.currentTarget) return;
+          const f = (u = a.currentTarget.parentElement) == null ? void 0 : u.querySelector('[data-slot="dialog-content"]');
+          (!f || O(f)) && r.setOpen(!1);
         }
       }
     );
   }
 );
-H.displayName = "DialogOverlay";
-const Z = i.forwardRef(
+k.displayName = "DialogOverlay";
+const X = s.forwardRef(
   ({
     className: e,
     overlayClassName: t,
-    children: s,
-    portalContainer: a,
+    children: n,
+    portalContainer: l,
     initialFocusRef: r,
-    finalFocusRef: o,
-    onEscapeKeyDown: l,
-    role: d = "dialog",
-    "aria-label": n,
-    "aria-labelledby": f,
-    "aria-describedby": p,
-    ...y
-  }, D) => {
-    const c = h("DialogContent"), v = i.useRef(null), m = i.useRef(c.setOpen), u = i.useRef(l), I = i.useRef(r), N = i.useRef(o);
-    return m.current = c.setOpen, u.current = l, I.current = r, N.current = o, i.useEffect(() => {
-      var S, F;
+    finalFocusRef: a,
+    onEscapeKeyDown: f,
+    role: u = "dialog",
+    "aria-label": o,
+    "aria-labelledby": i,
+    "aria-describedby": g,
+    ...D
+  }, y) => {
+    const c = h("DialogContent"), v = s.useRef(null), p = s.useRef(c.setOpen), d = s.useRef(f), w = s.useRef(r), x = s.useRef(a);
+    return p.current = c.setOpen, d.current = f, w.current = r, x.current = a, s.useEffect(() => {
+      var C, N;
       if (!c.open) return;
-      const x = v.current;
-      if (!x) return;
-      const O = x.closest('[data-slot="dialog-portal"]'), K = G(), j = O ? J(O) : () => {
-      }, B = Q(x, {
-        initialFocus: (S = I.current) == null ? void 0 : S.current,
-        finalFocus: (F = N.current) == null ? void 0 : F.current,
+      const R = v.current;
+      if (!R) return;
+      const F = R.closest('[data-slot="dialog-portal"]'), K = $(), M = F ? z(F) : () => {
+      }, j = J(R, {
+        initialFocus: (C = w.current) == null ? void 0 : C.current,
+        finalFocus: (N = x.current) == null ? void 0 : N.current,
         fallbackFocus: c.triggerRef.current,
         onEscapeKeyDown: (q) => {
           var _;
-          return (_ = u.current) == null ? void 0 : _.call(u, q);
+          return (_ = d.current) == null ? void 0 : _.call(d, q);
         },
-        onDismiss: () => m.current(!1)
+        onDismiss: () => p.current(!1)
       });
       return () => {
-        j(), K(), B();
+        M(), K(), j();
       };
-    }, [c.open, c.triggerRef]), /* @__PURE__ */ V(X, { container: a, children: [
-      /* @__PURE__ */ g(H, { className: t }),
-      /* @__PURE__ */ g(
+    }, [c.open, c.triggerRef]), /* @__PURE__ */ A(W, { container: l, children: [
+      /* @__PURE__ */ m(k, { className: t }),
+      /* @__PURE__ */ m(
         "div",
         {
-          ...y,
-          ref: A(v, D),
+          ...D,
+          ref: P(v, y),
           "data-slot": "dialog-content",
           "data-state": c.open ? "open" : "closed",
-          role: d,
+          role: u,
           "aria-modal": "true",
-          "aria-label": n,
-          "aria-labelledby": f ?? (!n && c.hasTitle ? c.titleId : void 0),
-          "aria-describedby": p ?? (c.hasDescription ? c.descriptionId : void 0),
+          "aria-label": o,
+          "aria-labelledby": i ?? (!o && c.hasTitle ? c.titleId : void 0),
+          "aria-describedby": g ?? (c.hasDescription ? c.descriptionId : void 0),
           tabIndex: -1,
           className: b("slr-dialog__content", e),
-          children: s
+          children: n
         }
       )
     ] });
   }
 );
-Z.displayName = "DialogContent";
-const le = ({ className: e, ...t }) => /* @__PURE__ */ g("div", { "data-slot": "dialog-header", className: b("slr-dialog__header", e), ...t }), ce = ({ className: e, ...t }) => /* @__PURE__ */ g("div", { "data-slot": "dialog-footer", className: b("slr-dialog__footer", e), ...t }), ee = i.forwardRef(
-  ({ className: e, ...t }, s) => {
-    const { titleId: a, registerTitle: r } = h("DialogTitle");
-    return k(() => r(), [r]), /* @__PURE__ */ g("h2", { ...t, ref: s, id: a, className: b("slr-dialog__title", e) });
+X.displayName = "DialogContent";
+const le = ({ className: e, ...t }) => /* @__PURE__ */ m("div", { "data-slot": "dialog-header", className: b("slr-dialog__header", e), ...t }), ie = ({ className: e, ...t }) => /* @__PURE__ */ m("div", { "data-slot": "dialog-footer", className: b("slr-dialog__footer", e), ...t }), Y = s.forwardRef(
+  ({ className: e, ...t }, n) => {
+    const { titleId: l, registerTitle: r } = h("DialogTitle");
+    return I(() => r(), [r]), /* @__PURE__ */ m("h2", { ...t, ref: n, id: l, className: b("slr-dialog__title", e) });
   }
 );
-ee.displayName = "DialogTitle";
-const te = i.forwardRef(
-  ({ className: e, ...t }, s) => {
-    const { descriptionId: a, registerDescription: r } = h("DialogDescription");
-    return k(() => r(), [r]), /* @__PURE__ */ g("p", { ...t, ref: s, id: a, className: b("slr-dialog__description", e) });
+Y.displayName = "DialogTitle";
+const Z = s.forwardRef(
+  ({ className: e, ...t }, n) => {
+    const { descriptionId: l, registerDescription: r } = h("DialogDescription");
+    return I(() => r(), [r]), /* @__PURE__ */ m("p", { ...t, ref: n, id: l, className: b("slr-dialog__description", e) });
   }
 );
-te.displayName = "DialogDescription";
+Z.displayName = "DialogDescription";
 export {
-  ie as Dialog,
-  W as DialogClose,
-  Z as DialogContent,
-  te as DialogDescription,
-  ce as DialogFooter,
+  ne as Dialog,
+  U as DialogClose,
+  X as DialogContent,
+  Z as DialogDescription,
+  ie as DialogFooter,
   le as DialogHeader,
-  H as DialogOverlay,
-  X as DialogPortal,
-  ee as DialogTitle,
-  U as DialogTrigger
+  k as DialogOverlay,
+  W as DialogPortal,
+  Y as DialogTitle,
+  Q as DialogTrigger
 };
 //# sourceMappingURL=dialog.js.map

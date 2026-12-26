@@ -1,6 +1,7 @@
 import * as React from 'react';
 import { useControllableState } from './internal';
-import { moveFocus } from './internal/roving-focus';
+import { moveFocus, useTabStop } from './internal/roving-focus';
+import { composeRefs } from './slot';
 import { cn } from './utils';
 
 type TabsContextValue = {
@@ -9,6 +10,7 @@ type TabsContextValue = {
   orientation: 'horizontal' | 'vertical';
   activationMode: 'automatic' | 'manual';
   loop: boolean;
+  tabStop: string | null;
   baseId: string;
 };
 
@@ -55,20 +57,23 @@ export const Tabs = React.forwardRef<HTMLDivElement, TabsProps>(
       onChange: onValueChange,
     });
     const baseId = React.useId();
+    const rootRef = React.useRef<HTMLDivElement>(null);
+    const tabStop = useTabStop(rootRef, '[role="tab"]:not(:disabled)', resolvedValue);
     const context = React.useMemo(() => ({
       value: resolvedValue,
       setValue,
       orientation,
       activationMode,
       loop,
+      tabStop,
       baseId,
-    }), [activationMode, baseId, loop, orientation, resolvedValue, setValue]);
+    }), [activationMode, baseId, loop, orientation, resolvedValue, setValue, tabStop]);
 
     return (
       <TabsContext.Provider value={context}>
         <div
           {...props}
-          ref={ref}
+          ref={composeRefs(rootRef, ref)}
           data-slot="tabs"
           data-orientation={orientation}
           className={cn('slr-tabs', className)}
@@ -119,7 +124,8 @@ export const TabsTrigger = React.forwardRef<HTMLButtonElement, TabsTriggerProps>
         role="tab"
         aria-selected={selected}
         aria-controls={getPanelId(context.baseId, value)}
-        tabIndex={selected ? 0 : -1}
+        tabIndex={(context.tabStop === null ? selected || !context.value : context.tabStop === value) ? 0 : -1}
+        data-value={value}
         disabled={disabled}
         data-slot="tabs-trigger"
         data-state={selected ? 'active' : 'inactive'}

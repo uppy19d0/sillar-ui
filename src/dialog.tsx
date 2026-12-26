@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { useControllableState, useIsomorphicLayoutEffect } from './internal';
 import { activateFocusScope } from './internal/focus-scope';
-import { lockBodyScroll, makeOutsideContentInert } from './internal/layer';
+import { isTopLayer, lockBodyScroll, makeOutsideContentInert } from './internal/layer';
 import { Portal } from './internal/portal';
 import { Slot, composeRefs } from './slot';
 import { cn } from './utils';
@@ -149,7 +149,10 @@ export const DialogOverlay = React.forwardRef<HTMLDivElement, React.HTMLAttribut
         className={cn('slr-dialog__overlay', className)}
         onPointerDown={(event) => {
           onPointerDown?.(event);
-          if (!event.defaultPrevented && event.target === event.currentTarget) context.setOpen(false);
+          if (event.defaultPrevented || event.target !== event.currentTarget) return;
+          // With a menu or popover open above the dialog, the first press only closes that.
+          const content = event.currentTarget.parentElement?.querySelector<HTMLElement>('[data-slot="dialog-content"]');
+          if (!content || isTopLayer(content)) context.setOpen(false);
         }}
       />
     );

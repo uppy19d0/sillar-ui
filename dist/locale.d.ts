@@ -24,6 +24,7 @@ export interface SillarMessages {
     primaryNavigation: string;
     print: string;
     searchOptions: string;
+    selectOption: string;
     share: string;
     tryAgain: string;
 }

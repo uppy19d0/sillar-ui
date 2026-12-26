@@ -2,7 +2,8 @@ import * as React from 'react';
 export interface CheckboxProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'value'> {
     checked?: boolean;
     defaultChecked?: boolean;
-    onCheckedChange?: (checked: boolean) => void;
+    onCheckedChange?: (checked: boolean) => void; /** Sent with the form when checked and `name` is set. */
+    value?: string;
 }
 export declare const Checkbox: React.ForwardRefExoticComponent<CheckboxProps & React.RefAttributes<HTMLButtonElement>>;
 export interface RadioGroupProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'defaultValue' | 'onChange'> {

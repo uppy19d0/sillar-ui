@@ -1,58 +1,76 @@
-import { jsx as f } from "react/jsx-runtime";
-import * as n from "react";
-import { a as I, u as S } from "./internal-DqU2Y-Nf.js";
-import { a as L } from "./dismissable-layer-HbfqlJA5.js";
-import { P as N } from "./portal-DEB9SKy7.js";
-import { a as O, c as T } from "./positioning-Dou4VK0g.js";
-import { Slot as H, composeRefs as y } from "./slot.js";
-import { cn as W } from "./utils.js";
-const w = n.createContext(null);
-function P(t) {
-  const o = n.useContext(w);
-  if (!o) throw new Error(`${t} must be rendered inside Popover.`);
-  return o;
+import { jsx as v } from "react/jsx-runtime";
+import * as r from "react";
+import { a as j, g as E, u as q } from "./internal-DqU2Y-Nf.js";
+import { a as D } from "./dismissable-layer-Dnx1pVDz.js";
+import { P as M } from "./portal-DEB9SKy7.js";
+import { a as U, c as V } from "./positioning-Dou4VK0g.js";
+import { Slot as $, composeRefs as B } from "./slot.js";
+import { cn as z } from "./utils.js";
+const N = r.createContext(null);
+function w(o) {
+  const n = r.useContext(N);
+  if (!n) throw new Error(`${o} must be rendered inside Popover.`);
+  return n;
 }
-function A({ open: t, defaultOpen: o = !1, onOpenChange: a, children: u }) {
-  const [i, e] = S({ value: t, defaultValue: o, onChange: a }), c = n.useRef(null), s = n.useId(), m = n.useMemo(() => ({ open: i, setOpen: e, triggerRef: c, contentId: s }), [s, i, e]);
-  return /* @__PURE__ */ f(w.Provider, { value: m, children: u });
+function re({ open: o, defaultOpen: n = !1, onOpenChange: c, children: a }) {
+  const [i, t] = q({ value: o, defaultValue: n, onChange: c }), u = r.useRef(null), l = r.useRef(!1), f = r.useId(), P = r.useId(), h = r.useMemo(() => ({ open: i, setOpen: t, triggerRef: u, openedByTriggerRef: l, triggerId: f, contentId: P }), [P, i, t, f]);
+  return /* @__PURE__ */ v(N.Provider, { value: h, children: a });
 }
-const _ = n.forwardRef(({ asChild: t = !1, onClick: o, type: a, ...u }, i) => {
-  const e = P("PopoverTrigger");
-  return /* @__PURE__ */ f(t ? H : "button", { ...u, ref: y(i, e.triggerRef), type: t ? void 0 : a ?? "button", "aria-haspopup": "dialog", "aria-expanded": e.open, "aria-controls": e.open ? e.contentId : void 0, "data-state": e.open ? "open" : "closed", onClick: (s) => {
-    o == null || o(s), s.defaultPrevented || e.setOpen(!e.open);
+const G = r.forwardRef(({ asChild: o = !1, onClick: n, type: c, ...a }, i) => {
+  const t = w("PopoverTrigger");
+  return /* @__PURE__ */ v(o ? $ : "button", { ...a, ref: B(i, t.triggerRef), id: a.id ?? t.triggerId, type: o ? void 0 : c ?? "button", "aria-haspopup": "dialog", "aria-expanded": t.open, "aria-controls": t.open ? t.contentId : void 0, "data-state": t.open ? "open" : "closed", onClick: (l) => {
+    n == null || n(l), !l.defaultPrevented && (t.openedByTriggerRef.current = !t.open, t.setOpen(!t.open));
   } });
 });
-_.displayName = "PopoverTrigger";
-const j = n.forwardRef(({ side: t = "bottom", align: o = "center", sideOffset: a = 8, collisionPadding: u = 8, portalContainer: i, className: e, style: c, onEscapeKeyDown: s, children: m, ...b }, x) => {
-  const r = P("PopoverContent"), l = n.useRef(null), [h, C] = n.useState({ side: t, style: { visibility: "hidden" } });
-  return I(() => {
-    if (!r.open) return;
-    const d = r.triggerRef.current, p = l.current;
-    return !d || !p ? void 0 : O(d, p, () => C(T(d.getBoundingClientRect(), { width: p.offsetWidth, height: p.offsetHeight }, { width: window.innerWidth, height: window.innerHeight }, { side: t, align: o, sideOffset: a, collisionPadding: u, direction: window.getComputedStyle(d).direction === "rtl" ? "rtl" : "ltr" })));
-  }, [o, u, r.open, r.triggerRef, t, a]), n.useEffect(() => {
-    if (!r.open || !l.current) return;
-    const d = l.current, p = L(d, { branches: [r.triggerRef.current], onDismiss: () => r.setOpen(!1) }), g = (v) => {
-      var R;
-      v.key === "Escape" && (s == null || s(v), v.defaultPrevented || (r.setOpen(!1), (R = r.triggerRef.current) == null || R.focus({ preventScroll: !0 })));
+G.displayName = "PopoverTrigger";
+const J = r.forwardRef(({ side: o = "bottom", align: n = "center", sideOffset: c = 8, collisionPadding: a = 8, portalContainer: i, className: t, style: u, onEscapeKeyDown: l, onKeyDown: f, children: P, "aria-label": h, "aria-labelledby": F, ...O }, A) => {
+  const d = w("PopoverContent"), x = r.useRef(null), [H, L] = r.useState(), { open: C, setOpen: b, triggerRef: y, openedByTriggerRef: I } = d, R = r.useRef(l);
+  R.current = l;
+  const [S, W] = r.useState({ side: o, style: { visibility: "hidden" } });
+  j(() => {
+    if (!d.open) return;
+    const e = d.triggerRef.current, s = x.current;
+    return !e || !s ? void 0 : (L(e.id || void 0), U(e, s, () => W(V(e.getBoundingClientRect(), { width: s.offsetWidth, height: s.offsetHeight }, { width: window.innerWidth, height: window.innerHeight }, { side: o, align: n, sideOffset: c, collisionPadding: a, direction: window.getComputedStyle(e).direction === "rtl" ? "rtl" : "ltr" }))));
+  }, [n, a, d.open, d.triggerRef, o, c]), r.useEffect(() => {
+    const e = x.current;
+    if (!C || !e) return;
+    const s = D(e, {
+      branches: [y.current],
+      onDismiss: () => b(!1),
+      onEscapeKeyDown: (m) => {
+        var g, T;
+        (g = R.current) == null || g.call(R, m), !m.defaultPrevented && (m.preventDefault(), b(!1), (T = y.current) == null || T.focus({ preventScroll: !0 }));
+      }
+    }), p = I.current && !e.contains(document.activeElement) ? requestAnimationFrame(() => {
+      e.contains(document.activeElement) || (E(e)[0] ?? e).focus({ preventScroll: !0 });
+    }) : 0;
+    return I.current = !1, () => {
+      cancelAnimationFrame(p), s();
     };
-    return document.addEventListener("keydown", g), () => {
-      p(), document.removeEventListener("keydown", g);
-    };
-  }, [r, s]), !r.open || typeof document > "u" ? null : /* @__PURE__ */ f(N, { container: i, children: /* @__PURE__ */ f("div", { ...b, ref: y(l, x), id: r.contentId, role: "dialog", "data-slot": "popover-content", "data-state": "open", "data-side": h.side, className: W("slr-popover__content", e), style: { ...h.style, ...c }, children: m }) });
+  }, [C, I, b, y]);
+  const _ = (e) => {
+    var g;
+    f == null || f(e);
+    const s = e.currentTarget;
+    if (e.defaultPrevented || e.key !== "Tab" || !s.contains(e.target)) return;
+    const p = E(s), m = e.shiftKey ? p[0] : p.at(-1);
+    p.length > 0 && document.activeElement !== m && !(e.shiftKey && document.activeElement === s) || (e.shiftKey && e.preventDefault(), (g = y.current) == null || g.focus({ preventScroll: !0 }), b(!1));
+  };
+  return !d.open || typeof document > "u" ? null : /* @__PURE__ */ v(M, { container: i, children: /* @__PURE__ */ v("div", { ...O, ref: B(x, A), id: d.contentId, role: "dialog", "aria-label": h, "aria-labelledby": F ?? (h ? void 0 : H), tabIndex: -1, onKeyDown: _, "data-slot": "popover-content", "data-state": "open", "data-side": S.side, className: z("slr-popover__content", t), style: { ...S.style, ...u }, children: P }) });
 });
-j.displayName = "PopoverContent";
-const B = n.forwardRef(({ onClick: t, type: o, ...a }, u) => {
-  const i = P("PopoverClose");
-  return /* @__PURE__ */ f("button", { ...a, ref: u, type: o ?? "button", onClick: (e) => {
-    var c;
-    t == null || t(e), e.defaultPrevented || (i.setOpen(!1), (c = i.triggerRef.current) == null || c.focus());
+J.displayName = "PopoverContent";
+const K = r.forwardRef(({ onClick: o, type: n, ...c }, a) => {
+  const i = w("PopoverClose");
+  return /* @__PURE__ */ v("button", { ...c, ref: a, type: n ?? "button", onClick: (t) => {
+    var u;
+    o == null || o(t), t.defaultPrevented || (i.setOpen(!1), (u = i.triggerRef.current) == null || u.focus());
   } });
 });
-B.displayName = "PopoverClose";
+K.displayName = "PopoverClose";
 export {
-  A as Popover,
-  B as PopoverClose,
-  j as PopoverContent,
-  _ as PopoverTrigger
+  re as Popover,
+  K as PopoverClose,
+  J as PopoverContent,
+  G as PopoverTrigger
 };
 //# sourceMappingURL=popover.js.map

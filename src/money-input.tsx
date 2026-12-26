@@ -60,6 +60,39 @@ function getInputDisplayValue(
   return value;
 }
 
+/** Shows formatted numbers at rest and exactly what is typed while editing. */
+function useNumericText(
+  value: string | number | null | undefined,
+  defaultValue: string | number | null | undefined,
+  locale: string,
+  options: Intl.NumberFormatOptions,
+) {
+  const [internalValue, setInternalValue] = React.useState(() => getInputDisplayValue(defaultValue, locale, options));
+  const [draft, setDraft] = React.useState<string | null>(null);
+  const isControlled = value !== undefined;
+
+  // A form that clears the value while the field still has focus must clear the text too.
+  React.useEffect(() => {
+    if (value === null) setDraft((current) => (current !== null && parseNumericInput(current, locale) !== null ? null : current));
+  }, [locale, value]);
+
+  return {
+    text: !isControlled ? internalValue
+      : draft !== null && typeof value !== 'string' ? draft
+        : getInputDisplayValue(value, locale, options),
+    edit(text: string) {
+      if (isControlled) setDraft(text);
+      else setInternalValue(text);
+    },
+    commit(text: string) {
+      setDraft(null);
+      if (isControlled) return;
+      const parsed = parseNumericInput(text, locale);
+      setInternalValue(parsed === null ? '' : formatNumber(parsed, locale, options));
+    },
+  };
+}
+
 export interface MoneyInputProps
   extends Omit<React.ComponentPropsWithoutRef<'input'>, 'type' | 'value' | 'defaultValue' | 'onChange' | 'inputMode'> {
   value?: string | number | null;
@@ -96,13 +129,7 @@ export const MoneyInput = React.forwardRef<HTMLInputElement, MoneyInputProps>(
       minimumFractionDigits,
       style: 'currency',
     }), [currency, maximumFractionDigits, minimumFractionDigits]);
-    const [internalValue, setInternalValue] = React.useState(() => (
-      getInputDisplayValue(defaultValue, locale, formatterOptions)
-    ));
-    const isControlled = value !== undefined;
-    const displayValue = isControlled
-      ? getInputDisplayValue(value, locale, formatterOptions)
-      : internalValue;
+    const field = useNumericText(value, defaultValue, locale, formatterOptions);
 
     return (
       <span data-slot="money-input" className={cn('slr-number-input', className)}>
@@ -112,17 +139,14 @@ export const MoneyInput = React.forwardRef<HTMLInputElement, MoneyInputProps>(
           ref={ref}
           type="text"
           inputMode="decimal"
-          value={displayValue}
+          value={field.text}
           className="slr-number-input__control"
           onChange={(event) => {
-            if (!isControlled) setInternalValue(event.target.value);
+            field.edit(event.target.value);
             onValueChange?.(parseNumericInput(event.target.value, locale), event);
           }}
           onBlur={(event) => {
-            if (!isControlled) {
-              const parsed = parseNumericInput(event.target.value, locale);
-              setInternalValue(parsed === null ? '' : formatNumber(parsed, locale, formatterOptions));
-            }
+            field.commit(event.target.value);
             onBlur?.(event);
           }}
         />
@@ -164,13 +188,7 @@ export const PercentageInput = React.forwardRef<HTMLInputElement, PercentageInpu
       maximumFractionDigits,
       minimumFractionDigits,
     }), [maximumFractionDigits, minimumFractionDigits]);
-    const [internalValue, setInternalValue] = React.useState(() => (
-      getInputDisplayValue(defaultValue, locale, formatterOptions)
-    ));
-    const isControlled = value !== undefined;
-    const displayValue = isControlled
-      ? getInputDisplayValue(value, locale, formatterOptions)
-      : internalValue;
+    const field = useNumericText(value, defaultValue, locale, formatterOptions);
 
     return (
       <span data-slot="percentage-input" className={cn('slr-number-input', className)}>
@@ -179,17 +197,14 @@ export const PercentageInput = React.forwardRef<HTMLInputElement, PercentageInpu
           ref={ref}
           type="text"
           inputMode="decimal"
-          value={displayValue}
+          value={field.text}
           className="slr-number-input__control"
           onChange={(event) => {
-            if (!isControlled) setInternalValue(event.target.value);
+            field.edit(event.target.value);
             onValueChange?.(parseNumericInput(event.target.value, locale), event);
           }}
           onBlur={(event) => {
-            if (!isControlled) {
-              const parsed = parseNumericInput(event.target.value, locale);
-              setInternalValue(parsed === null ? '' : formatNumber(parsed, locale, formatterOptions));
-            }
+            field.commit(event.target.value);
             onBlur?.(event);
           }}
         />

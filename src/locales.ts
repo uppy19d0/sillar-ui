@@ -26,6 +26,7 @@ export const es: SillarMessages = {
   primaryNavigation: 'Navegación principal',
   print: 'Imprimir',
   searchOptions: 'Buscar opciones',
+  selectOption: 'Selecciona una opción',
   share: 'Compartir',
   tryAgain: 'Reintentar',
 };
@@ -54,6 +55,7 @@ export const pt: SillarMessages = {
   primaryNavigation: 'Navegação principal',
   print: 'Imprimir',
   searchOptions: 'Buscar opções',
+  selectOption: 'Selecione uma opção',
   share: 'Compartilhar',
   tryAgain: 'Tentar novamente',
 };
@@ -82,6 +84,7 @@ export const fr: SillarMessages = {
   primaryNavigation: 'Navigation principale',
   print: 'Imprimer',
   searchOptions: 'Rechercher une option',
+  selectOption: 'Sélectionnez une option',
   share: 'Partager',
   tryAgain: 'Réessayer',
 };
@@ -110,6 +113,7 @@ export const it: SillarMessages = {
   primaryNavigation: 'Navigazione principale',
   print: 'Stampa',
   searchOptions: 'Cerca un’opzione',
+  selectOption: 'Seleziona un’opzione',
   share: 'Condividi',
   tryAgain: 'Riprova',
 };
@@ -138,6 +142,7 @@ export const zh: SillarMessages = {
   primaryNavigation: '主导航',
   print: '打印',
   searchOptions: '搜索选项',
+  selectOption: '请选择',
   share: '分享',
   tryAgain: '重试',
 };
@@ -166,6 +171,7 @@ export const ja: SillarMessages = {
   primaryNavigation: 'メインナビゲーション',
   print: '印刷',
   searchOptions: '選択肢を検索',
+  selectOption: '選択してください',
   share: '共有',
   tryAgain: '再試行',
 };

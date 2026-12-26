@@ -1,4 +1,4 @@
-import { en as d } from "./locale.js";
+import { en as l } from "./locale.js";
 const a = {
   breadcrumb: "Ruta de navegación",
   cancel: "Cancelar",
@@ -23,6 +23,7 @@ const a = {
   primaryNavigation: "Navegación principal",
   print: "Imprimir",
   searchOptions: "Buscar opciones",
+  selectOption: "Selecciona una opción",
   share: "Compartir",
   tryAgain: "Reintentar"
 }, n = {
@@ -49,9 +50,10 @@ const a = {
   primaryNavigation: "Navegação principal",
   print: "Imprimir",
   searchOptions: "Buscar opções",
+  selectOption: "Selecione uma opção",
   share: "Compartilhar",
   tryAgain: "Tentar novamente"
-}, r = {
+}, e = {
   breadcrumb: "Fil d’Ariane",
   cancel: "Annuler",
   characters: (i, o) => `${i} caractères sur ${o}`,
@@ -75,9 +77,10 @@ const a = {
   primaryNavigation: "Navigation principale",
   print: "Imprimer",
   searchOptions: "Rechercher une option",
+  selectOption: "Sélectionnez une option",
   share: "Partager",
   tryAgain: "Réessayer"
-}, e = {
+}, r = {
   breadcrumb: "Percorso di navigazione",
   cancel: "Annulla",
   characters: (i, o) => `${i} di ${o} caratteri`,
@@ -101,6 +104,7 @@ const a = {
   primaryNavigation: "Navigazione principale",
   print: "Stampa",
   searchOptions: "Cerca un’opzione",
+  selectOption: "Seleziona un’opzione",
   share: "Condividi",
   tryAgain: "Riprova"
 }, t = {
@@ -127,6 +131,7 @@ const a = {
   primaryNavigation: "主导航",
   print: "打印",
   searchOptions: "搜索选项",
+  selectOption: "请选择",
   share: "分享",
   tryAgain: "重试"
 }, p = {
@@ -153,14 +158,15 @@ const a = {
   primaryNavigation: "メインナビゲーション",
   print: "印刷",
   searchOptions: "選択肢を検索",
+  selectOption: "選択してください",
   share: "共有",
   tryAgain: "再試行"
 };
 export {
-  d as en,
+  l as en,
   a as es,
-  r as fr,
-  e as it,
+  e as fr,
+  r as it,
   p as ja,
   n as pt,
   t as zh

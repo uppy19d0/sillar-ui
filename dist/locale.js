@@ -24,22 +24,23 @@ const c = {
   primaryNavigation: "Primary navigation",
   print: "Print",
   searchOptions: "Search options",
+  selectOption: "Select an option",
   share: "Share",
   tryAgain: "Try again"
 }, a = n.createContext({ messages: c });
-function m({ locale: o, messages: e, children: i }) {
+function l({ locale: o, messages: e, children: i }) {
   const t = n.useContext(a), r = n.useMemo(
     () => ({ locale: o ?? t.locale, messages: { ...t.messages, ...e } }),
     [o, e, t]
   );
   return /* @__PURE__ */ s(a.Provider, { value: r, children: i });
 }
-function l() {
+function m() {
   return n.useContext(a);
 }
 export {
-  m as LocaleProvider,
+  l as LocaleProvider,
   c as en,
-  l as useLocale
+  m as useLocale
 };
 //# sourceMappingURL=locale.js.map

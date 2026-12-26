@@ -25,6 +25,7 @@ export interface SillarMessages {
   primaryNavigation: string;
   print: string;
   searchOptions: string;
+  selectOption: string;
   share: string;
   tryAgain: string;
 }
@@ -54,6 +55,7 @@ export const en: SillarMessages = {
   primaryNavigation: 'Primary navigation',
   print: 'Print',
   searchOptions: 'Search options',
+  selectOption: 'Select an option',
   share: 'Share',
   tryAgain: 'Try again',
 };

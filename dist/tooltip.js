@@ -1,55 +1,69 @@
-import { jsx as m } from "react/jsx-runtime";
+import { jsx as T } from "react/jsx-runtime";
 import * as o from "react";
-import { a as C, u as b } from "./internal-DqU2Y-Nf.js";
-import { P as x } from "./portal-DEB9SKy7.js";
-import { a as y, c as S } from "./positioning-Dou4VK0g.js";
-import { Slot as I, composeRefs as h } from "./slot.js";
+import { a as y, u as k } from "./internal-DqU2Y-Nf.js";
+import { P as S } from "./portal-DEB9SKy7.js";
+import { a as x, c as I } from "./positioning-Dou4VK0g.js";
+import { Slot as O, composeRefs as h } from "./slot.js";
 import { cn as v } from "./utils.js";
-const w = o.createContext(null);
-function R(s) {
-  const r = o.useContext(w);
-  if (!r) throw new Error(`${s} must be rendered inside Tooltip.`);
+const R = o.createContext(null);
+function b(u) {
+  const r = o.useContext(R);
+  if (!r) throw new Error(`${u} must be rendered inside Tooltip.`);
   return r;
 }
-function M({ open: s, defaultOpen: r = !1, onOpenChange: c, delayDuration: l = 500, children: f }) {
-  const [u, a] = b({ value: s, defaultValue: r, onChange: c }), n = o.useRef(null), e = o.useRef(null), i = o.useId(), t = o.useCallback(() => {
-    n.current !== null && window.clearTimeout(n.current), n.current = null, a(!1);
-  }, [a]), d = o.useCallback(() => {
-    n.current !== null && window.clearTimeout(n.current), n.current = window.setTimeout(() => a(!0), l);
-  }, [l, a]);
+function $({ open: u, defaultOpen: r = !1, onOpenChange: d, delayDuration: a = 500, children: f }) {
+  const [s, i] = k({ value: u, defaultValue: r, onChange: d }), t = o.useRef(null), n = o.useRef(null), m = o.useId(), e = o.useCallback(() => {
+    t.current !== null && window.clearTimeout(t.current), t.current = null, i(!1);
+  }, [i]), l = o.useCallback(() => {
+    t.current !== null && window.clearTimeout(t.current), t.current = null;
+  }, []), w = o.useCallback(() => {
+    t.current !== null && window.clearTimeout(t.current), t.current = window.setTimeout(() => i(!1), 120);
+  }, [i]), g = o.useCallback(() => {
+    t.current !== null && window.clearTimeout(t.current), t.current = window.setTimeout(() => i(!0), a);
+  }, [a, i]);
   o.useEffect(() => () => {
-    n.current !== null && window.clearTimeout(n.current);
+    t.current !== null && window.clearTimeout(t.current);
   }, []);
-  const g = o.useMemo(() => ({ open: u, setOpenSoon: d, close: t, triggerRef: e, contentId: i }), [t, i, u, d]);
-  return /* @__PURE__ */ m(w.Provider, { value: g, children: f });
+  const C = o.useMemo(() => ({ open: s, setOpenSoon: g, keepOpen: l, closeSoon: w, close: e, triggerRef: n, contentId: m }), [e, w, m, l, s, g]);
+  return o.useEffect(() => {
+    if (!s) return;
+    const c = (p) => {
+      p.key === "Escape" && (p.preventDefault(), e());
+    };
+    return document.addEventListener("keydown", c, !0), () => document.removeEventListener("keydown", c, !0);
+  }, [e, s]), /* @__PURE__ */ T(R.Provider, { value: C, children: f });
 }
-const P = o.forwardRef(({ asChild: s = !1, onPointerEnter: r, onPointerLeave: c, onFocus: l, onBlur: f, onKeyDown: u, ...a }, n) => {
-  const e = R("TooltipTrigger");
-  return /* @__PURE__ */ m(s ? I : "button", { ...a, ref: h(n, e.triggerRef), "aria-describedby": e.open ? e.contentId : void 0, "data-state": e.open ? "open" : "closed", onPointerEnter: (t) => {
-    r == null || r(t), t.defaultPrevented || e.setOpenSoon();
-  }, onPointerLeave: (t) => {
-    c == null || c(t), t.defaultPrevented || e.close();
-  }, onFocus: (t) => {
-    l == null || l(t), t.defaultPrevented || e.setOpenSoon();
-  }, onBlur: (t) => {
-    f == null || f(t), t.defaultPrevented || e.close();
-  }, onKeyDown: (t) => {
-    u == null || u(t), !t.defaultPrevented && t.key === "Escape" && e.close();
+const N = o.forwardRef(({ asChild: u = !1, onPointerEnter: r, onPointerLeave: d, onFocus: a, onBlur: f, onKeyDown: s, ...i }, t) => {
+  const n = b("TooltipTrigger");
+  return /* @__PURE__ */ T(u ? O : "button", { ...i, ref: h(t, n.triggerRef), "aria-describedby": [i["aria-describedby"], n.open && n.contentId].filter(Boolean).join(" ") || void 0, "data-state": n.open ? "open" : "closed", onPointerEnter: (e) => {
+    r == null || r(e), e.defaultPrevented || n.setOpenSoon();
+  }, onPointerLeave: (e) => {
+    d == null || d(e), e.defaultPrevented || n.closeSoon();
+  }, onFocus: (e) => {
+    a == null || a(e), e.defaultPrevented || n.setOpenSoon();
+  }, onBlur: (e) => {
+    f == null || f(e), e.defaultPrevented || n.close();
+  }, onKeyDown: (e) => {
+    s == null || s(e), !e.defaultPrevented && e.key === "Escape" && n.close();
   } });
 });
-P.displayName = "TooltipTrigger";
-const k = o.forwardRef(({ side: s = "top", align: r = "center", sideOffset: c = 7, collisionPadding: l = 8, portalContainer: f, className: u, style: a, ...n }, e) => {
-  const i = R("TooltipContent"), t = o.useRef(null), [d, g] = o.useState({ side: s, style: { visibility: "hidden" } });
-  return C(() => {
-    if (!i.open) return;
-    const T = i.triggerRef.current, p = t.current;
-    return !T || !p ? void 0 : y(T, p, () => g(S(T.getBoundingClientRect(), { width: p.offsetWidth, height: p.offsetHeight }, { width: window.innerWidth, height: window.innerHeight }, { side: s, align: r, sideOffset: c, collisionPadding: l })));
-  }, [r, l, i.open, i.triggerRef, s, c]), !i.open || typeof document > "u" ? null : /* @__PURE__ */ m(x, { container: f, children: /* @__PURE__ */ m("div", { ...n, ref: h(t, e), id: i.contentId, role: "tooltip", "data-slot": "tooltip-content", "data-state": "open", "data-side": d.side, className: v("slr-tooltip__content", u), style: { ...d.style, ...a } }) });
+N.displayName = "TooltipTrigger";
+const j = o.forwardRef(({ side: u = "top", align: r = "center", sideOffset: d = 7, collisionPadding: a = 8, portalContainer: f, className: s, style: i, onPointerEnter: t, onPointerLeave: n, ...m }, e) => {
+  const l = b("TooltipContent"), w = o.useRef(null), [g, C] = o.useState({ side: u, style: { visibility: "hidden" } });
+  return y(() => {
+    if (!l.open) return;
+    const c = l.triggerRef.current, p = w.current;
+    return !c || !p ? void 0 : x(c, p, () => C(I(c.getBoundingClientRect(), { width: p.offsetWidth, height: p.offsetHeight }, { width: window.innerWidth, height: window.innerHeight }, { side: u, align: r, sideOffset: d, collisionPadding: a, direction: window.getComputedStyle(c).direction === "rtl" ? "rtl" : "ltr" })));
+  }, [r, a, l.open, l.triggerRef, u, d]), !l.open || typeof document > "u" ? null : /* @__PURE__ */ T(S, { container: f, children: /* @__PURE__ */ T("div", { ...m, ref: h(w, e), id: l.contentId, role: "tooltip", "data-slot": "tooltip-content", "data-state": "open", "data-side": g.side, onPointerEnter: (c) => {
+    t == null || t(c), l.keepOpen();
+  }, onPointerLeave: (c) => {
+    n == null || n(c), l.closeSoon();
+  }, className: v("slr-tooltip__content", s), style: { ...g.style, ...i } }) });
 });
-k.displayName = "TooltipContent";
+j.displayName = "TooltipContent";
 export {
-  M as Tooltip,
-  k as TooltipContent,
-  P as TooltipTrigger
+  $ as Tooltip,
+  j as TooltipContent,
+  N as TooltipTrigger
 };
 //# sourceMappingURL=tooltip.js.map
