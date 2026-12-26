@@ -32,6 +32,7 @@
   --slr-color-muted: #526071;
   --slr-color-subtle: #626b78;
   --slr-color-border: rgba(15, 23, 42, 0.12);
+  --slr-color-field-border: #7c8696;
   --slr-color-border-strong: rgba(15, 23, 42, 0.22);
   --slr-color-brand: #0f766e;
   --slr-color-brand-hover: #0b625c;
@@ -73,6 +74,7 @@
   --slr-color-muted: #acb9c9;
   --slr-color-subtle: #8291a5;
   --slr-color-border: rgba(148, 163, 184, 0.18);
+  --slr-color-field-border: #6d7889;
   --slr-color-border-strong: rgba(148, 163, 184, 0.32);
   --slr-color-brand: #74cbb9;
   --slr-color-brand-hover: #98ddcf;

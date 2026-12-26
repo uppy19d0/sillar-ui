@@ -42,13 +42,19 @@ export function useControllableState<T>({
 export const focusableSelector = [
   'a[href]',
   'button:not([disabled])',
-  'input:not([disabled])',
+  'input:not([disabled]):not([type="hidden"])',
   'select:not([disabled])',
   'textarea:not([disabled])',
+  'summary',
+  'audio[controls]',
+  'video[controls]',
+  '[contenteditable]:not([contenteditable="false"])',
   '[tabindex]:not([tabindex="-1"])',
 ].join(',');
 
 export function getFocusableElements(container: HTMLElement) {
   return Array.from(container.querySelectorAll<HTMLElement>(focusableSelector))
-    .filter((element) => !element.hidden && element.getAttribute('aria-hidden') !== 'true');
+    .filter((element) => !element.closest('[hidden], [inert], [aria-hidden="true"]')
+      // Not in every engine Sillar UI supports; without it, only the attributes above count.
+      && (element.checkVisibility?.({ visibilityProperty: true }) ?? true));
 }

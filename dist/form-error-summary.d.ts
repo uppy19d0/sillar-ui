@@ -5,7 +5,7 @@ export interface FormErrorSummaryEntry {
 }
 export interface FormErrorSummaryProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'title' | 'children'> {
     errors: readonly FormErrorSummaryEntry[];
-    /** Localize this heading in the application. */
+    /** Heading. Follows `LocaleProvider` by default. */
     title?: React.ReactNode;
 }
 /** A caller-focusable summary. Rendering errors never moves focus automatically. */

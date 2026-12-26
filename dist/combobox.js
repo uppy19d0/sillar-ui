@@ -1,138 +1,141 @@
-import { jsxs as I, jsx as n } from "react/jsx-runtime";
-import * as m from "react";
-import { u as C } from "./internal-D9EwPR7x.js";
+import { jsxs as N, jsx as m } from "react/jsx-runtime";
+import * as n from "react";
+import { u as B } from "./internal-DqU2Y-Nf.js";
+import { useLocale as ce } from "./locale.js";
 import { cn as K } from "./utils.js";
-function ee(l, { normalizedQuery: d }) {
-  return [l.label, l.value, ...l.keywords ?? []].some((r) => r.toLocaleLowerCase().includes(d));
+const R = (l) => l.normalize("NFD").replace(new RegExp("\\p{Diacritic}", "gu"), "").toLocaleLowerCase();
+function te(l, { normalizedQuery: d }) {
+  const r = R(d);
+  return [l.label, l.value, ...l.keywords ?? []].some((o) => R(o).includes(r));
 }
-function ae(l, d, r, t) {
+function oe(l, d, r, o) {
   var f;
   if (!l.some((c) => !c.disabled)) return -1;
   let s = d;
   for (let c = 0; c < l.length; c += 1) {
-    if (s += r, t && (s = (s + l.length) % l.length), !t && (s < 0 || s >= l.length)) return d;
+    if (s += r, o && (s = (s + l.length) % l.length), !o && (s < 0 || s >= l.length)) return d;
     if (!((f = l[s]) != null && f.disabled)) return s;
   }
   return d;
 }
-function R(l, d) {
+function T(l, d) {
   if (d === "first") return l.findIndex((r) => !r.disabled);
   for (let r = l.length - 1; r >= 0; r -= 1) if (!l[r].disabled) return r;
   return -1;
 }
-const le = m.forwardRef(({
+const be = n.forwardRef(({
   options: l,
   value: d,
   defaultValue: r = "",
-  onValueChange: t,
+  onValueChange: o,
   inputValue: s,
   defaultInputValue: f = "",
   onInputValueChange: c,
-  open: _,
+  open: x,
   defaultOpen: E = !1,
-  onOpenChange: T,
-  filter: $ = ee,
-  onCreateOption: y,
-  placeholder: q = "Search options",
-  emptyMessage: z = "No options found",
-  loadingMessage: B = "Loading options",
-  createMessage: U = (u) => `Create “${u}”`,
-  loading: g = !1,
-  loop: G = !0,
+  onOpenChange: q,
+  filter: C = te,
+  onCreateOption: h,
+  placeholder: U,
+  emptyMessage: G,
+  loadingMessage: J,
+  createMessage: W,
+  loading: _ = !1,
+  loop: X = !0,
   name: F,
-  form: J,
-  required: W = !1,
-  disabled: M = !1,
+  form: Y,
+  required: Z = !1,
+  disabled: $ = !1,
   inputProps: a,
-  className: X,
-  "aria-label": Y,
-  "aria-labelledby": Z,
-  ...V
-}, O) => {
+  className: V,
+  "aria-label": O,
+  "aria-labelledby": P,
+  ...p
+}, ee) => {
   var H;
-  const [u, S] = C({ value: d, defaultValue: r, onChange: t }), P = ((H = l.find((e) => e.value === r)) == null ? void 0 : H.label) ?? f, [h, w] = C({ value: s, defaultValue: P, onChange: c }), [v, i] = C({ value: _, defaultValue: E, onChange: T }), [x, N] = m.useState(-1), k = m.useId(), j = m.useId(), o = m.useMemo(() => {
-    const e = h.trim().toLocaleLowerCase();
-    return !e || l.some((b) => b.value === u && b.label === h) ? l : l.filter((b) => $(b, { query: h, normalizedQuery: e }));
-  }, [$, l, h, u]);
-  m.useEffect(() => {
-    N((e) => e >= 0 && e < o.length && !o[e].disabled ? e : R(o, "first"));
-  }, [o]), m.useEffect(() => {
+  const { messages: w } = ce(), ae = U ?? w.searchOptions, le = G ?? w.noOptions, j = J ?? w.loadingOptions, de = W ?? w.createOption, [y, Q] = B({ value: d, defaultValue: r, onChange: o }), re = ((H = l.find((e) => e.value === r)) == null ? void 0 : H.label) ?? f, [u, D] = B({ value: s, defaultValue: re, onChange: c }), [g, i] = B({ value: x, defaultValue: E, onChange: q }), [v, k] = n.useState(-1), M = n.useId(), S = n.useId(), b = n.useMemo(() => {
+    const e = u.trim().toLocaleLowerCase();
+    return !e || l.some((t) => t.value === y && t.label === u) ? l : l.filter((t) => C(t, { query: u, normalizedQuery: e }));
+  }, [C, l, u, y]);
+  n.useEffect(() => {
+    k((e) => e >= 0 && e < b.length && !b[e].disabled ? e : T(b, "first"));
+  }, [b]), n.useEffect(() => {
     if (s !== void 0) return;
-    const e = l.find((b) => b.value === u);
-    e && h !== e.label && d !== void 0 && w(e.label);
-  }, [s, l, h, u, w, d]);
-  const Q = m.useCallback((e) => {
-    e.disabled || (S(e.value), w(e.label), i(!1));
-  }, [i, w, S]), D = h.trim(), A = !!(y && D && !g && !l.some((e) => e.label.toLocaleLowerCase() === D.toLocaleLowerCase())), p = [a == null ? void 0 : a["aria-describedby"], j].filter(Boolean).join(" ") || void 0;
-  return /* @__PURE__ */ I("div", { ...V, ref: O, "data-slot": "combobox", "data-state": v ? "open" : "closed", className: K("slr-combobox", X), children: [
-    /* @__PURE__ */ n(
+    const e = l.find((t) => t.value === y);
+    e && u !== e.label && d !== void 0 && D(e.label);
+  }, [s, l, u, y, D, d]);
+  const z = n.useCallback((e) => {
+    e.disabled || (Q(e.value), D(e.label), i(!1));
+  }, [i, D, Q]), I = u.trim(), A = !!(h && I && !_ && !l.some((e) => e.label.toLocaleLowerCase() === I.toLocaleLowerCase())), se = [a == null ? void 0 : a["aria-describedby"], S].filter(Boolean).join(" ") || void 0;
+  return /* @__PURE__ */ N("div", { ...p, ref: ee, "data-slot": "combobox", "data-state": g ? "open" : "closed", className: K("slr-combobox", V), children: [
+    /* @__PURE__ */ m(
       "input",
       {
         ...a,
         role: "combobox",
-        "aria-label": (a == null ? void 0 : a["aria-label"]) ?? Y,
-        "aria-labelledby": (a == null ? void 0 : a["aria-labelledby"]) ?? Z,
-        "aria-describedby": p,
+        "aria-label": (a == null ? void 0 : a["aria-label"]) ?? O,
+        "aria-labelledby": (a == null ? void 0 : a["aria-labelledby"]) ?? P,
+        "aria-describedby": se,
         "aria-autocomplete": "list",
-        "aria-controls": k,
-        "aria-expanded": v,
-        "aria-activedescendant": v && x >= 0 ? `${k}-${x}` : void 0,
-        "aria-busy": g || void 0,
-        disabled: M,
-        required: W,
-        value: h,
-        placeholder: q,
+        "aria-controls": M,
+        "aria-expanded": g,
+        "aria-activedescendant": g && v >= 0 ? `${M}-${v}` : void 0,
+        "aria-busy": _ || void 0,
+        disabled: $,
+        required: Z,
+        value: u,
+        placeholder: ae,
         className: K("slr-field slr-input slr-combobox__input", a == null ? void 0 : a.className),
         onFocus: (e) => {
-          var b;
-          (b = a == null ? void 0 : a.onFocus) == null || b.call(a, e), e.defaultPrevented || i(!0);
+          var t;
+          (t = a == null ? void 0 : a.onFocus) == null || t.call(a, e), e.defaultPrevented || i(!0);
         },
         onBlur: (e) => {
-          var b, L;
-          (b = a == null ? void 0 : a.onBlur) == null || b.call(a, e), !e.defaultPrevented && !((L = e.currentTarget.parentElement) != null && L.contains(e.relatedTarget)) && i(!1);
+          var t, L;
+          (t = a == null ? void 0 : a.onBlur) == null || t.call(a, e), !e.defaultPrevented && !((L = e.currentTarget.parentElement) != null && L.contains(e.relatedTarget)) && i(!1);
         },
         onChange: (e) => {
-          w(e.target.value), i(!0);
+          D(e.target.value), i(!0);
         },
         onKeyDown: (e) => {
-          var b;
-          (b = a == null ? void 0 : a.onKeyDown) == null || b.call(a, e), !e.defaultPrevented && (e.key === "ArrowDown" || e.key === "ArrowUp" ? (e.preventDefault(), i(!0), N((L) => ae(o, L, e.key === "ArrowDown" ? 1 : -1, G))) : e.key === "Home" || e.key === "End" ? (e.preventDefault(), N(R(o, e.key === "Home" ? "first" : "last"))) : e.key === "Enter" && v ? o[x] && !o[x].disabled ? (e.preventDefault(), Q(o[x])) : A && (e.preventDefault(), y == null || y(D), i(!1)) : e.key === "Escape" && (v && e.preventDefault(), i(!1)));
+          var t;
+          (t = a == null ? void 0 : a.onKeyDown) == null || t.call(a, e), !e.defaultPrevented && (e.key === "ArrowDown" || e.key === "ArrowUp" ? (e.preventDefault(), i(!0), k((L) => oe(b, L, e.key === "ArrowDown" ? 1 : -1, X))) : e.key === "Home" || e.key === "End" ? (e.preventDefault(), k(T(b, e.key === "Home" ? "first" : "last"))) : e.key === "Enter" && g ? b[v] && !b[v].disabled ? (e.preventDefault(), z(b[v])) : A && (e.preventDefault(), h == null || h(I), i(!1)) : e.key === "Escape" && (g && e.preventDefault(), i(!1)));
         }
       }
     ),
-    /* @__PURE__ */ n("span", { id: j, className: "slr-visually-hidden", role: "status", "aria-live": "polite", children: g ? B : `${o.length} options available` }),
-    v && /* @__PURE__ */ I("div", { id: k, role: "listbox", "aria-busy": g || void 0, "data-slot": "combobox-content", className: "slr-combobox__content", children: [
-      g ? /* @__PURE__ */ n("div", { role: "presentation", className: "slr-combobox__empty", children: B }) : o.length === 0 && !A ? /* @__PURE__ */ n("div", { role: "presentation", className: "slr-combobox__empty", children: z }) : de(o, { activeIndex: x, listboxId: k, selected: u, setActiveIndex: N, choose: Q }),
-      A && /* @__PURE__ */ I("button", { type: "button", role: "option", "aria-selected": "false", className: "slr-combobox__option slr-combobox__create", onMouseDown: (e) => e.preventDefault(), onClick: () => {
-        y == null || y(D), i(!1);
+    /* @__PURE__ */ m("span", { id: S, className: "slr-visually-hidden", role: "status", "aria-live": "polite", children: _ ? j : w.optionsAvailable(b.length) }),
+    g && /* @__PURE__ */ N("div", { id: M, role: "listbox", "aria-busy": _ || void 0, "data-slot": "combobox-content", className: "slr-combobox__content", children: [
+      _ ? /* @__PURE__ */ m("div", { role: "presentation", className: "slr-combobox__empty", children: j }) : b.length === 0 && !A ? /* @__PURE__ */ m("div", { role: "presentation", className: "slr-combobox__empty", children: le }) : fe(b, { activeIndex: v, listboxId: M, selected: y, setActiveIndex: k, choose: z }),
+      A && /* @__PURE__ */ N("button", { type: "button", role: "option", "aria-selected": "false", className: "slr-combobox__option slr-combobox__create", onMouseDown: (e) => e.preventDefault(), onClick: () => {
+        h == null || h(I), i(!1);
       }, children: [
-        /* @__PURE__ */ n("span", { "aria-hidden": "true", children: "+" }),
-        U(D)
+        /* @__PURE__ */ m("span", { "aria-hidden": "true", children: "+" }),
+        de(I)
       ] })
     ] }),
-    F && /* @__PURE__ */ n("input", { type: "hidden", name: F, value: u, disabled: M, form: J })
+    F && /* @__PURE__ */ m("input", { type: "hidden", name: F, value: y, disabled: $, form: Y })
   ] });
 });
-le.displayName = "Combobox";
-function de(l, d) {
+be.displayName = "Combobox";
+function fe(l, d) {
   const r = /* @__PURE__ */ new Map();
-  return l.forEach((t, s) => {
-    const f = t.group ?? "";
-    r.set(f, [...r.get(f) ?? [], { option: t, index: s }]);
-  }), Array.from(r, ([t, s]) => {
-    const f = s.map(({ option: c, index: _ }) => /* @__PURE__ */ I("button", { id: `${d.listboxId}-${_}`, type: "button", role: "option", "aria-selected": d.selected === c.value, "aria-disabled": c.disabled || void 0, disabled: c.disabled, tabIndex: -1, "data-active": d.activeIndex === _ || void 0, className: "slr-combobox__option", onMouseDown: (E) => E.preventDefault(), onPointerMove: () => {
-      c.disabled || d.setActiveIndex(_);
+  return l.forEach((o, s) => {
+    const f = o.group ?? "";
+    r.set(f, [...r.get(f) ?? [], { option: o, index: s }]);
+  }), Array.from(r, ([o, s]) => {
+    const f = s.map(({ option: c, index: x }) => /* @__PURE__ */ N("button", { id: `${d.listboxId}-${x}`, type: "button", role: "option", "aria-selected": d.selected === c.value, "aria-disabled": c.disabled || void 0, disabled: c.disabled, tabIndex: -1, "data-active": d.activeIndex === x || void 0, className: "slr-combobox__option", onMouseDown: (E) => E.preventDefault(), onPointerMove: () => {
+      c.disabled || d.setActiveIndex(x);
     }, onClick: () => d.choose(c), children: [
-      /* @__PURE__ */ n("span", { "aria-hidden": "true", children: d.selected === c.value ? "✓" : "" }),
+      /* @__PURE__ */ m("span", { "aria-hidden": "true", children: d.selected === c.value ? "✓" : "" }),
       c.label
     ] }, c.value));
-    return t ? /* @__PURE__ */ I("div", { role: "group", "aria-label": t, className: "slr-combobox__group", children: [
-      /* @__PURE__ */ n("div", { role: "presentation", className: "slr-combobox__label", children: t }),
+    return o ? /* @__PURE__ */ N("div", { role: "group", "aria-label": o, className: "slr-combobox__group", children: [
+      /* @__PURE__ */ m("div", { role: "presentation", className: "slr-combobox__label", children: o }),
       f
-    ] }, t) : /* @__PURE__ */ n(m.Fragment, { children: f }, "ungrouped");
+    ] }, o) : /* @__PURE__ */ m(n.Fragment, { children: f }, "ungrouped");
   });
 }
 export {
-  le as Combobox
+  be as Combobox
 };
 //# sourceMappingURL=combobox.js.map

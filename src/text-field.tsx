@@ -1,4 +1,5 @@
 import * as React from 'react';
+import { useLocale } from './locale';
 import { cn } from './utils';
 
 export type TextFieldVariant = 'default' | 'filled' | 'glass' | 'elevated';
@@ -51,18 +52,19 @@ export const TextField = React.forwardRef<HTMLInputElement, TextFieldProps>(
     maxLength,
     value,
     defaultValue,
+    onChange,
     ...props
   }, ref) => {
+    const { messages } = useLocale();
     const generatedId = React.useId();
     const inputId = id ?? generatedId;
     const descriptionId = description ? `${inputId}-description` : undefined;
     const messageId = error || success ? `${inputId}-message` : undefined;
     const invalid = Boolean(error) || ariaInvalid === true || ariaInvalid === 'true';
     const resolvedTone = invalid ? 'danger' : tone;
-    const textValue = value ?? defaultValue;
-    const currentLength = typeof textValue === 'string' || typeof textValue === 'number'
-      ? String(textValue).length
-      : undefined;
+    const counterId = maxLength ? `${inputId}-counter` : undefined;
+    const [typedLength, setTypedLength] = React.useState(() => String(defaultValue ?? '').length);
+    const currentLength = value === undefined ? typedLength : String(value).length;
 
     return (
       <div
@@ -95,10 +97,11 @@ export const TextField = React.forwardRef<HTMLInputElement, TextFieldProps>(
             disabled={disabled}
             required={required}
             aria-invalid={invalid || undefined}
-            aria-describedby={mergeIds(ariaDescribedBy, descriptionId, messageId)}
+            aria-describedby={mergeIds(ariaDescribedBy, descriptionId, messageId, counterId)}
             maxLength={maxLength}
             value={value}
             defaultValue={defaultValue}
+            onChange={(event) => { setTypedLength(event.target.value.length); onChange?.(event); }}
           />
           {trailing ? <span className="slr-text-field__adornment" data-position="trailing" aria-hidden="true">{trailing}</span> : null}
           {action ? <span className="slr-text-field__action">{action}</span> : null}
@@ -111,8 +114,9 @@ export const TextField = React.forwardRef<HTMLInputElement, TextFieldProps>(
               {!error && success ? <p id={messageId} className="slr-text-field__message">{success}</p> : null}
             </div>
             {maxLength ? (
-              <p className="slr-text-field__counter" aria-label={currentLength === undefined ? undefined : `${currentLength} of ${maxLength} characters`}>
-                {currentLength ?? 0}/{maxLength}
+              <p id={counterId} className="slr-text-field__counter">
+                <span aria-hidden="true">{currentLength}/{maxLength}</span>
+                <span className="slr-visually-hidden">{messages.characters(currentLength, maxLength)}</span>
               </p>
             ) : null}
           </div>

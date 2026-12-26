@@ -1,17 +1,19 @@
 import * as React from 'react';
+import { useLocale } from './locale';
 import { cn } from './utils';
 
 export interface FormErrorSummaryEntry { id: string; message: React.ReactNode }
 export interface FormErrorSummaryProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'title' | 'children'> {
   errors: readonly FormErrorSummaryEntry[];
-  /** Localize this heading in the application. */
+  /** Heading. Follows `LocaleProvider` by default. */
   title?: React.ReactNode;
 }
 
 /** A caller-focusable summary. Rendering errors never moves focus automatically. */
 export const FormErrorSummary = React.forwardRef<HTMLDivElement, FormErrorSummaryProps>(
-  ({ errors, title = 'There is a problem', className, id, tabIndex = -1, role = 'region', ...props }, ref) => {
+  ({ errors, title, className, id, tabIndex = -1, role = 'region', ...props }, ref) => {
     const generatedId = React.useId();
+    const { messages } = useLocale();
     if (errors.length === 0) return null;
     const headingId = `${id ?? generatedId}-title`;
     return (
@@ -24,7 +26,7 @@ export const FormErrorSummary = React.forwardRef<HTMLDivElement, FormErrorSummar
         aria-labelledby={props['aria-labelledby'] ?? (props['aria-label'] ? undefined : headingId)}
         className={cn('slr-form-error-summary', className)}
       >
-        <h2 id={headingId} className="slr-form-error-summary__title">{title}</h2>
+        <h2 id={headingId} className="slr-form-error-summary__title">{title ?? messages.formProblem}</h2>
         <ul className="slr-form-error-summary__list">
           {errors.map((error, index) => (
             <li key={`${error.id}-${index}`}>

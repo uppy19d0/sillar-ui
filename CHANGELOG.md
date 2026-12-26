@@ -1,5 +1,34 @@
 # Changelog
 
+## 1.5.0
+
+### Languages
+
+- Add `LocaleProvider`, `useLocale` and `sillar-ui/locales` with English, Spanish, Portuguese, French, Italian, Chinese and Japanese. They translate every default sentence, including the ones only screen readers hear. English stays the default and props still win, so existing applications do not change.
+- `DatePicker`, `MoneyInput` and `PercentageInput` use the provider's `locale` when they do not receive one.
+
+### Accessibility
+
+- Add the `--slr-color-field-border` token and use it in inputs, selects, switches, checkboxes and radios. Their edges now reach 3:1 against every surface (WCAG 1.4.11); the previous border was close to 1.3:1.
+- Toasts wait while the pointer or keyboard focus is on them (WCAG 2.2.1).
+- `LoadingState` is announced as a status.
+- Dropdown and select options no longer paint the focus ring on hover.
+
+### Fixes
+
+- `TextField` without a leading adornment fills its whole control, and its focus outline no longer shows as a vertical line at rest.
+- `TextField` counts what is typed when it is uncontrolled; it used to show the initial length forever.
+- Updating a toast by `id` restarts its time; the previous timer used to close the new message early.
+- `ConfirmDialog` accepts a promise from `onConfirm`: it stays open and busy until it resolves, and stays open if it rejects.
+- `Combobox` ignores accents when filtering: `telefono` finds `Teléfono`.
+- `DatePicker` moves focus inside its own calendar when a page has several, and always keeps one day reachable with Tab.
+- Dialogs ignore hidden and invisible controls when trapping focus.
+
+### Migration
+
+- If you override `--slr-color-border` to make field edges stronger, override `--slr-color-field-border` instead.
+- The aggregate size budget grows from 128 to 138 kB raw and from 48.5 to 53 kB gzip. Per-module and consumer budgets do not change.
+
 ## 1.4.0 — 2026-10-18
 
 - Add `Table`, `Pagination`, `Breadcrumb` and `Drawer` with focused `sillar-ui/table`, `sillar-ui/pagination`, `sillar-ui/breadcrumb` and `sillar-ui/drawer` entry points, `sillar-cli add` support and reference documentation.

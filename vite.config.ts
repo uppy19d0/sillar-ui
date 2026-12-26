@@ -33,6 +33,8 @@ export default defineConfig({
         input: 'src/input.tsx',
         label: 'src/label.tsx',
         'loading-indicator': 'src/loading-indicator.tsx',
+        locale: 'src/locale.tsx',
+        locales: 'src/locales.ts',
         'money-input': 'src/money-input.tsx',
         'navigation-menu': 'src/navigation-menu.tsx',
         pagination: 'src/pagination.tsx',

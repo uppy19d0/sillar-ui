@@ -98,6 +98,7 @@ export { FieldGroup, FormGrid, type FieldGroupProps, type FormGridProps } from '
 export { IconButton, type IconButtonProps } from './icon-button';
 export { Input } from './input';
 export { Label } from './label';
+export { LocaleProvider, useLocale, type LocaleProviderProps, type SillarMessages } from './locale';
 export { MoneyInput, PercentageInput, parseNumericInput, type MoneyInputProps, type PercentageInputProps } from './money-input';
 export { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuLink, NavigationMenuList, NavigationMenuTrigger, type NavigationMenuContentProps, type NavigationMenuProps, type NavigationMenuTriggerProps } from './navigation-menu';
 export {

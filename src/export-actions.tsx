@@ -1,5 +1,6 @@
 import * as React from 'react';
 import { Button, type ButtonProps } from './button';
+import { useLocale, type SillarMessages } from './locale';
 import { cn } from './utils';
 
 export type ExportActionKind = 'print' | 'pdf' | 'copy' | 'share' | 'download';
@@ -25,15 +26,7 @@ export interface ExportActionsProps extends Omit<React.ComponentPropsWithoutRef<
   size?: ButtonProps['size'];
 }
 
-const defaultLabels: Record<ExportActionKind, React.ReactNode> = {
-  copy: 'Copy',
-  download: 'Download',
-  pdf: 'Export PDF',
-  print: 'Print',
-  share: 'Share',
-};
-
-function getDefaultActions({
+function getDefaultActions(messages: SillarMessages, {
   labels,
   onCopy,
   onDownload,
@@ -44,21 +37,21 @@ function getDefaultActions({
   const defaultActions: ExportAction[] = [];
 
   if (onPrint) {
-    defaultActions.push({ kind: 'print', label: labels?.print ?? defaultLabels.print, onClick: onPrint });
+    defaultActions.push({ kind: 'print', label: labels?.print ?? messages.print, onClick: onPrint });
   }
   if (onPdf) {
-    defaultActions.push({ kind: 'pdf', label: labels?.pdf ?? defaultLabels.pdf, onClick: onPdf });
+    defaultActions.push({ kind: 'pdf', label: labels?.pdf ?? messages.exportPdf, onClick: onPdf });
   }
   if (onCopy) {
-    defaultActions.push({ kind: 'copy', label: labels?.copy ?? defaultLabels.copy, onClick: onCopy });
+    defaultActions.push({ kind: 'copy', label: labels?.copy ?? messages.copy, onClick: onCopy });
   }
   if (onShare) {
-    defaultActions.push({ kind: 'share', label: labels?.share ?? defaultLabels.share, onClick: onShare });
+    defaultActions.push({ kind: 'share', label: labels?.share ?? messages.share, onClick: onShare });
   }
   if (onDownload) {
     defaultActions.push({
       kind: 'download',
-      label: labels?.download ?? defaultLabels.download,
+      label: labels?.download ?? messages.download,
       onClick: onDownload,
     });
   }
@@ -79,7 +72,8 @@ export function ExportActions({
   size = 'sm',
   ...props
 }: ExportActionsProps) {
-  const resolvedActions = actions ?? getDefaultActions({ labels, onCopy, onDownload, onPdf, onPrint, onShare });
+  const { messages } = useLocale();
+  const resolvedActions = actions ?? getDefaultActions(messages, { labels, onCopy, onDownload, onPdf, onPrint, onShare });
 
   if (resolvedActions.length === 0) return null;
 

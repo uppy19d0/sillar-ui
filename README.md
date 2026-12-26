@@ -152,6 +152,24 @@ export function PricingEstimator() {
 }
 ```
 
+## Languages
+
+Sillar UI speaks English, Spanish, Portuguese, French, Italian, Chinese and Japanese. Wrap the application once:
+
+```tsx
+import { LocaleProvider } from 'sillar-ui';
+import { es, fr, it, ja, pt, zh } from 'sillar-ui/locales';
+
+const languages = { es, fr, it, ja, pt, zh };
+const code = navigator.language.split('-')[0];
+
+<LocaleProvider locale={navigator.language} messages={languages[code]}>
+  <App />
+</LocaleProvider>;
+```
+
+Without a provider, or with a language that is not in the list, everything stays in English. To add another language or change one sentence, pass your own `messages`; the keys are typed as `SillarMessages`. A prop such as `confirmLabel` always wins over the provider.
+
 ## Theming
 
 Override the `--slr-*` custom properties on `:root`, a theme wrapper, or `.dark`. The package ships layered light and dark defaults for page backgrounds, raised and sunken surfaces, hover states, borders, text, feedback colors, overlays, focus rings, and elevation. It also respects `prefers-reduced-motion`.

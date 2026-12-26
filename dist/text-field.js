@@ -1,91 +1,99 @@
-import { jsxs as t, jsx as e } from "react/jsx-runtime";
-import * as I from "react";
+import { jsxs as l, jsx as e } from "react/jsx-runtime";
+import * as f from "react";
+import { useLocale as K } from "./locale.js";
 import { cn as n } from "./utils.js";
-function C(...r) {
+function M(...r) {
   return r.filter(Boolean).join(" ") || void 0;
 }
-const D = I.forwardRef(
+const O = f.forwardRef(
   ({
     id: r,
-    className: $,
-    containerClassName: j,
-    inputClassName: F,
+    className: F,
+    containerClassName: S,
+    inputClassName: $,
     label: _,
     description: i,
-    error: l,
-    success: d,
-    leading: u,
-    trailing: p,
-    action: x,
-    variant: T = "default",
-    tone: B = "neutral",
-    fieldSize: R = "md",
-    hideLabel: w = !1,
-    required: v = !1,
-    disabled: h,
-    "aria-describedby": z,
-    "aria-invalid": N,
-    maxLength: a,
-    value: b,
-    defaultValue: g,
-    ...S
-  }, k) => {
-    const q = I.useId(), s = r ?? q, y = i ? `${s}-description` : void 0, o = l || d ? `${s}-message` : void 0, c = !!l || N === !0 || N === "true", A = c ? "danger" : B, f = b ?? g, m = typeof f == "string" || typeof f == "number" ? String(f).length : void 0;
-    return /* @__PURE__ */ t(
+    error: t,
+    success: s,
+    leading: p,
+    trailing: h,
+    action: v,
+    variant: B = "default",
+    tone: R = "neutral",
+    fieldSize: w = "md",
+    hideLabel: z = !1,
+    required: x = !1,
+    disabled: N,
+    "aria-describedby": k,
+    "aria-invalid": g,
+    maxLength: d,
+    value: c,
+    defaultValue: y,
+    onChange: o,
+    ...q
+  }, A) => {
+    const { messages: D } = K(), E = f.useId(), a = r ?? E, b = i ? `${a}-description` : void 0, m = t || s ? `${a}-message` : void 0, u = !!t || g === !0 || g === "true", G = u ? "danger" : R, I = d ? `${a}-counter` : void 0, [H, J] = f.useState(() => String(y ?? "").length), T = c === void 0 ? H : String(c).length;
+    return /* @__PURE__ */ l(
       "div",
       {
         "data-slot": "text-field",
-        "data-variant": T,
-        "data-tone": A,
-        "data-size": R,
-        "data-disabled": h || void 0,
-        "data-invalid": c || void 0,
-        className: n("slr-text-field", j),
+        "data-variant": B,
+        "data-tone": G,
+        "data-size": w,
+        "data-disabled": N || void 0,
+        "data-invalid": u || void 0,
+        className: n("slr-text-field", S),
         children: [
-          _ ? /* @__PURE__ */ t(
+          _ ? /* @__PURE__ */ l(
             "label",
             {
-              htmlFor: s,
+              htmlFor: a,
               "data-slot": "text-field-label",
-              className: n("slr-text-field__label", w && "slr-visually-hidden"),
+              className: n("slr-text-field__label", z && "slr-visually-hidden"),
               children: [
                 _,
-                v ? /* @__PURE__ */ e("span", { className: "slr-text-field__required", "aria-hidden": "true", children: "*" }) : null
+                x ? /* @__PURE__ */ e("span", { className: "slr-text-field__required", "aria-hidden": "true", children: "*" }) : null
               ]
             }
           ) : null,
-          /* @__PURE__ */ t("div", { className: n("slr-text-field__control", $), children: [
-            u ? /* @__PURE__ */ e("span", { className: "slr-text-field__adornment", "data-position": "leading", "aria-hidden": "true", children: u }) : null,
+          /* @__PURE__ */ l("div", { className: n("slr-text-field__control", F), children: [
+            p ? /* @__PURE__ */ e("span", { className: "slr-text-field__adornment", "data-position": "leading", "aria-hidden": "true", children: p }) : null,
             /* @__PURE__ */ e(
               "input",
               {
-                ...S,
-                ref: k,
-                id: s,
+                ...q,
+                ref: A,
+                id: a,
                 "data-slot": "text-field-input",
-                className: n("slr-text-field__input", F),
-                disabled: h,
-                required: v,
-                "aria-invalid": c || void 0,
-                "aria-describedby": C(z, y, o),
-                maxLength: a,
-                value: b,
-                defaultValue: g
+                className: n("slr-text-field__input", $),
+                disabled: N,
+                required: x,
+                "aria-invalid": u || void 0,
+                "aria-describedby": M(k, b, m, I),
+                maxLength: d,
+                value: c,
+                defaultValue: y,
+                onChange: (j) => {
+                  J(j.target.value.length), o == null || o(j);
+                }
               }
             ),
-            p ? /* @__PURE__ */ e("span", { className: "slr-text-field__adornment", "data-position": "trailing", "aria-hidden": "true", children: p }) : null,
-            x ? /* @__PURE__ */ e("span", { className: "slr-text-field__action", children: x }) : null
+            h ? /* @__PURE__ */ e("span", { className: "slr-text-field__adornment", "data-position": "trailing", "aria-hidden": "true", children: h }) : null,
+            v ? /* @__PURE__ */ e("span", { className: "slr-text-field__action", children: v }) : null
           ] }),
-          i || l || d || a ? /* @__PURE__ */ t("div", { className: "slr-text-field__meta", children: [
-            /* @__PURE__ */ t("div", { className: "slr-text-field__messages", children: [
-              i ? /* @__PURE__ */ e("p", { id: y, className: "slr-text-field__description", children: i }) : null,
-              l ? /* @__PURE__ */ e("p", { id: o, role: "alert", className: "slr-text-field__message", children: l }) : null,
-              !l && d ? /* @__PURE__ */ e("p", { id: o, className: "slr-text-field__message", children: d }) : null
+          i || t || s || d ? /* @__PURE__ */ l("div", { className: "slr-text-field__meta", children: [
+            /* @__PURE__ */ l("div", { className: "slr-text-field__messages", children: [
+              i ? /* @__PURE__ */ e("p", { id: b, className: "slr-text-field__description", children: i }) : null,
+              t ? /* @__PURE__ */ e("p", { id: m, role: "alert", className: "slr-text-field__message", children: t }) : null,
+              !t && s ? /* @__PURE__ */ e("p", { id: m, className: "slr-text-field__message", children: s }) : null
             ] }),
-            a ? /* @__PURE__ */ t("p", { className: "slr-text-field__counter", "aria-label": m === void 0 ? void 0 : `${m} of ${a} characters`, children: [
-              m ?? 0,
-              "/",
-              a
+            d ? /* @__PURE__ */ l("p", { id: I, className: "slr-text-field__counter", children: [
+              /* @__PURE__ */ l("span", { "aria-hidden": "true", children: [
+                T,
+                "/",
+                d
+              ] }),
+              /* @__PURE__ */ e("span", { className: "slr-visually-hidden", children: D.characters(T, d) })
             ] }) : null
           ] }) : null
         ]
@@ -93,8 +101,8 @@ const D = I.forwardRef(
     );
   }
 );
-D.displayName = "TextField";
+O.displayName = "TextField";
 export {
-  D as TextField
+  O as TextField
 };
 //# sourceMappingURL=text-field.js.map

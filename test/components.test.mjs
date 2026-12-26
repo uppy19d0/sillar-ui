@@ -160,7 +160,7 @@ test('TextField connects labels, messages, adornments, and validation state', ()
   assert.match(html, /data-variant="glass"/);
   assert.match(html, /aria-invalid="true"/);
   assert.match(html, /role="alert"/);
-  assert.match(html, /aria-describedby="[^"]+-description [^"]+-message"/);
+  assert.match(html, /aria-describedby="[^"]+-description [^"]+-message [^"]+-counter"/);
   assert.match(html, /6\/24/);
 });
 
@@ -395,6 +395,7 @@ test('theme stylesheet exposes layered light and dark semantic tokens', async ()
     '--slr-color-surface-hover',
     '--slr-color-subtle',
     '--slr-color-border-strong',
+    '--slr-color-field-border',
     '--slr-color-overlay',
   ]) {
     assert.match(stylesheet, new RegExp(token));
